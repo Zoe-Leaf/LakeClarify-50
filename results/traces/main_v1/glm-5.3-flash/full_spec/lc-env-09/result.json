@@ -1,0 +1,39 @@
+{
+  "task_id": "lc-env-09",
+  "domain": "environment",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "mode": "full_spec",
+  "model": "glm-5.3-flash",
+  "router_model": null,
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 240.11,
+  "steps_used": 9,
+  "submitted_answer": "0.206",
+  "submitted_notes": "Only Quincy (90.2% population in EJ BGs) among the Boston Harbor beach municipalities exceeds the >90% threshold (Boston 84.4%, Revere 100% but no listed beach, Winthrop 43.9%), so Wollaston Beach is the sole beach. Reshaped the Wollaston datasheet to 7616 (Date, Location) rows across 4 locations (Milton Rd, Channing St, Sachem St, Rice Rd), dropping 31 rows with missing Enterococcus -> 7585 valid paired observations. Censored values: '<' (1981) estimated as x/2, '>' (24) as x. Pearson r between 3-Day Rain and adjusted Enterococcus = 0.2060014 -> 0.206.",
+  "ground_truth": 0.206,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 0.206
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 11,
+    "ask_steps": []
+  },
+  "simulator_summary": null,
+  "usage": {
+    "prompt_tokens": 36529,
+    "cached_tokens": 8956,
+    "completion_tokens": 2265,
+    "reasoning_tokens": 579,
+    "api_calls": 9
+  }
+}

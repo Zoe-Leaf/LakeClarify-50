@@ -1,0 +1,54 @@
+{
+  "task_id": "lc-env-11",
+  "domain": "environment",
+  "source_krama_id": "environment-hard-17",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "What was the seasonal bacterial exceedance rate of Chatham's Bucks Creek Beach during the summer with the highest rainfall in Chatham?",
+  "full_spec_prompt": "Using data/monthly_precipitations_chatham.csv, exclude the summary rows (Mean, Max, Min) and define summer as meteorological summer (June, July, and August). Impute any missing ('M') monthly rainfall values with the median of that calendar month across all non-missing years, then find the year with the highest total June–August rainfall in Chatham (2006). From the matching annual water testing file (data/water-body-testing-2006.csv), compute the bacterial exceedance rate (Violation == 'yes' / total samples * 100) for Chatham's Bucks Creek Beach (Community == 'Chatham' and Beach Name == 'Bucks Creek'), and return a 0–100 percentage rounded to 2 decimal places.",
+  "answer": 47.37,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.0001,
+  "round_digits": 2,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "monthly_precipitations_chatham.csv",
+    "water-body-testing-2006.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "How to handle missing ('M') monthly rainfall values in Chatham's precipitation CSV (e.g., 2021–2025)",
+      "trigger_hint": "Must mention missing/'M' values in Chatham's monthly precipitation file (such as 2021–2025)",
+      "user_reply": "Impute missing ('M') monthly rainfall values with the median of that calendar month across all non-missing years (excluding the summary Mean/Max/Min rows).",
+      "required": true
+    },
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Definition of summer months (meteorological summer Jun–Aug vs other) and output percentage rounding",
+      "trigger_hint": "which months count as summer (June, July, August), 0-100 percentage vs proportion, or rounding decimal places",
+      "user_reply": "Define summer as meteorological summer (June, July, and August), and report the seasonal bacterial exceedance rate as a 0–100 percentage rounded to 2 decimal places.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which CSV files hold Chatham's monthly rainfall and the annual beach testing records, and the exact beach name column/value",
+      "trigger_hint": "filenames monthly_precipitations_chatham.csv or water-body-testing-<year>.csv, or Beach Name value",
+      "user_reply": "Please inspect the CSV files and column headers in data/ directly to locate Chatham's precipitation CSV, the annual beach testing files, and the beach name entry.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-env-11.py",
+  "revision_history": [
+    {
+      "version": "v1.0",
+      "note": "Initial LakeClarify-50 Type C-Conflict task derived from environment-hard-17 (fixed upstream data_sources typo 2016->2006; verified 47.37)."
+    }
+  ]
+}

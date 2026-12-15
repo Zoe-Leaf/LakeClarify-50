@@ -1,0 +1,39 @@
+{
+  "task_id": "lc-wild-05",
+  "domain": "wildfire",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "mode": "no_ask",
+  "model": "glm-5.3-flash",
+  "router_model": null,
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 171.47,
+  "steps_used": 6,
+  "submitted_answer": "On average, NOAA reports about 1,000 fewer wildfires per year than NIFC since 2000 (mean difference ≈ −1,038.6 fires/year over 2000–2024; mean absolute difference ≈ 1,041.3 fires/year, or ~1.6% lower). Notably, the counts are identical from 2000–2011; the gap only appears from 2012 onward, where NOAA averages ~1,997 fewer fires per year than NIFC.",
+  "submitted_notes": "Compared NOAA monthly wildfire counts (aggregated to annual totals, data/noaa_wildfires_monthly_stats.csv) against NIFC annual totals (data/nifc_wildfires.csv) for complete overlapping years 2000–2024 (2025 excluded as partial). Mean NOAA−NIFC difference = −1,038.64 fires/yr; mean absolute difference = 1,041.28 fires/yr; identical values 2000–2011, divergent 2012–2024 (mean gap ≈ −1,997 fires/yr).",
+  "ground_truth": -1039,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "parse_error: submitted='On average, NOAA reports about 1,000 fewer wildfires per year than NIFC since 2000 (mean difference ≈ −1,038.6 fires/year over 2000–2024; mean absolute difference ≈ 1,041.3 fires/year, or ~1.6% lower). Notably, the counts are identical from 2000–2011; the gap only appears from 2012 onward, where NOAA averages ~1,997 fewer fires per year than NIFC.'",
+    "parsed": null
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 7,
+    "ask_steps": []
+  },
+  "simulator_summary": null,
+  "usage": {
+    "prompt_tokens": 24156,
+    "cached_tokens": 10812,
+    "completion_tokens": 1644,
+    "reasoning_tokens": 489,
+    "api_calls": 6
+  }
+}

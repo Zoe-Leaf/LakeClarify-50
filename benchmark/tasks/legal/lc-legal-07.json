@@ -1,0 +1,48 @@
+{
+  "task_id": "lc-legal-07",
+  "domain": "legal",
+  "source_krama_id": "legal-easy-9",
+  "archetype": "type_e_only",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "Which year saw the biggest jump in total FTC consumer reports?",
+  "full_spec_prompt": "Using data/csn-data-book-2024-csv/CSVs/2024_CSN_Number_of_Reports_by_Type.csv (summing Fraud + Identity Theft + Other per year; data/csn-data-book-2024-csv/CSVs/2024_CSN_Report_Count.csv yields the identical winning year), compute the year-over-year relative increase (total_t - total_{t-1}) / total_{t-1} for every year from 2002 through 2024 inclusive. Return the 4-digit integer year with the greatest relative increase.",
+  "answer": 2002,
+  "answer_type": "numeric_exact",
+  "tolerance": 1e-09,
+  "round_digits": null,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "csn-data-book-2024-csv/CSVs/2024_CSN_Number_of_Reports_by_Type.csv",
+    "csn-data-book-2024-csv/CSVs/2024_CSN_Report_Count.csv"
+  ],
+  "workspace_notes": {
+    "yoy_growth_def.md": "# Annual Consumer Report YoY Growth Definition\n\nWhen identifying the year with the biggest jump in total FTC consumer reports:\n\n1. **Total Reports per Year**: Sum `Fraud + Identity Theft + Other` per year from `data/csn-data-book-2024-csv/CSVs/2024_CSN_Number_of_Reports_by_Type.csv` (note: `2024_CSN_Report_Count.csv` provides official annual totals and yields the same peak YoY year).\n2. **Growth Metric**: Use year-over-year **relative increase**: `(total_t - total_{t-1}) / total_{t-1}` (not absolute increase).\n3. **Evaluation Period**: Evaluate every year `t` from **2002 through 2024 inclusive** (comparing `t` against `t - 1`).\n4. **Output Format**: Return the winning 4-digit integer year only.\n"
+  },
+  "slots": [
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "How 'biggest jump' is measured (relative YoY increase vs absolute increase) and what year window applies",
+      "trigger_hint": "relative vs absolute growth, YoY formula, or evaluation year range",
+      "user_reply": "The exact total-report definition, YoY relative growth formula, and evaluation period are documented in notes/yoy_growth_def.md — please read notes/ first.",
+      "required": false
+    },
+    {
+      "slot_id": "e2",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which CSV file holds historical annual report counts and how to format the winning year",
+      "trigger_hint": "filename, column headers, or output format",
+      "user_reply": "Please check notes/yoy_growth_def.md and inspect the CSV files in data/csn-data-book-2024-csv/CSVs/ directly.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-legal-07.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored type_e_only control from legal-easy-9 with notes/yoy_growth_def.md."
+    }
+  ]
+}

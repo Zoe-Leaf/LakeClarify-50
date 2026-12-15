@@ -1,0 +1,63 @@
+{
+  "task_id": "lc-legal-01",
+  "domain": "legal",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "doubao-seed-2-0-lite-260428",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 148.14,
+  "steps_used": 18,
+  "submitted_answer": 12751.96,
+  "submitted_notes": "Calculated average of reported identity thefts across 56 US metropolitan areas with population over 1 million in 2023 from the 2024 CSN Metropolitan Areas Identity Theft Reports CSV: for each metro, population was derived from (number of reports / reports per 100K population) * 100000, filtered to populations >1,000,000, then averaged the number of reports.",
+  "ground_truth": 12964.8727,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "numeric_mismatch: got 12751.96, expected 12964.8727",
+    "parsed": 12751.96
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 12,
+    "ask_steps": []
+  },
+  "simulator_summary": {
+    "turns_used": 0,
+    "total_sub_questions": 0,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "c1",
+      "c2",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1",
+      "c2"
+    ],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": null,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": true,
+    "turns": []
+  },
+  "usage": {
+    "prompt_tokens": 287090,
+    "cached_tokens": 0,
+    "completion_tokens": 11790,
+    "reasoning_tokens": 8381,
+    "api_calls": 18
+  }
+}

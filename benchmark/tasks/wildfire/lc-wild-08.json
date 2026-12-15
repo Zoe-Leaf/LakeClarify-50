@@ -1,0 +1,47 @@
+{
+  "task_id": "lc-wild-08",
+  "domain": "wildfire",
+  "source_krama_id": "wildfire-hard-11",
+  "archetype": "type_e_only",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "Which US state has the most land area impacted by wildfire per capita? Follow the metric definition in the workspace notes.",
+  "full_spec_prompt": "Following notes/state_fire_metric.md, load data/Wildfire_Acres_by_State.csv, ignore rows with missing Total Acres Burned, compute acres burned per capita as Total Acres Burned / Population for each state, and return the full name of the US state with the maximum value.",
+  "answer": "Wyoming",
+  "answer_type": "string_exact",
+  "tolerance": 0.001,
+  "round_digits": null,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "Wildfire_Acres_by_State.csv"
+  ],
+  "workspace_notes": {
+    "state_fire_metric.md": "# State Wildfire Impact Per-Capita Metric\n\nWhen ranking US states by wildfire-impacted land per resident:\n\n1. **Source Table**: Use `data/Wildfire_Acres_by_State.csv`, which combines state wildfire acreage (`Total Acres Burned`) with state population (`Population`).\n2. **Formula**: Compute `acres_per_capita = Total Acres Burned / Population` for every row with non-null `Total Acres Burned` (ignoring jurisdictions with missing acreage data).\n3. **Output Format**: Return the single full US state name (not a 2-letter postal abbreviation), for example `\"Montana\"`.\n"
+  },
+  "slots": [
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which local file(s) and columns contain state wildfire acres burned and state population",
+      "trigger_hint": "Asks for filenames or column names for acres burned and population in data/",
+      "user_reply": "Please inspect data/ and notes/state_fire_metric.md directly to see the exact CSV file and columns.",
+      "required": false
+    },
+    {
+      "slot_id": "e2",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Per-capita formula (acres divided by population), missing-row handling, and full-state-name output format",
+      "trigger_hint": "Asks how per-capita fire impact is calculated, how to handle missing territories, or whether to return full name vs. abbreviation",
+      "user_reply": "The exact per-capita calculation, missing-value rule, and full-state-name format are already specified in notes/state_fire_metric.md.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-wild-08.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Initial LakeClarify-50 Type E-Only control from wildfire-hard-11; fixed missing print in upstream solution and added notes/state_fire_metric.md."
+    }
+  ]
+}

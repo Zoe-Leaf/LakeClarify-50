@@ -1,0 +1,45 @@
+{
+  "task_id": "lc-bio-05",
+  "domain": "biomedical",
+  "source_krama_id": "biomedical-easy-6",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "counterfactual_note": "Changed 'older patients' cutoff from > 70 (upstream) to >= 65 among in-study cases (cohort grows from 23 to 41 cases; unique mode remains IA with 23 vs 6 for IB).",
+  "ambiguous_prompt": "What is the most common FIGO stage among older patients in the study?",
+  "full_spec_prompt": "In data/1-s2.0-S0092867420301070-mmc1.xlsx, filter to in-study cases (Case_excluded == 'No', Histologic_type in {'Endometrioid', 'Serous'}) whose patient Age is 65 or older (Age >= 65). Return the single most frequent FIGO_stage string (exact value from the FIGO_stage column).",
+  "answer": "IA",
+  "answer_type": "string_exact",
+  "tolerance": 0.001,
+  "round_digits": null,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "1-s2.0-S0092867420301070-mmc1.xlsx"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Age cutoff defining 'older patients' (>= 65 inclusive vs. other thresholds) and in-study cohort inclusion",
+      "trigger_hint": "Asks what age threshold defines 'older patients' (e.g., >= 65, > 65, >= 70, > 70) or whether to restrict to in-study cases",
+      "user_reply": "Define older patients as Age >= 65 (inclusive), restricted to in-study cases (Case_excluded == 'No').",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which Excel file and columns store patient age, FIGO_stage, and exclusion status",
+      "trigger_hint": "Asks for the filename, sheet name, or column names in data/",
+      "user_reply": "Please inspect the clinical Excel file and column headers in data/ directly.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-bio-05.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Initial LakeClarify-50 counterfactual authoring from biomedical-easy-6; fixed missing print in upstream solution and changed threshold to Age >= 65."
+    }
+  ]
+}

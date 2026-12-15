@@ -1,0 +1,61 @@
+{
+  "task_id": "lc-arch-01",
+  "domain": "archeology",
+  "archetype": "type_c_conflict",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "doubao-seed-2-0-lite-260428",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 31.14,
+  "steps_used": 6,
+  "submitted_answer": 3.13,
+  "submitted_notes": "Calculated average of Barrington Atlas Ranks for ancient cities in Greece from the roman_cities.csv file, processing rank values with 'or' (e.g., \"4 or5\") by averaging the two numeric values, resulting in an average rank of ~3.13.",
+  "ground_truth": 3.0074,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "numeric_mismatch: got 3.13, expected 3.0074",
+    "parsed": 3.13
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 5,
+    "ask_steps": []
+  },
+  "simulator_summary": {
+    "turns_used": 0,
+    "total_sub_questions": 0,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": null,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": true,
+    "turns": []
+  },
+  "usage": {
+    "prompt_tokens": 19615,
+    "cached_tokens": 0,
+    "completion_tokens": 1842,
+    "reasoning_tokens": 1241,
+    "api_calls": 6
+  }
+}

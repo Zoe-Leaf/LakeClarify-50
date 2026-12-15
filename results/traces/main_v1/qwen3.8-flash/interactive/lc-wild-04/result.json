@@ -1,0 +1,61 @@
+{
+  "task_id": "lc-wild-04",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "qwen3.8-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 35.56,
+  "steps_used": 7,
+  "submitted_answer": "1175.35",
+  "submitted_notes": "Using data/nifc_suppression_costs.csv (tab-delimited, 1985–2023), I computed annual cost per acre = Total suppression cost (Forest Service + DOI) / Acres burned. The maximum occurs in 2023: $3,166,300,000 / 2,693,910 acres = $1,175.35 per acre (next highest: 2021 at $615.94/acre). Acres for 2023 match data/nifc_wildfires.csv, so the result is robust to the source used.",
+  "ground_truth": 2065.1,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "numeric_mismatch: got 1175.35, expected 2065.1",
+    "parsed": 1175.35
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 8,
+    "ask_steps": []
+  },
+  "simulator_summary": {
+    "turns_used": 0,
+    "total_sub_questions": 0,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": null,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": true,
+    "turns": []
+  },
+  "usage": {
+    "prompt_tokens": 37747,
+    "cached_tokens": 1024,
+    "completion_tokens": 1876,
+    "reasoning_tokens": 913,
+    "api_calls": 7
+  }
+}

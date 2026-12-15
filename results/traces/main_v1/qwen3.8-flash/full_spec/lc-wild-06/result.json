@@ -1,0 +1,39 @@
+{
+  "task_id": "lc-wild-06",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "mode": "full_spec",
+  "model": "qwen3.8-flash",
+  "router_model": null,
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 36.9,
+  "steps_used": 6,
+  "submitted_answer": "0.561",
+  "submitted_notes": "Aggregated NOAA monthly stats (skiprows=3) to annual sums for 2000-2024; parsed tab-delimited NIFC file stripping commas/asterisks; inner-joined on Year (25 overlapping years). Computed gap_fires = NOAA fires - NIFC fires and gap_acres = NOAA acres - NIFC acres, then scipy.stats.spearmanr on the two gap series (ties via average ranks): rho = 0.56096 -> 0.561.",
+  "ground_truth": 0.561,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 0.561
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 8,
+    "ask_steps": []
+  },
+  "simulator_summary": null,
+  "usage": {
+    "prompt_tokens": 51879,
+    "cached_tokens": 2048,
+    "completion_tokens": 1715,
+    "reasoning_tokens": 381,
+    "api_calls": 6
+  }
+}

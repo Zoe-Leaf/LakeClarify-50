@@ -1,0 +1,39 @@
+{
+  "task_id": "lc-arch-02",
+  "domain": "archeology",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "mode": "full_spec",
+  "model": "qwen3.8-flash",
+  "router_model": null,
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 57.19,
+  "steps_used": 6,
+  "submitted_answer": "8393.8997",
+  "submitted_notes": "Filtered radiocarbon DB (sheet 1, all-NaN rows/cols dropped) to Region == 'Malta' → 14 rows; earliest cal year = 1950-6412 = -4462 (date 6412 BP), latest = 1950-6005 = -4055 (date 6005 BP). In climateMeasurements.xlsx (header row 6, all-NaN rows/cols dropped), used unrounded 'Age_ky' paired with 'K' (7507 complete pairs) and matched date/1000 by nearest neighbor: 6.412 → Age_ky 6.43779 (K=8484.93363939211), 6.005 → Age_ky 6.02331 (K=8302.86581563865). Mean of the two endpoint K values = 8393.89972751538 → 8393.8997 (ppm).",
+  "ground_truth": 8393.8997,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 8393.8997
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 8,
+    "ask_steps": []
+  },
+  "simulator_summary": null,
+  "usage": {
+    "prompt_tokens": 35248,
+    "cached_tokens": 0,
+    "completion_tokens": 2434,
+    "reasoning_tokens": 697,
+    "api_calls": 6
+  }
+}

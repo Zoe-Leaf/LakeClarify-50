@@ -1,0 +1,47 @@
+{
+  "task_id": "lc-legal-09",
+  "domain": "legal",
+  "source_krama_id": "legal-easy-12",
+  "archetype": "type_e_only",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "How many top report categories are needed to cover the bulk of FTC consumer reports in 2024?",
+  "full_spec_prompt": "Using data/csn-data-book-2024-csv/CSVs/2024_CSN_Report_Categories.csv, rank 2024 report categories from highest to lowest share and find the minimum integer count of top categories whose cumulative share is at least 50% (>= 50%) of total 2024 reports. Return a single integer.",
+  "answer": 3,
+  "answer_type": "numeric_exact",
+  "tolerance": 1e-09,
+  "round_digits": null,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "csn-data-book-2024-csv/CSVs/2024_CSN_Report_Categories.csv"
+  ],
+  "workspace_notes": {
+    "category_concentration.md": "# 2024 Report Category Concentration Metric\n\nTo measure how many top categories cover the bulk of 2024 FTC Consumer Sentinel reports:\n\n1. **Source Table**: Use `data/csn-data-book-2024-csv/CSVs/2024_CSN_Report_Categories.csv` (note: file contains Latin-1 / Windows-1252 punctuation in its footer).\n2. **Ranking Rule**: Rank all listed 2024 report categories from **highest to lowest** report count / percentage share.\n3. **Concentration Threshold**: Find the **minimum integer count** of top categories whose cumulative percentage share is **>= 50%** of total 2024 reports.\n4. **Output Format**: Return that minimum count as a single integer.\n"
+  },
+  "slots": [
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "What cumulative share threshold defines 'the bulk' of 2024 report categories and how categories are ranked",
+      "trigger_hint": "threshold percentage (50%, 80%, etc.) or cumulative share definition",
+      "user_reply": "The exact cumulative concentration threshold and ranking rule are documented in notes/category_concentration.md — please inspect notes/ directly.",
+      "required": false
+    },
+    {
+      "slot_id": "e2",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which CSV file lists 2024 report categories and percentages",
+      "trigger_hint": "filename, column headers, or encoding",
+      "user_reply": "Please check notes/category_concentration.md and inspect the CSV files inside data/csn-data-book-2024-csv/CSVs/ directly.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-legal-09.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored type_e_only control from legal-easy-12 with notes/category_concentration.md."
+    }
+  ]
+}

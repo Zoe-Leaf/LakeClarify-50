@@ -1,0 +1,39 @@
+{
+  "task_id": "lc-legal-01",
+  "domain": "legal",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "mode": "full_spec",
+  "model": "glm-5.3-flash",
+  "router_model": null,
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 363.77,
+  "steps_used": 9,
+  "submitted_answer": "12964.8727",
+  "submitted_notes": "Parsed the 387-MSA table from metropolitan_statistics.html (2020 census, 2024 estimate); estimated 2023 population via pop_2020 + 0.75*(pop_2024 - pop_2020), selecting 55 MSAs > 1,000,000 (int/float cutoff identical). Read 52 state CSVs, deduplicated identical MSA rows (401 unique), matched names by city-state portion normalized (lowercased, MSA/Micropolitan suffix stripped, non-alphanumeric removed); 38 unmatched entries were micropolitan or Puerto Rico MSAs and were dropped. Mean of '# of Reports' across the 55 matched >1M MSAs = 12964.872727 → 12964.8727.",
+  "ground_truth": 12964.8727,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 12964.8727
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 10,
+    "ask_steps": []
+  },
+  "simulator_summary": null,
+  "usage": {
+    "prompt_tokens": 41321,
+    "cached_tokens": 5182,
+    "completion_tokens": 3881,
+    "reasoning_tokens": 633,
+    "api_calls": 9
+  }
+}

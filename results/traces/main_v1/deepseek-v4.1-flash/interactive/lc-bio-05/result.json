@@ -1,0 +1,58 @@
+{
+  "task_id": "lc-bio-05",
+  "domain": "biomedical",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "deepseek-v4.1-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 54.78,
+  "steps_used": 8,
+  "submitted_answer": "IA",
+  "submitted_notes": "Used data/1-s2.0-S0092867420301070-mmc1.xlsx (CPTAC UCEC clinical meta table, 153 patients). Age and FIGO_stage are both missing for the same 52 patients, leaving 101 evaluable patients (median age 64, range 38-90). FIGO stage IA is the mode under every plausible \"older\" cutoff (>=60: 38/69; >=64/above-median: 24/44; >=65: 24/44; >=70: 13/26), so the answer is insensitive to the definition.",
+  "ground_truth": "IA",
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": "ia"
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 8,
+    "ask_steps": []
+  },
+  "simulator_summary": {
+    "turns_used": 0,
+    "total_sub_questions": 0,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": null,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": true,
+    "turns": []
+  },
+  "usage": {
+    "prompt_tokens": 30195,
+    "cached_tokens": 25344,
+    "completion_tokens": 1342,
+    "reasoning_tokens": 244,
+    "api_calls": 8
+  }
+}

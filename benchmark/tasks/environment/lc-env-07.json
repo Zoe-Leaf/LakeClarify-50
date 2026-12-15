@@ -1,0 +1,61 @@
+{
+  "task_id": "lc-env-07",
+  "domain": "environment",
+  "source_krama_id": "environment-hard-8",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "What percentage of water samples that failed swimming standards at Boston Harbor beaches had rainfall within 24 hours prior to sampling?",
+  "full_spec_prompt": "Using data/boston-harbor-beaches.txt and all eight Boston Harbor *_beach_datasheet.csv files (constitution, pleasure_bay_and_castle_island, city_point, m_street, carson, malibu, tenean, and wollaston), reshape each multi-location datasheet into one row per (Date, Location) sample. Adjust censored Enterococcus readings indicated by the paired Tag column (Tag == '<' -> Enterococcus / 2; Tag == '>' -> Enterococcus). A sample meets swimming standards if Enterococcus <= 104 counts per 100 mL, so samples with Enterococcus strictly greater than 104 fail standards. Across all failing samples in all available years and sampling locations, compute the percentage that had 1-Day Rain strictly greater than 0, and return a 0–100 percentage rounded to 2 decimal places.",
+  "answer": 54.03,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.0001,
+  "round_digits": 2,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "boston-harbor-beaches.txt",
+    "constitution_beach_datasheet.csv",
+    "carson_beach_datasheet.csv",
+    "pleasure_bay_and_castle_island_beach_datasheet.csv",
+    "m_street_beach_datasheet.csv",
+    "city_point_beach_datasheet.csv",
+    "malibu_beach_datasheet.csv",
+    "tenean_beach_datasheet.csv",
+    "wollaston_beach_datasheet.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "Swimming standard Enterococcus threshold and handling of censored Tag qualifiers ('<' / '>') in the Boston Harbor beach datasheets, which lack a Violation column",
+      "trigger_hint": "Must mention that the Boston Harbor *_beach_datasheet.csv files have numeric Enterococcus counts (and censored '<'/'>' Tag entries) instead of a Violation/pass-fail column",
+      "user_reply": "A sample meets swimming standards if Enterococcus is <= 104 counts per 100 mL (so strictly > 104 fails). For censored entries indicated by the Tag column, treat '<' (less than x) as x/2 and '>' (greater than x) as x. Count rainfall within 24 hours prior to sampling as 1-Day Rain > 0 across all available years and sampling locations.",
+      "required": true
+    },
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Output scale (0–100 percentage vs 0–1 proportion) and decimal rounding precision",
+      "trigger_hint": "percentage vs proportion, 0-100 scale, or decimal rounding precision",
+      "user_reply": "Return the answer as a 0–100 percentage rounded to 2 decimal places.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which files list and store Boston Harbor beach datasheets, and which column records 24-hour prior rainfall",
+      "trigger_hint": "boston-harbor-beaches.txt, which *_datasheet.csv files belong to Boston Harbor, or 1-Day Rain column name",
+      "user_reply": "Please inspect data/boston-harbor-beaches.txt and the *_beach_datasheet.csv files and headers in data/ directly.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-env-07.py",
+  "revision_history": [
+    {
+      "version": "v1.0",
+      "note": "Initial LakeClarify-50 Type C-Conflict task derived from environment-hard-8 (fixed pandas 3 multi-index bug & added censored Tag parsing -> 54.03)."
+    }
+  ]
+}

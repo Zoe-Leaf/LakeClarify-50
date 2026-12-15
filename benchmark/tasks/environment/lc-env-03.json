@@ -1,0 +1,46 @@
+{
+  "task_id": "lc-env-03",
+  "domain": "environment",
+  "source_krama_id": "environment-easy-3",
+  "archetype": "type_c_conflict",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "How many beaches had a higher bacterial exceedance rate in 2013 compared to 2012?",
+  "full_spec_prompt": "Using data/water-body-testing-2012.csv and data/water-body-testing-2013.csv, compute each beach's bacterial exceedance rate (count of Violation == 'yes' / total samples) for 2012 and 2013. Uniquely identify each beach by (Community Code, County Code, lowercased Beach Name) — equivalently (Community, lowercased Beach Name) — exclude beaches that have no samples in 2012 (inner join beaches present in both years), and return the integer count of beaches whose 2013 exceedance rate was strictly higher than their 2012 exceedance rate.",
+  "answer": 268,
+  "answer_type": "numeric_exact",
+  "tolerance": 1e-06,
+  "round_digits": null,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "water-body-testing-2012.csv",
+    "water-body-testing-2013.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "How to handle beaches present in 2013 with zero/missing samples in 2012, and how to disambiguate identical beach names across different communities",
+      "trigger_hint": "Must mention that some beaches sampled in 2013 are missing/have zero samples in 2012, or that identical beach names appear in multiple communities",
+      "user_reply": "Exclude beaches that have no samples in 2012 (compare only beaches sampled in both 2012 and 2013), and identify each distinct beach by Community Code, County Code, and lowercased Beach Name (equivalently Community + Beach Name) so beaches sharing a name across different towns are kept distinct.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which CSV files contain 2012 and 2013 beach testing data and which column stores bacterial violations",
+      "trigger_hint": "filenames water-body-testing-2012.csv / water-body-testing-2013.csv, or Violation column name",
+      "user_reply": "Please inspect the CSV files and column headers in data/ directly to locate the 2012 and 2013 beach testing files and the Violation column.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-env-03.py",
+  "revision_history": [
+    {
+      "version": "v1.0",
+      "note": "Initial LakeClarify-50 Type C-Conflict task derived from environment-easy-3 (verified beach key & missing-2012 exclusion -> 268)."
+    }
+  ]
+}

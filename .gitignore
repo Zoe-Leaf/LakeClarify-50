@@ -1,0 +1,21 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Raw external data lake (fetched via `python scripts/setup_data.py`)
+data/
+
+# Python / pytest / temporary runtime workspaces
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Raw full per-run sandboxes (flat CSV tables, suite summaries & sampled traces are tracked)
+results/evals/
+results/ci_tmp/
+
+.DS_Store

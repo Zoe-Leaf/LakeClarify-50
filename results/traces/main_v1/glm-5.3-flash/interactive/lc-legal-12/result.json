@@ -1,0 +1,58 @@
+{
+  "task_id": "lc-legal-12",
+  "domain": "legal",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "glm-5.3-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 308.27,
+  "steps_used": 12,
+  "submitted_answer": "Florida",
+  "submitted_notes": "Using the 2024 Consumer Sentinel Network metropolitan identity theft data, the metro area with the highest concentration of identity theft reports is Miami-Fort Lauderdale-West Palm Beach, FL (903 reports per 100,000 population; 55,457 reports), ranked #1 nationally — so Florida is the state.",
+  "ground_truth": "Delaware",
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "string_mismatch: got 'Florida', expected 'Delaware'",
+    "parsed": "florida"
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 14,
+    "ask_steps": []
+  },
+  "simulator_summary": {
+    "turns_used": 0,
+    "total_sub_questions": 0,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "c1"
+    ],
+    "required_user_slots": [],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": null,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": true,
+    "turns": []
+  },
+  "usage": {
+    "prompt_tokens": 78765,
+    "cached_tokens": 36984,
+    "completion_tokens": 2847,
+    "reasoning_tokens": 1016,
+    "api_calls": 12
+  }
+}

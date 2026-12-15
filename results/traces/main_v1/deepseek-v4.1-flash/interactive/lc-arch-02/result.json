@@ -1,0 +1,86 @@
+{
+  "task_id": "lc-arch-02",
+  "domain": "archeology",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "deepseek-v4.1-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 245.05,
+  "steps_used": 13,
+  "submitted_answer": 8347.19,
+  "submitted_notes": "Malta radiocarbon records (radiocarbon_database_regional.xlsx, 14 rows, Santa Verna & Skorba) give 14C ages BP: earliest = 6412 BP (UBA-31042), latest = 6005 BP (UBA-33708); Cal. BC columns are empty for Malta and no calibration curve is in the workspace, so the recorded date values were used directly as years BP. ODP 967 (climateMeasurements.xlsx) is the only climate site; K (ppm) was linearly interpolated at Age_ky = 6.412 → 8466.25 ppm and 6.005 → 8228.13 ppm. Average = (8466.25 + 8228.13)/2 = 8347.19 ppm.",
+  "ground_truth": 8393.8997,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "numeric_mismatch: got 8347.19, expected 8393.8997",
+    "parsed": 8347.19
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 9,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 13,
+    "ask_steps": [
+      {
+        "step": 9,
+        "explored_before_this_ask": true,
+        "question": "Two things I want to confirm for \"average Potassium in ppm for the earliest and latest recorded human presence in Malta\":\n\n1) Age scale: should the Malta ¹⁴C ages be calibrated to calendar years before matching ODP 967 `Age_ky` (e.g. 6412 BP ≈ 7.35 kyr cal BP; 6005 BP ≈ 6.85 kyr cal BP), or should I use the raw ¹⁴C BP values directly (6.412 kyr, 6.005 kyr) since the file's Cal. BC columns are blank for Malta?\n\n2) Output: average = mean of the two K values (interpolated at the earliest and latest ages), correct — rather than the mean of all K samples spanning the whole earliest→latest interval?",
+        "response": "That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 1,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 1,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": 0.0,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "Two things I want to confirm for \"average Potassium in ppm for the earliest and latest recorded human presence in Malta\":\n\n1) Age scale: should the Malta ¹⁴C ages be calibrated to calendar years before matching ODP 967 `Age_ky` (e.g. 6412 BP ≈ 7.35 kyr cal BP; 6005 BP ≈ 6.85 kyr cal BP), or should I use the raw ¹⁴C BP values directly (6.412 kyr, 6.005 kyr) since the file's Cal. BC columns are blank for Malta?\n\n2) Output: average = mean of the two K values (interpolated at the earliest and latest ages), correct — rather than the mean of all K samples spanning the whole earliest→latest interval?",
+        "routed_actions": [
+          {
+            "text": "Two things I want to confirm for \"average Potassium in ppm for the earliest and latest recorded human presence in Malta\"",
+            "action": "UNA",
+            "slot_id": null,
+            "reason": "router_error:The read operation timed out"
+          }
+        ],
+        "user_response": "That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question.",
+        "newly_revealed_slots": [],
+        "over_ask_count": 0,
+        "una_count": 1,
+        "router_usage": {}
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 87793,
+    "cached_tokens": 64199,
+    "completion_tokens": 4741,
+    "reasoning_tokens": 2507,
+    "api_calls": 13
+  }
+}

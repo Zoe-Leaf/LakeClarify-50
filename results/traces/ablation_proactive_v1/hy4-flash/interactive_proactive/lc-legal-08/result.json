@@ -1,0 +1,156 @@
+{
+  "task_id": "lc-legal-08",
+  "domain": "legal",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "hy4-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 134.19,
+  "steps_used": 10,
+  "submitted_answer": [
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "submitted_notes": "",
+  "ground_truth": [
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "list_exact_match",
+    "parsed": [
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ]
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 7,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 12,
+    "ask_steps": [
+      {
+        "step": 7,
+        "explored_before_this_ask": true,
+        "question": "How should “dominant share” be defined for this question? In `2024_CSN_Number_of_Reports_by_Type.csv`, Fraud is the largest of the three report types in every year from 2001–2014 and again in 2019, but it exceeds 50% of all reports only in 2010–2014 and 2019. Should “dominant” mean (A) a majority (>50% of Fraud + Identity Theft + Other reports) or (B) simply the largest single report type?",
+        "response": "Define a dominant share as Fraud reports being at least 45% (>= 45%, inclusive) of total reports (Fraud + Identity Theft + Other) for that year, and return a sorted JSON list of integer years in ascending order."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 1,
+    "valid_sub_questions": 1,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [],
+    "revealed_slots": [
+      "u1"
+    ],
+    "user_info_recall": 1.0,
+    "question_precision": 1.0,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "How should “dominant share” be defined for this question? In `2024_CSN_Number_of_Reports_by_Type.csv`, Fraud is the largest of the three report types in every year from 2001–2014 and again in 2019, but it exceeds 50% of all reports only in 2010–2014 and 2019. Should “dominant” mean (A) a majority (>50% of Fraud + Identity Theft + Other reports) or (B) simply the largest single report type?",
+        "routed_actions": [
+          {
+            "text": "Should 'dominant share' mean Fraud exceeds 50% of all reports, or simply that Fraud is the largest single report type?",
+            "action": "USER_ONLY",
+            "slot_id": "u1",
+            "reason": "Asks for the threshold/criteria defining a dominant share"
+          }
+        ],
+        "user_response": "Define a dominant share as Fraud reports being at least 45% (>= 45%, inclusive) of total reports (Fraud + Identity Theft + Other) for that year, and return a sorted JSON list of integer years in ascending order.",
+        "newly_revealed_slots": [
+          "u1"
+        ],
+        "over_ask_count": 0,
+        "una_count": 0,
+        "router_usage": {
+          "prompt_tokens": 852,
+          "completion_tokens": 510,
+          "total_tokens": 1362,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 852
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 418,
+            "text_tokens": 91
+          }
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 70250,
+    "cached_tokens": 37376,
+    "completion_tokens": 1798,
+    "reasoning_tokens": 668,
+    "api_calls": 10
+  }
+}

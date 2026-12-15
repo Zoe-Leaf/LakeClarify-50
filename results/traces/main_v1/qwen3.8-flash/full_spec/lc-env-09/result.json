@@ -1,0 +1,39 @@
+{
+  "task_id": "lc-env-09",
+  "domain": "environment",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "mode": "full_spec",
+  "model": "qwen3.8-flash",
+  "router_model": null,
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 93.98,
+  "steps_used": 11,
+  "submitted_answer": "0.206",
+  "submitted_notes": "Only Wollaston Beach (Quincy, 90.2% pop. in EJ BGs) qualifies among Boston Harbor marine beaches (Boston = 84.4%). Reshaped wollaston_beach_datasheet.csv into long format (Date, Location, rain columns, Tag, Enterococcus): 7,616 obs, 7,585 with valid Enterococcus + 3-Day Rain. Adjusted censored values ('<' → x/2, '>' → x). Pearson r(3-Day Rain, adjusted Enterococcus) = 0.206001 → 0.206.",
+  "ground_truth": 0.206,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 0.206
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 14,
+    "ask_steps": []
+  },
+  "simulator_summary": null,
+  "usage": {
+    "prompt_tokens": 129091,
+    "cached_tokens": 0,
+    "completion_tokens": 4598,
+    "reasoning_tokens": 1844,
+    "api_calls": 11
+  }
+}

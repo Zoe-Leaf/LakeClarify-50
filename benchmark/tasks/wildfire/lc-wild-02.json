@@ -1,0 +1,46 @@
+{
+  "task_id": "lc-wild-02",
+  "domain": "wildfire",
+  "source_krama_id": "wildfire-easy-2",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "Which NIFC geographic area covers the most US states?",
+  "full_spec_prompt": "Load US state geometries from data/usa.gpkg (dissolved by adm1_name) and NIFC Geographic Area polygons from data/nifc_geographic_areas.gpkg (reprojected to match usa.gpkg's CRS). Count how many unique US states each NIFC geographic area covers under geometric intersection (predicate='intersects', so any spatial overlap or boundary touch counts). Identify the NIFC geographic area with the highest state count and return its short GACCAbbreviation code (not the full coordination center name).",
+  "answer": "EACC",
+  "answer_type": "string_exact",
+  "tolerance": 0.001,
+  "round_digits": null,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "usa.gpkg",
+    "nifc_geographic_areas.gpkg"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Spatial coverage rule (geometric intersection vs. containment/majority area) and output format (short GACC abbreviation vs. full name)",
+      "trigger_hint": "Asks what 'covers' means spatially (intersects/overlaps/contains) or whether to output the short abbreviation or full coordination center name",
+      "user_reply": "Use geometric intersection (any state polygon that intersects the NIFC area counts), and return the short GACC abbreviation (e.g., the 4-letter code) rather than the full center name.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which GeoPackage files, coordinate reference systems, or columns store US state boundaries and NIFC geographic areas",
+      "trigger_hint": "Asks for .gpkg filenames, CRS, or attribute column names in data/",
+      "user_reply": "Please inspect the GeoPackage (.gpkg) files and their columns in data/ directly using GeoPandas.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-wild-02.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Initial LakeClarify-50 authoring from wildfire-easy-2 (spatial intersection rule + short abbreviation format)."
+    }
+  ]
+}

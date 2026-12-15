@@ -1,0 +1,53 @@
+{
+  "task_id": "lc-legal-13",
+  "domain": "legal",
+  "source_krama_id": "legal-hard-29",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "Among larger states, which single-state metropolitan area accounts for the highest percentage of fraud reports in its own state?",
+  "full_spec_prompt": "Using the per-state CSV files in data/csn-data-book-2024-csv/CSVs/State MSA Fraud and Other data/, restrict to US states (excluding Puerto Rico and District of Columbia) that have at least 5 listed metropolitan/statistical areas. For each qualifying state, include reports from cross-state areas in the state's total denominator when calculating each area's percentage of state fraud reports, while restricting candidate winners to single-state metropolitan areas (no hyphen '-' in the state code after the comma). Return the full official MSA name of the winning area.",
+  "answer": "Atlanta-Sandy Springs-Roswell, GA Metropolitan Statistical Area",
+  "answer_type": "string_exact",
+  "tolerance": 0.001,
+  "round_digits": null,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "csn-data-book-2024-csv/CSVs/State MSA Fraud and Other data/*.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "Whether cross-state MSAs inside each state's fraud CSV are included in the state denominator, whether non-state territories (Puerto Rico/DC) are excluded, and naming format",
+      "trigger_hint": "Must explicitly mention that state fraud CSVs contain cross-state/multi-state MSAs (or non-state territories like Puerto Rico/DC) affecting the state denominator or candidate set",
+      "user_reply": "Include reports from cross-state areas in each state's denominator while restricting the candidate winner to single-state metropolitan areas, restrict to the 50 US states (excluding territories like Puerto Rico and DC), and return the full official MSA name from the CSV.",
+      "required": true
+    },
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Definition of 'larger states' (minimum number of metropolitan areas threshold)",
+      "trigger_hint": "definition of 'larger states', minimum MSA count, or population cutoff",
+      "user_reply": "Define 'larger states' as US states with at least 5 metropolitan areas listed in their CSV file.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which folder and CSV files hold per-state MSA fraud report counts",
+      "trigger_hint": "directory path, filenames, or column headers for state MSA fraud data",
+      "user_reply": "Please inspect the subdirectories and CSV files inside data/csn-data-book-2024-csv/CSVs/ directly.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-legal-13.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored from upstream legal-hard-29; replaced deprecated pandas inplace sort_values."
+    }
+  ]
+}

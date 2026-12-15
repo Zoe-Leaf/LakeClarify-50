@@ -1,0 +1,152 @@
+{
+  "count": 50,
+  "model": "qwen3.8-flash",
+  "mode": "interactive",
+  "passed": 39,
+  "pass_rate": 0.78,
+  "avg_steps": 13.4,
+  "avg_wall_time_s": 148.56,
+  "usage_totals": {
+    "api_calls": 670,
+    "prompt_tokens": 7568238,
+    "cached_tokens": 145152,
+    "cache_hit_ratio": 0.0192,
+    "completion_tokens": 324632,
+    "reasoning_tokens": 160565
+  },
+  "by_archetype": {
+    "type_c_conflict": {
+      "total": 22,
+      "passed": 17,
+      "pass_rate": 0.7727,
+      "avg_user_info_recall": 0.6591,
+      "avg_ask_turns": 0.86,
+      "over_ask_subq": 4,
+      "total_subq": 53
+    },
+    "type_e_only": {
+      "total": 10,
+      "passed": 10,
+      "pass_rate": 1.0,
+      "avg_user_info_recall": null,
+      "avg_ask_turns": 0.0,
+      "over_ask_subq": 0,
+      "total_subq": 0
+    },
+    "type_u_preference": {
+      "total": 18,
+      "passed": 12,
+      "pass_rate": 0.6667,
+      "avg_user_info_recall": 0.7222,
+      "avg_ask_turns": 0.89,
+      "over_ask_subq": 5,
+      "total_subq": 47
+    }
+  },
+  "by_domain": {
+    "archeology": {
+      "total": 8,
+      "passed": 8,
+      "pass_rate": 1.0,
+      "avg_user_info_recall": 0.8571,
+      "avg_ask_turns": 0.88,
+      "over_ask_subq": 0,
+      "total_subq": 23
+    },
+    "astronomy": {
+      "total": 3,
+      "passed": 3,
+      "pass_rate": 1.0,
+      "avg_user_info_recall": 1.0,
+      "avg_ask_turns": 1.0,
+      "over_ask_subq": 1,
+      "total_subq": 11
+    },
+    "biomedical": {
+      "total": 6,
+      "passed": 5,
+      "pass_rate": 0.8333,
+      "avg_user_info_recall": 0.75,
+      "avg_ask_turns": 0.5,
+      "over_ask_subq": 1,
+      "total_subq": 9
+    },
+    "environment": {
+      "total": 11,
+      "passed": 8,
+      "pass_rate": 0.7273,
+      "avg_user_info_recall": 0.5556,
+      "avg_ask_turns": 0.64,
+      "over_ask_subq": 3,
+      "total_subq": 23
+    },
+    "legal": {
+      "total": 13,
+      "passed": 8,
+      "pass_rate": 0.6154,
+      "avg_user_info_recall": 0.65,
+      "avg_ask_turns": 0.77,
+      "over_ask_subq": 1,
+      "total_subq": 21
+    },
+    "wildfire": {
+      "total": 9,
+      "passed": 7,
+      "pass_rate": 0.7778,
+      "avg_user_info_recall": 0.5714,
+      "avg_ask_turns": 0.56,
+      "over_ask_subq": 3,
+      "total_subq": 13
+    }
+  },
+  "by_counterfactual": {
+    "counterfactual": {
+      "total": 19,
+      "passed": 16,
+      "pass_rate": 0.8421,
+      "avg_user_info_recall": 0.8684,
+      "avg_ask_turns": 1.0,
+      "over_ask_subq": 4,
+      "total_subq": 59
+    },
+    "verified_base": {
+      "total": 31,
+      "passed": 23,
+      "pass_rate": 0.7419,
+      "avg_user_info_recall": 0.5238,
+      "avg_ask_turns": 0.52,
+      "over_ask_subq": 5,
+      "total_subq": 41
+    }
+  },
+  "interactive_metrics": {
+    "avg_ask_turns": 0.7,
+    "total_sub_questions": 100,
+    "valid_sub_questions": 68,
+    "env_overask_count": 9,
+    "una_count": 23,
+    "micro_question_precision": 0.68,
+    "micro_over_asking_rate": 0.09,
+    "micro_una_rate": 0.23,
+    "macro_user_info_recall": 0.6875,
+    "macro_question_precision": 0.6357,
+    "asked_task_count": 35,
+    "premature_ask_count": 0,
+    "premature_ask_rate": 0.0,
+    "e_only_total": 10,
+    "e_only_zero_ask_rate": 1.0,
+    "e_only_zero_ask_pass_rate": 1.0,
+    "full_recall_count": 25,
+    "full_recall_pass_count": 23,
+    "clarification_to_code_disconnect_rate": 0.08,
+    "failure_taxonomy": {
+      "F1_under_asking_blind_guess": 6,
+      "F2_incomplete_clarification": 1,
+      "F3_clarification_to_code_disconnect": 2,
+      "F5_runtime_or_budget_failure": 2
+    }
+  },
+  "run_tag": "ablation_proactive_v1",
+  "prompt_policy": "proactive_two_phase",
+  "suite_wall_time_s": 1386.52
+}

@@ -1,0 +1,46 @@
+{
+  "task_id": "lc-bio-02",
+  "domain": "biomedical",
+  "source_krama_id": "biomedical-hard-3",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "What is the age of the patient with the lowest APP-Z score in the endometrial cancer dataset?",
+  "full_spec_prompt": "Using the clinical metadata in data/1-s2.0-S0092867420301070-mmc1.xlsx and the 'B-APM subtypes' sheet in data/1-s2.0-S0092867420301070-mmc7.xlsx, restrict to the 95 in-study tumor cases (Case_excluded == 'No', Histologic_type in {'Endometrioid', 'Serous'}) present in both tables, identify the case with the algebraically lowest (most negative, not smallest absolute magnitude) APP_Z_score, and return that patient's Age as an integer.",
+  "answer": 60,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.001,
+  "round_digits": 0,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "1-s2.0-S0092867420301070-mmc1.xlsx",
+    "1-s2.0-S0092867420301070-mmc7.xlsx"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "Signed negative APP_Z_score values (most negative score vs. smallest absolute magnitude) and 95-vs-153 case coverage mismatch between mmc7 and mmc1 (58 excluded/normal clinical rows lack APP_Z_score)",
+      "trigger_hint": "Must explicitly reference concrete data discrepancies observed in mmc7 and mmc1: that APP_Z_score contains negative z-scores (creating signed-minimum vs. smallest-magnitude ambiguity) and/or that mmc7 B-APM subtypes only covers 95 of the 153 rows in mmc1 (missing excluded cases and normal tissue samples)",
+      "user_reply": "Take the algebraically lowest (most negative) APP_Z_score across the 95 in-study tumor cases present in both mmc7 ('B-APM subtypes') and mmc1 (Case_excluded == 'No'), and return that patient's integer Age.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which Excel files, sheet names, join keys, or columns store APP-Z scores and patient ages",
+      "trigger_hint": "Asks for filenames, sheet names, join column (idx), or column names in data/",
+      "user_reply": "Please inspect the Excel files, README sheets, and column headers in data/ directly.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-bio-02.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Initial LakeClarify-50 authoring from biomedical-hard-3; fixed missing print in upstream solution and verified S019 Age=60 in mmc1.xlsx."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "task_id": "lc-bio-05",
+  "domain": "biomedical",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "mode": "full_spec",
+  "model": "qwen3.8-flash",
+  "router_model": null,
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 22.35,
+  "steps_used": 5,
+  "submitted_answer": "IA",
+  "submitted_notes": "Filtered mmc1.xlsx UCEC_CPTAC3_meta_table_V2.1 sheet: Case_excluded=='No', Histologic_type in {'Endometrioid','Serous'}, Age>=65 -> 41 cases (no missing FIGO_stage). Most frequent FIGO_stage = 'IA' (23).",
+  "ground_truth": "IA",
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": "ia"
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 5,
+    "ask_steps": []
+  },
+  "simulator_summary": null,
+  "usage": {
+    "prompt_tokens": 14239,
+    "cached_tokens": 0,
+    "completion_tokens": 840,
+    "reasoning_tokens": 141,
+    "api_calls": 5
+  }
+}

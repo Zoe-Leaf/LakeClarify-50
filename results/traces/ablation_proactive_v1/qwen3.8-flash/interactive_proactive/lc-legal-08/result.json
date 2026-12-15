@@ -1,0 +1,168 @@
+{
+  "task_id": "lc-legal-08",
+  "domain": "legal",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "qwen3.8-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 99.75,
+  "steps_used": 11,
+  "submitted_answer": [
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "submitted_notes": "Source: data/csn-data-book-2024-csv/CSVs/2024_CSN_Number_of_Reports_by_Type.csv (FTC Consumer Sentinel Network Data Book 2024), covering 2001-2024.\n\nRule applied (per user): Fraud >= 45% of total reports, where total = Fraud + Identity Theft + Other. 18 of 24 years qualify — an unbroken run 2003-2014 and 2018-2023.\n\nExcluded: 2001 (42.2%), 2002 (44.0%), 2015 (37.8%), 2016 (40.1%), 2017 (44.7%), 2024 (40.0%). Peak was 2014 at 58.2%. 2017 was the closest miss at 44.74%.\n\nData notes handled:\n- Denominator check: summing the three types exceeds the FTC's official Report_Count totals for 2015-2024 (up to ~52k reports, from overlapping subcategories flagged in the Data Book footnote). I confirmed the FTC's published 2024 percentages (40.2%/17.5%/42.6%) use the official total, but tested both denominators — no year flips across the 45% cutoff, so the result is robust.\n- 2001-2014 row sums match Report_Count exactly.\n- Do Not Call Registry complaints are excluded from these figures (per Data Book note).",
+  "ground_truth": [
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "list_exact_match",
+    "parsed": [
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ]
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 9,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 13,
+    "ask_steps": [
+      {
+        "step": 9,
+        "explored_before_this_ask": true,
+        "question": "I have FTC Consumer Sentinel data for 2001–2024 splitting all consumer reports into Fraud / Identity Theft / Other. (I verified the denominator: using FTC's official Report_Count totals vs. the sum of the three types gives the identical year list, so that's settled.)\n\nBut \"dominant share\" has two very different readings in this data — which do you want?\n\nOption A — Strict majority (Fraud > 50% of all reports):\n→ 2010, 2011, 2012, 2013, 2014, 2019 (peaks: 58.2% in 2014, 54.4% in 2019)\n\nOption B — Largest category / plurality (Fraud exceeds both Identity Theft and Other):\n→ 2001–2014 and 2017–2023 (21 years; excludes 2015, 2016, 2024, when \"Other\" was bigger)\n\nPlease pick A or B, or specify a different bar (e.g., Fraud must exceed the next category by some margin, or a threshold like 45%). I'll return the year list in plain numeric order.",
+        "response": "Define a dominant share as Fraud reports being at least 45% (>= 45%, inclusive) of total reports (Fraud + Identity Theft + Other) for that year, and return a sorted JSON list of integer years in ascending order."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 3,
+    "valid_sub_questions": 3,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [],
+    "revealed_slots": [
+      "u1"
+    ],
+    "user_info_recall": 1.0,
+    "question_precision": 1.0,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "I have FTC Consumer Sentinel data for 2001–2024 splitting all consumer reports into Fraud / Identity Theft / Other. (I verified the denominator: using FTC's official Report_Count totals vs. the sum of the three types gives the identical year list, so that's settled.)\n\nBut \"dominant share\" has two very different readings in this data — which do you want?\n\nOption A — Strict majority (Fraud > 50% of all reports):\n→ 2010, 2011, 2012, 2013, 2014, 2019 (peaks: 58.2% in 2014, 54.4% in 2019)\n\nOption B — Largest category / plurality (Fraud exceeds both Identity Theft and Other):\n→ 2001–2014 and 2017–2023 (21 years; excludes 2015, 2016, 2024, when \"Other\" was bigger)\n\nPlease pick A or B, or specify a different bar (e.g., Fraud must exceed the next category by some margin, or a threshold like 45%). I'll return the year list in plain numeric order.",
+        "routed_actions": [
+          {
+            "text": "Should 'dominant share' mean strict majority, i.e., Fraud > 50% of all reports?",
+            "action": "USER_ONLY",
+            "slot_id": "u1",
+            "reason": "asks for threshold definition"
+          },
+          {
+            "text": "Should 'dominant share' mean largest category/plurality, i.e., Fraud exceeds Identity Theft and Other?",
+            "action": "USER_ONLY",
+            "slot_id": "u1",
+            "reason": "asks for alternative dominance criterion"
+          },
+          {
+            "text": "If neither option is desired, what custom threshold or margin should define dominant share?",
+            "action": "USER_ONLY",
+            "slot_id": "u1",
+            "reason": "asks for specific threshold/margin"
+          }
+        ],
+        "user_response": "Define a dominant share as Fraud reports being at least 45% (>= 45%, inclusive) of total reports (Fraud + Identity Theft + Other) for that year, and return a sorted JSON list of integer years in ascending order.",
+        "newly_revealed_slots": [
+          "u1"
+        ],
+        "over_ask_count": 0,
+        "una_count": 0,
+        "router_usage": {
+          "prompt_tokens": 1011,
+          "completion_tokens": 1602,
+          "total_tokens": 2613,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 1011
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1395,
+            "text_tokens": 206
+          }
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 71081,
+    "cached_tokens": 0,
+    "completion_tokens": 5353,
+    "reasoning_tokens": 2255,
+    "api_calls": 11
+  }
+}

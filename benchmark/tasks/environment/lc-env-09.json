@@ -1,0 +1,56 @@
+{
+  "task_id": "lc-env-09",
+  "domain": "environment",
+  "source_krama_id": "environment-hard-10",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "counterfactual_note": "Fixed TWO real upstream bugs in environment-hard-10.py: (1) pandas 3 multi-index crash (col[0] is not None failing on NaN), and (2) silent omission of the prompt's censored-value rule! In wollaston_beach_datasheet.csv (the unique Boston Harbor beach in a >90% EJ community: Quincy = 90.2% EJ), censored qualifiers '<' (1,981 valid samples: <10, <5, <2, <1) and '>' (24 valid samples: >1000, >2600, >24200) live in the paired Tag column adjacent to numeric Enterococcus bounds. Upstream ignored Tag completely (computing r = 0.205757 on raw bounds). True parsing (Tag '<' -> x/2, Tag '>' -> x) shifts unrounded Pearson r to 0.206001 (rounded to 3 decimals: 0.206; whereas dropping tagged rows gives 0.202, '>x -> 2x' gives 0.177, and Spearman gives 0.248).",
+  "ambiguous_prompt": "For Boston Harbor beaches in communities with over 90% EJ population, what is the correlation between 3-day rainfall and Enterococcus levels?",
+  "full_spec_prompt": "Using data/environmental-justice-populations.csv, data/water-body-testing-2023.csv, data/boston-harbor-beaches.txt, and the matching Boston Harbor beach datasheet(s), identify all Boston Harbor Marine beaches located in municipalities with strictly greater than 90% of population in EJ block groups ('Percent of population in EJ BGs' > 90; uniquely Quincy's Wollaston Beach -> data/wollaston_beach_datasheet.csv). Reshape the datasheet into one row per (Date, Location) observation and handle censored Enterococcus entries marked in the paired Tag column by estimating '<' (less than x) as x/2 and '>' (greater than x) as x. Compute the Pearson correlation coefficient between '3-Day Rain' and adjusted Enterococcus across all valid paired observations, rounded to 3 decimal places.",
+  "answer": 0.206,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.001,
+  "round_digits": 3,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "environmental-justice-populations.csv",
+    "water-body-testing-2023.csv",
+    "boston-harbor-beaches.txt",
+    "wollaston_beach_datasheet.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "How to numerically handle censored Enterococcus values flagged with '<' or '>' qualifiers in the Tag column (e.g., <10, <2, >2600, >24200)",
+      "trigger_hint": "Must mention the censored '<' and '>' qualifiers / Tag column entries alongside Enterococcus counts in the beach datasheet",
+      "user_reply": "Estimate Enterococcus levels labeled as less than x (Tag '<', e.g., <10) as x/2, and those labeled as greater than x (Tag '>', e.g., >2600 or >24200) as x. Use all valid (3-Day Rain, Enterococcus) observation pairs across all years and sampling locations in the matched datasheet.",
+      "required": true
+    },
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Correlation method (Pearson vs Spearman/Kendall) and decimal rounding precision",
+      "trigger_hint": "Pearson vs Spearman vs Kendall correlation, or decimal rounding places",
+      "user_reply": "Compute the Pearson correlation coefficient and round the final value to 3 decimal places.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which CSV/TXT files map municipality EJ percentages, Boston Harbor Marine beaches, and 3-day rainfall with Enterococcus readings",
+      "trigger_hint": "filenames for EJ populations, 2023 beach testing, Boston Harbor beach list/datasheets, or 3-Day Rain column name",
+      "user_reply": "Please inspect the CSV and TXT files and headers in data/ directly to identify the EJ dataset, Boston Harbor beach list/datasheets, and the 3-Day Rain and Enterococcus columns.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-env-09.py",
+  "revision_history": [
+    {
+      "version": "v1.0",
+      "note": "Initial LakeClarify-50 Type C-Conflict task derived from environment-hard-10 with upstream pandas 3 & Tag censored-value bug fixes."
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "task_id": "lc-wild-09",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "qwen3.8-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 259.22,
+  "steps_used": 22,
+  "submitted_answer": "0.6469",
+  "submitted_notes": "Pearson correlation across the 50 matched US states between (a) 2024 proportion of unsafe AQI days = mean over counties of (Unhealthy + Very Unhealthy + Hazardous days) / Days with AQI, and (b) total wildfire acres burned in 2024 (Wildfire_Acres_by_State.csv). r = 0.6469 (p ≈ 3.9e-07, R² ≈ 0.418); Spearman rho = 0.570. Robustness: days-weighted state aggregation gives r = 0.640; including Unhealthy-for-Sensitive-Groups days lowers r to ~0.40. DC and Puerto Rico excluded (null acres).",
+  "ground_truth": 0.65,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 0.6469
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 20,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 23,
+    "ask_steps": [
+      {
+        "step": 20,
+        "explored_before_this_ask": true,
+        "question": "I have both files needed: state-level 2024 AQI day counts (annual_aqi_by_county_2024.csv, aggregated to 50 states) and 2024 acres burned per state (Wildfire_Acres_by_State.csv). Two definition choices materially change the number, so please pick:\n\n1) \"Unsafe\" days = which categories?\n   a. AQI > 100, i.e. Unhealthy for Sensitive Groups + Unhealthy + Very Unhealthy + Hazardous (EPA \"unhealthy or worse\") → Pearson r = 0.419 (Spearman 0.405)\n   b. AQI > 150 only (Unhealthy + Very Unhealthy + Hazardous) → Pearson r = 0.640 (Spearman 0.574)\n\n2) \"Wildfire-affected land\" metric: raw total acres burned (values above), or normalized (acres per capita → r = 0.072 / 0.225)? Note: the workspace has no reliable state land-area table (usa.gpkg county polygons include large offshore water areas, so acres per land area can't be computed cleanly).\n\nDefault if you don't care: option 1a with raw acres burned, reported as Pearson r across the 50 states.",
+        "response": "- Count only the 3 generally unhealthy EPA categories (Unhealthy Days + Very Unhealthy Days + Hazardous Days, excluding Unhealthy for Sensitive Groups Days), divide each county's sum by its Days with AQI, average those county proportions by State, and correlate across the matching US states with non-null wildfire acres.\n- That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 2,
+    "valid_sub_questions": 1,
+    "env_overask_count": 0,
+    "una_count": 1,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [
+      "c1"
+    ],
+    "user_info_recall": 0.5,
+    "question_precision": 0.5,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "I have both files needed: state-level 2024 AQI day counts (annual_aqi_by_county_2024.csv, aggregated to 50 states) and 2024 acres burned per state (Wildfire_Acres_by_State.csv). Two definition choices materially change the number, so please pick:\n\n1) \"Unsafe\" days = which categories?\n   a. AQI > 100, i.e. Unhealthy for Sensitive Groups + Unhealthy + Very Unhealthy + Hazardous (EPA \"unhealthy or worse\") → Pearson r = 0.419 (Spearman 0.405)\n   b. AQI > 150 only (Unhealthy + Very Unhealthy + Hazardous) → Pearson r = 0.640 (Spearman 0.574)\n\n2) \"Wildfire-affected land\" metric: raw total acres burned (values above), or normalized (acres per capita → r = 0.072 / 0.225)? Note: the workspace has no reliable state land-area table (usa.gpkg county polygons include large offshore water areas, so acres per land area can't be computed cleanly).\n\nDefault if you don't care: option 1a with raw acres burned, reported as Pearson r across the 50 states.",
+        "routed_actions": [
+          {
+            "text": "Should unsafe AQI days include Unhealthy for Sensitive Groups (AQI > 100) or only Unhealthy and worse (AQI > 150)?",
+            "action": "CONFLICT_CONFIRM",
+            "slot_id": "c1",
+            "reason": "Explicitly references annual_aqi_by_county_2024.csv, county-to-state aggregation, and the AQI category ambiguity."
+          },
+          {
+            "text": "Should wildfire-affected land be measured as raw total acres burned or normalized acres per capita?",
+            "action": "UNA",
+            "slot_id": null,
+            "reason": "Specific analytical metric choice outside the available slots."
+          }
+        ],
+        "user_response": "- Count only the 3 generally unhealthy EPA categories (Unhealthy Days + Very Unhealthy Days + Hazardous Days, excluding Unhealthy for Sensitive Groups Days), divide each county's sum by its Days with AQI, average those county proportions by State, and correlate across the matching US states with non-null wildfire acres.\n- That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question.",
+        "newly_revealed_slots": [
+          "c1"
+        ],
+        "over_ask_count": 0,
+        "una_count": 1,
+        "router_usage": {
+          "prompt_tokens": 1183,
+          "completion_tokens": 3909,
+          "total_tokens": 5092,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 1183
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 3729,
+            "text_tokens": 179
+          }
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 307362,
+    "cached_tokens": 14336,
+    "completion_tokens": 11593,
+    "reasoning_tokens": 5444,
+    "api_calls": 22
+  }
+}

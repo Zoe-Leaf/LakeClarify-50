@@ -1,0 +1,54 @@
+{
+  "task_id": "lc-wild-04",
+  "domain": "wildfire",
+  "source_krama_id": "wildfire-hard-4",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "In the year with the highest wildfire suppression cost per acre, what was the cost per acre?",
+  "full_spec_prompt": "Using NIFC total federal wildfire suppression costs from data/nifc_suppression_costs.csv (tab-delimited, Total column cleaned of '$' and ',') and human-caused wildfire acres burned from data/nifc_human_caused_acres.csv (tab-delimited, Total column cleaned of ','), inner-join on Year across overlapping years, compute Total suppression cost divided by human-caused Total acres burned for each year, find the year with the highest cost per acre, and return that cost per acre in USD rounded to the nearest cent (2 decimal places, plain numeric value without a dollar sign).",
+  "answer": 2065.1,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.001,
+  "round_digits": 2,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "nifc_suppression_costs.csv",
+    "nifc_human_caused_acres.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "Multiple conflicting NIFC acreage denominators (human-caused vs. lightning-caused vs. all-wildfire total acres) and total vs. agency-specific suppression costs",
+      "trigger_hint": "Must explicitly cite after inspecting the NIFC tables that separate acreage files/columns exist for human-caused fires (nifc_human_caused_acres.csv), lightning-caused fires (nifc_lightning_caused_acres.csv), and total fires (nifc_suppression_costs.csv / nifc_wildfires.csv), and/or Forest Service vs. DOI vs. Total cost columns",
+      "user_reply": "Divide total federal suppression costs (Total column in nifc_suppression_costs.csv) by human-caused wildfire acres burned (Total column in nifc_human_caused_acres.csv) across the overlapping years.",
+      "required": true
+    },
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Rounding precision and numeric formatting for cost per acre",
+      "trigger_hint": "Asks how many decimal places to round to (nearest cent) or whether to include a dollar sign",
+      "user_reply": "Round to the nearest cent (2 decimal places) and return the plain numeric value in USD without a dollar sign.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Filenames, tab delimiters, column names, and string cleaning (commas/dollar signs) in the NIFC CSV files",
+      "trigger_hint": "Asks which files exist, what delimiter is used, or what the column names are",
+      "user_reply": "Please inspect the NIFC files, delimiters, and column headers in data/ directly.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-wild-04.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Initial LakeClarify-50 authoring from wildfire-hard-4 (human-caused vs lightning vs total acres denominator conflict)."
+    }
+  ]
+}

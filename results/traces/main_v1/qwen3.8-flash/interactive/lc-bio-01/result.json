@@ -1,0 +1,60 @@
+{
+  "task_id": "lc-bio-01",
+  "domain": "biomedical",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "qwen3.8-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 62.46,
+  "steps_used": 9,
+  "submitted_answer": "63",
+  "submitted_notes": "Source: data/1-s2.0-S0092867420301070-mmc1.xlsx, sheet 'UCEC_CPTAC3_meta_table_V2.1'. Filtered Histologic_type == \"Serous\": 14 serous tumor samples (13 unique patients plus one replication aliquot, S104, which has no age), giving n = 13 patients with recorded Age. Median (typical) age = 63 years; mean = 68.1 years; range 45–90; IQR 62–77. Restricting to cases not flagged in Case_excluded (12 patients) gives a median of 64 years, so the typical age is ~63–64 years. Histologic_type is populated only for tumor rows (normal/adacent rows are blank), so no serous patients were missed.",
+  "ground_truth": 64.0,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "numeric_mismatch: got 63.0, expected 64.0",
+    "parsed": 63.0
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 10,
+    "ask_steps": []
+  },
+  "simulator_summary": {
+    "turns_used": 0,
+    "total_sub_questions": 0,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "u1",
+      "u2"
+    ],
+    "required_user_slots": [
+      "u1",
+      "u2"
+    ],
+    "required_conflict_slots": [],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": null,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": true,
+    "turns": []
+  },
+  "usage": {
+    "prompt_tokens": 57732,
+    "cached_tokens": 3072,
+    "completion_tokens": 2286,
+    "reasoning_tokens": 880,
+    "api_calls": 9
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "task_id": "lc-arch-05",
+  "domain": "archeology",
+  "source_krama_id": "archeology-hard-5",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "In the regional radiocarbon dataset (Malta study), what is the maximum aluminum concentration in the climate dataset around the year of the most northern Neolithic human sample?",
+  "full_spec_prompt": "Using the first worksheet of data/radiocarbon_database_regional.xlsx (dropping all-NaN rows and columns), filter to Neolithic human samples where 'Species' == 'Homo sapiens' and 'Culture' == 'Neolithic', compute calendar year as 1950 - 'date', and find the maximum value in the literal 'Latitude' column (do not swap Latitude and Longitude even though the raw spreadsheet's coordinate headers are inverted). Break the tie among rows sharing that maximum Latitude by selecting the later (larger) calendar year. Then load the first worksheet of data/climateMeasurements.xlsx (header on row 6, i.e., skiprows=5, dropping all-NaN rows and columns) and compute climate calendar years by rounding 'Age_ky.1' (identical to 'Age_ky') to the nearest integer kiloyear first: year = 1950 - round(Age_ky.1) * 1000. Find the closest climate year(s) (minimum absolute difference) to the selected Neolithic sample's year, take the maximum 'Al' (aluminum, in ppm) across all rows belonging to that closest year, and round the final answer to 4 decimal places.",
+  "answer": 66158.3691,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.0001,
+  "round_digits": 4,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "radiocarbon_database_regional.xlsx",
+    "climateMeasurements.xlsx"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "Resolving the tie in maximum Latitude, swapped Latitude/Longitude or regional filter, and matching the exact Neolithic sample year to climate Age_ky (rounding to nearest integer kiloyear and taking max Al across all matching closest-year rows)",
+      "trigger_hint": "Must explicitly cite concrete data anomalies found upon inspection: a tie at maximum Latitude (multiple samples sharing the northernmost coordinate), the exact sample year missing from climateMeasurements.xlsx (or multiple rows after rounding Age_ky), or swapped Latitude/Longitude / Malta vs regional Homo sapiens filter",
+      "user_reply": "Filter the regional radiocarbon table to Species == 'Homo sapiens' and Culture == 'Neolithic', use the literal 'Latitude' column (do not swap Latitude and Longitude even though the raw spreadsheet's coordinate headers are inverted), and break ties at maximum Latitude by selecting the later (larger) calendar year (1950 - date). In climateMeasurements.xlsx, convert Age_ky to calendar year by rounding Age_ky to the nearest integer kiloyear first (year = 1950 - round(Age_ky) * 1000), select all rows in the closest year(s) to that target year, and take the maximum 'Al' across all of those rows.",
+      "required": true
+    },
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Decimal rounding precision for the final maximum aluminum value",
+      "trigger_hint": "rounding precision or number of decimal places",
+      "user_reply": "Round the final maximum aluminum concentration (in ppm) to 4 decimal places.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which Excel files, worksheets, and columns hold Neolithic samples, Latitude, and Aluminum (Al)",
+      "trigger_hint": "filenames, sheet names, header row offset, or column names (Latitude, Al, Culture, Species)",
+      "user_reply": "Please inspect the Excel workbooks, worksheets, and headers directly in data/.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-arch-05.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored from KramaBench archeology-hard-5 (exact upstream answer 66158.3691 verified; explicitly documents literal Latitude column, tie-breaking by later year, and integer-kiloyear rounding convention)."
+    }
+  ]
+}

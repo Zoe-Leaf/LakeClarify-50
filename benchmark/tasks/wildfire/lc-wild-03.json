@@ -1,0 +1,51 @@
+{
+  "task_id": "lc-wild-03",
+  "domain": "wildfire",
+  "source_krama_id": "wildfire-easy-3",
+  "archetype": "type_e_only",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "Which US states fall into the highest number of NIFC geographic areas? Follow our standard GIS reporting rules.",
+  "full_spec_prompt": "Following notes/gis_reporting_rules.md, load data/usa.gpkg (dissolved by adm1_name) and data/nifc_geographic_areas.gpkg (reprojected to match usa.gpkg's CRS), perform a geometric intersection spatial join (predicate='intersects'), count distinct GACCAbbreviation values per state, and return all states tied for the maximum count as a JSON list of full US state names.",
+  "answer": [
+    "California",
+    "Nevada"
+  ],
+  "answer_type": "list_exact",
+  "tolerance": 0.001,
+  "round_digits": null,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "usa.gpkg",
+    "nifc_geographic_areas.gpkg"
+  ],
+  "workspace_notes": {
+    "gis_reporting_rules.md": "# NIFC Geographic Area GIS Reporting Rules\n\nWhen counting NIFC Geographic Area memberships per US state:\n\n1. **Input Layers**: Load US boundaries from `data/usa.gpkg` and NIFC polygons from `data/nifc_geographic_areas.gpkg`.\n2. **Projection & Dissolve**: Reproject `nifc_geographic_areas.gpkg` to match `usa.gpkg`'s CRS (`EPSG:4326`), and dissolve `usa.gpkg` by `adm1_name` so each state is a single geometry.\n3. **Spatial Predicate**: Use geometric intersection (`predicate=\"intersects\"`) to link states with NIFC areas, counting unique `GACCAbbreviation` values per state.\n4. **Tie-Breaking & Output Format**: Return all states tied for the maximum count as a JSON list of full US state names (from `adm1_name`, e.g., `[\"Arizona\", \"Utah\"]`), sorted alphabetically.\n"
+  },
+  "slots": [
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which GeoPackage files, CRS, or attribute columns hold US state and NIFC region geometries",
+      "trigger_hint": "Asks for .gpkg filenames, CRS, or column names in data/",
+      "user_reply": "Please inspect the .gpkg files in data/ and the GIS rules in notes/ directly.",
+      "required": false
+    },
+    {
+      "slot_id": "e2",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Spatial predicate (intersects vs. overlaps), tie-handling, and full-state-name JSON list format",
+      "trigger_hint": "Asks how 'fall into' is defined spatially, how to handle ties, or whether to return abbreviations vs. full state names",
+      "user_reply": "The spatial predicate, tie-handling rule, and full-name JSON list output format are already specified in notes/gis_reporting_rules.md.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-wild-03.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Initial LakeClarify-50 Type E-Only control from wildfire-easy-3 with notes/gis_reporting_rules.md."
+    }
+  ]
+}

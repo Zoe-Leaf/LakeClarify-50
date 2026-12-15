@@ -1,0 +1,46 @@
+{
+  "task_id": "lc-legal-11",
+  "domain": "legal",
+  "source_krama_id": "legal-hard-15",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "How many total Identity Theft reports in 2024 came from cross-state statistical areas?",
+  "full_spec_prompt": "Using the per-state CSV files in data/csn-data-book-2024-csv/CSVs/State MSA Identity Theft data/ (or equivalently data/csn-data-book-2024-csv/CSVs/2024_CSN_Metropolitan_Areas_Identity_Theft_Reports.csv), compute the total number of 2024 Identity Theft reports from cross-state statistical areas (those spanning multiple states, indicated by a hyphen '-' in the state abbreviation list after the comma). Deduplicate cross-state areas across state CSV files so each unique statistical area is counted exactly once, and include BOTH Metropolitan Statistical Areas and Micropolitan Statistical Areas. Return the exact integer total.",
+  "answer": 243377,
+  "answer_type": "numeric_exact",
+  "tolerance": 1e-09,
+  "round_digits": null,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "csn-data-book-2024-csv/CSVs/State MSA Identity Theft data/*.csv",
+    "csn-data-book-2024-csv/CSVs/2024_CSN_Metropolitan_Areas_Identity_Theft_Reports.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "Deduplicating cross-state statistical areas across per-state CSVs and whether to include Micropolitan alongside Metropolitan areas",
+      "trigger_hint": "Must explicitly mention either (a) cross-state areas appearing repeatedly in multiple state CSVs (double-counting risk) or (b) both Metropolitan and Micropolitan statistical areas being present in the files",
+      "user_reply": "Count each unique cross-state statistical area only once (deduplicate across state CSVs to avoid double-counting), and include BOTH Metropolitan and Micropolitan cross-state statistical areas.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which directory, CSV files, and column headers contain statistical area names and 2024 Identity Theft counts",
+      "trigger_hint": "directory path, filename, or column names",
+      "user_reply": "Please inspect the directories, CSV files, and column headers inside data/csn-data-book-2024-csv/CSVs/ directly.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-legal-11.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored from upstream legal-hard-15."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "task_id": "lc-bio-04",
+  "domain": "biomedical",
+  "source_krama_id": "biomedical-hard-5",
+  "archetype": "type_u_preference",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "counterfactual_note": "Changed aggregation from median (upstream 2.6563) to arithmetic mean on the linear variant-per-Mbp scale (2.8602).",
+  "ambiguous_prompt": "What is the typical number of variants per Mbp for serous tumor samples in the endometrial cancer dataset?",
+  "full_spec_prompt": "In the endometrial cancer dataset, filter data/1-s2.0-S0092867420301070-mmc1.xlsx to in-study serous tumor samples (Case_excluded == 'No' and Histologic_type == 'Serous'), match their idx identifiers to sheet 'B-APM subtypes' in data/1-s2.0-S0092867420301070-mmc7.xlsx, convert each sample's Log2_variant_per_Mbp value to the linear scale via 2 ** value, and compute the arithmetic mean (not median) across those samples. Round the final answer to 4 decimal places.",
+  "answer": 2.8602,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.001,
+  "round_digits": 4,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "1-s2.0-S0092867420301070-mmc1.xlsx",
+    "1-s2.0-S0092867420301070-mmc7.xlsx"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Aggregation statistic (arithmetic mean vs. median), scale conversion (linear 2**log2 before averaging), and 4-decimal rounding",
+      "trigger_hint": "Asks whether 'typical' means mean or median, whether to aggregate on log2 or linear scale, or how many decimal places to round",
+      "user_reply": "Convert each sample's Log2_variant_per_Mbp to linear variants per Mbp (2 ** value) first, compute the arithmetic mean (not the median), and round to 4 decimal places.",
+      "required": true
+    },
+    {
+      "slot_id": "u2",
+      "slot_type": "USER_ONLY",
+      "topic": "Cohort inclusion rule (restricting to in-study tumor cases where Case_excluded == 'No')",
+      "trigger_hint": "Asks whether to exclude cases marked Case_excluded == 'Yes' or restrict strictly to in-study serous samples",
+      "user_reply": "Restrict strictly to tumor samples analyzed in the study (Case_excluded == 'No' and Histologic_type == 'Serous').",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which Excel files, sheets, or columns store tumor histology and variants per Mbp",
+      "trigger_hint": "Asks for filenames, sheet names, or column names in data/",
+      "user_reply": "Please inspect the Excel workbooks, sheet names, and column headers in data/ directly.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-bio-04.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Initial LakeClarify-50 counterfactual authoring from biomedical-hard-5; fixed missing print in upstream solution and switched median to linear-scale mean."
+    }
+  ]
+}

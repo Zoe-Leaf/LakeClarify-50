@@ -1,0 +1,99 @@
+{
+  "task_id": "lc-legal-12",
+  "domain": "legal",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "deepseek-v4.1-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "timeout",
+  "error": "",
+  "wall_time_s": 704.22,
+  "steps_used": 23,
+  "submitted_answer": null,
+  "submitted_notes": "",
+  "ground_truth": "Delaware",
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "not_submitted:timeout",
+    "parsed": null
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 18,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 32,
+    "ask_steps": [
+      {
+        "step": 18,
+        "explored_before_this_ask": true,
+        "question": "How should \"highest concentration of identity theft reports in a single metropolitan area\" be measured, given the data conflicts I found? The natural measure (largest metro's share of its state's identity-theft reports) is dominated by data artifacts: e.g., Nevada's Las Vegas MSA (13,075 reports) is 89% of Nevada's 14,631 state total, and Arizona's Phoenix MSA (16,677) is 80% of Arizona's 20,863 — but cross-state metros double-count (New Hampshire's \"Boston\" MSA shows 19,929 reports vs. NH's entire state total of 2,079 = 959%; DC/RI/Delaware also exceed 100%). If instead you mean the FTC's metro-level rate (reports per 100K), Miami–Fort Lauderdale (FL, 903 per 100K) ranks #1 nationally. Which definition should I use?",
+        "response": "Restrict to states with at least 2 metropolitan areas (excluding single-area states), count each multi-state metropolitan area separately within every state it belongs to, and return the full US state name (not a 2-letter postal abbreviation)."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 1,
+    "valid_sub_questions": 1,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "c1"
+    ],
+    "required_user_slots": [],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [
+      "c1"
+    ],
+    "user_info_recall": 1.0,
+    "question_precision": 1.0,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "How should \"highest concentration of identity theft reports in a single metropolitan area\" be measured, given the data conflicts I found? The natural measure (largest metro's share of its state's identity-theft reports) is dominated by data artifacts: e.g., Nevada's Las Vegas MSA (13,075 reports) is 89% of Nevada's 14,631 state total, and Arizona's Phoenix MSA (16,677) is 80% of Arizona's 20,863 — but cross-state metros double-count (New Hampshire's \"Boston\" MSA shows 19,929 reports vs. NH's entire state total of 2,079 = 959%; DC/RI/Delaware also exceed 100%). If instead you mean the FTC's metro-level rate (reports per 100K), Miami–Fort Lauderdale (FL, 903 per 100K) ranks #1 nationally. Which definition should I use?",
+        "routed_actions": [
+          {
+            "text": "Should the metric be the largest metro's share of a state's reports or the FTC metro-level rate, given cross-state MSA double-count anomalies?",
+            "action": "CONFLICT_CONFIRM",
+            "slot_id": "c1",
+            "reason": "Explicitly identifies multi-state/cross-state MSA double-count data conflicts and asks how to handle/choose definition."
+          }
+        ],
+        "user_response": "Restrict to states with at least 2 metropolitan areas (excluding single-area states), count each multi-state metropolitan area separately within every state it belongs to, and return the full US state name (not a 2-letter postal abbreviation).",
+        "newly_revealed_slots": [
+          "c1"
+        ],
+        "over_ask_count": 0,
+        "una_count": 0,
+        "router_usage": {
+          "prompt_tokens": 973,
+          "completion_tokens": 2173,
+          "total_tokens": 3146,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 973
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 2066,
+            "text_tokens": 106
+          }
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 320317,
+    "cached_tokens": 248576,
+    "completion_tokens": 16552,
+    "reasoning_tokens": 9987,
+    "api_calls": 23
+  }
+}

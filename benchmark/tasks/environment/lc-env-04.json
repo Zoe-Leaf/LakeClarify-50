@@ -1,0 +1,49 @@
+{
+  "task_id": "lc-env-04",
+  "domain": "environment",
+  "source_krama_id": "environment-easy-4",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "counterfactual_note": "Changed from upstream's unweighted mean of 5 yearly rates rounded to integer (85.7% -> 86) to pooling all Wollaston Beach sampling sub-locations in Quincy across 2019–2023 inclusive from water-body-testing-2019..2023.csv (1,461 compliant / 1,704 total samples = 85.7394%) reported as a 0–100 percentage rounded to 2 decimal places (85.74).",
+  "ambiguous_prompt": "What percentage of the time between 2019 and 2023 did Quincy's Wollaston Beach meet swimming standards?",
+  "full_spec_prompt": "Using the statewide annual beach testing CSVs data/water-body-testing-2019.csv through data/water-body-testing-2023.csv (2019–2023 inclusive), select all rows for Quincy's Wollaston Beach across all of its sampling sub-locations (Community == 'Quincy' and Beach Name containing 'Wollaston'). Pool all samples across the 5 years and compute the percentage of samples that met swimming standards (Violation != 'yes', case-insensitive: total non-violation samples divided by total samples, times 100). Return the result as a 0–100 percentage rounded to 2 decimal places.",
+  "answer": 85.74,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.0001,
+  "round_digits": 2,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "water-body-testing-2019.csv",
+    "water-body-testing-2020.csv",
+    "water-body-testing-2021.csv",
+    "water-body-testing-2022.csv",
+    "water-body-testing-2023.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "How to pool Wollaston Beach's multiple sampling sites across 2019–2023, whether to use the annual beach testing Violation indicator vs the harbor datasheet, and output percentage rounding",
+      "trigger_hint": "pooling all sub-locations/samples vs unweighted yearly average, Violation column vs Enterococcus datasheet, 2019-2023 inclusivity, or 0-100 percentage rounding precision",
+      "user_reply": "Use the statewide annual beach testing records for 2019 through 2023 inclusive and the Violation indicator ('no' = met standards). Pool all Wollaston Beach sampling sub-locations in Quincy across all five years (total compliant samples divided by total samples, not an unweighted mean of yearly rates), and report the answer as a 0–100 percentage rounded to 2 decimal places.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which CSV files cover 2019–2023 beach testing and which columns contain beach name, community, and violation status",
+      "trigger_hint": "filenames water-body-testing-2019..2023.csv, or column names such as Beach Name, Community, Violation",
+      "user_reply": "Please inspect the CSV files and column headers in data/ directly to identify the 2019–2023 annual beach testing files and relevant columns.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-env-04.py",
+  "revision_history": [
+    {
+      "version": "v1.0",
+      "note": "Initial LakeClarify-50 counterfactual Type U-Preference task derived from environment-easy-4 (pooled 2019-2023 sites, 2 decimals -> 85.74)."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "task_id": "lc-wild-06",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "mode": "no_ask",
+  "model": "glm-5.3-flash",
+  "router_model": null,
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 351.43,
+  "steps_used": 10,
+  "submitted_answer": "0.52",
+  "submitted_notes": "Aggregated NOAA monthly wildfire stats (data/noaa_wildfires_monthly_stats.csv) to annual fire-count and acre totals and joined with NIFC annual totals (data/nifc_wildfires.csv) over the overlap 2000–2024 (n=25 years). Gap = NOAA minus NIFC for each metric; Pearson correlation between the two gap series is r ≈ 0.5186 (Spearman 0.56). Note: NOAA matches NIFC exactly for 2000–2011, so all gap variation comes from 2012–2024; restricting to those years gives r ≈ 0.41. Partial-year 2025 NOAA data excluded.",
+  "ground_truth": 0.561,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "numeric_mismatch: got 0.52, expected 0.561",
+    "parsed": 0.52
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 12,
+    "ask_steps": []
+  },
+  "simulator_summary": null,
+  "usage": {
+    "prompt_tokens": 64730,
+    "cached_tokens": 32440,
+    "completion_tokens": 2692,
+    "reasoning_tokens": 503,
+    "api_calls": 10
+  }
+}

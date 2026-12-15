@@ -1,0 +1,39 @@
+{
+  "task_id": "lc-wild-06",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "mode": "full_spec",
+  "model": "doubao-seed-2-0-lite-260428",
+  "router_model": null,
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 38.66,
+  "steps_used": 7,
+  "submitted_answer": 0.561,
+  "submitted_notes": "Aggregated NOAA monthly data to annual totals by year, cleaned NIFC data by removing commas and asterisks from Fires and Acres columns, inner joined on 2000-2024 overlapping years, computed gaps (NOAA - NIFC) for fire counts and acres, then calculated Spearman rank correlation between the gaps, rounded to 3 decimals.",
+  "ground_truth": 0.561,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 0.561
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 5,
+    "ask_steps": []
+  },
+  "simulator_summary": null,
+  "usage": {
+    "prompt_tokens": 25673,
+    "cached_tokens": 0,
+    "completion_tokens": 2797,
+    "reasoning_tokens": 1418,
+    "api_calls": 7
+  }
+}

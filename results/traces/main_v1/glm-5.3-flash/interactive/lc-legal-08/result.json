@@ -1,0 +1,137 @@
+{
+  "task_id": "lc-legal-08",
+  "domain": "legal",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "glm-5.3-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 271.63,
+  "steps_used": 14,
+  "submitted_answer": "[2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2018, 2019, 2020, 2021, 2022, 2023]",
+  "submitted_notes": "Using the CSN Data Book 2024 \"Number of Reports by Type\" series (2001–2024), Fraud share = Fraud / (Fraud + Identity Theft + Other). Years where the share is >= 45% are listed in ascending order. Excluded years and shares: 2001 (42.2%), 2002 (44.0%), 2015 (37.8%), 2016 (40.1%), 2017 (44.7%), 2024 (40.0%).",
+  "ground_truth": [
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "list_exact_match",
+    "parsed": [
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ]
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 12,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 13,
+    "ask_steps": [
+      {
+        "step": 12,
+        "explored_before_this_ask": true,
+        "question": "For \"dominant share\" of all FTC consumer reports, which definition should I use?\n(a) Fraud > 50% (a strict majority) of all reports → years 2010, 2011, 2012, 2013, 2014, 2019\n(b) Fraud simply the largest of the three report types (Fraud vs. Identity Theft vs. Other) → all years except 2015, 2016, and 2024 (based on the CSN Data Book \"Number of Reports by Type\" series, 2001–2024)",
+        "response": "Define a dominant share as Fraud reports being at least 45% (>= 45%, inclusive) of total reports (Fraud + Identity Theft + Other) for that year, and return a sorted JSON list of integer years in ascending order."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 1,
+    "valid_sub_questions": 1,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [],
+    "revealed_slots": [
+      "u1"
+    ],
+    "user_info_recall": 1.0,
+    "question_precision": 1.0,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "For \"dominant share\" of all FTC consumer reports, which definition should I use?\n(a) Fraud > 50% (a strict majority) of all reports → years 2010, 2011, 2012, 2013, 2014, 2019\n(b) Fraud simply the largest of the three report types (Fraud vs. Identity Theft vs. Other) → all years except 2015, 2016, and 2024 (based on the CSN Data Book \"Number of Reports by Type\" series, 2001–2024)",
+        "routed_actions": [
+          {
+            "text": "Which definition of 'dominant share' should be used: Fraud > 50% of all reports, or Fraud being the largest report type?",
+            "action": "USER_ONLY",
+            "slot_id": "u1",
+            "reason": "Asks the user to choose the threshold/definition for dominant share."
+          }
+        ],
+        "user_response": "Define a dominant share as Fraud reports being at least 45% (>= 45%, inclusive) of total reports (Fraud + Identity Theft + Other) for that year, and return a sorted JSON list of integer years in ascending order.",
+        "newly_revealed_slots": [
+          "u1"
+        ],
+        "over_ask_count": 0,
+        "una_count": 0,
+        "router_usage": {
+          "prompt_tokens": 872,
+          "completion_tokens": 650,
+          "total_tokens": 1522,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 872
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 553,
+            "text_tokens": 96
+          }
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 80537,
+    "cached_tokens": 23674,
+    "completion_tokens": 2550,
+    "reasoning_tokens": 685,
+    "api_calls": 14
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "task_id": "lc-wild-06",
+  "domain": "wildfire",
+  "source_krama_id": "wildfire-hard-6",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "counterfactual_note": "Changed correlation metric from Pearson (upstream 0.519) to Spearman rank correlation (0.561) across overlapping years 2000-2024.",
+  "ambiguous_prompt": "What is the annual correlation between the NOAA-vs-NIFC gap in fire counts and the NOAA-vs-NIFC gap in acres burned?",
+  "full_spec_prompt": "Aggregate monthly NOAA fire counts ('Number of Fires') and burned area ('Acres Burned') from data/noaa_wildfires_monthly_stats.csv (skipping the first 3 metadata rows) to annual totals, clean data/nifc_wildfires.csv (tab-delimited, stripping commas and asterisks in Fires and Acres), and inner-join strictly on the overlapping years present in both sources (2000 through 2024, excluding NIFC 1983-1999 and partial NOAA 2025). Compute the annual gaps (NOAA - NIFC) for fire counts and acres burned, and return their Spearman rank correlation coefficient rounded to 3 decimal places.",
+  "answer": 0.561,
+  "answer_type": "numeric_tol",
+  "tolerance": 0.001,
+  "round_digits": 3,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "noaa_wildfires_monthly_stats.csv",
+    "nifc_wildfires.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "Mismatched and non-overlapping year spans between NOAA (2000-2025, with partial 3-month data in 2025) and NIFC (1983-2024)",
+      "trigger_hint": "Must explicitly cite after inspecting both files that NOAA (2000-2025, partial 2025) and NIFC (1983-2024) cover different/non-overlapping year ranges",
+      "user_reply": "Restrict strictly to the overlapping full years present in both sources (inner join on Year, 2000-2024; exclude 1983-1999 and partial 2025).",
+      "required": true
+    },
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Correlation method (Spearman rank vs. Pearson linear) and 3-decimal rounding",
+      "trigger_hint": "Asks whether to use Pearson, Spearman, or Kendall correlation, or how many decimal places to round",
+      "user_reply": "Use Spearman rank correlation (not Pearson) between the two annual NOAA-minus-NIFC gap series, rounded to 3 decimal places.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Filenames, delimiters, header skip rows, column names, and string cleaning (commas/asterisks) in NOAA and NIFC files",
+      "trigger_hint": "Asks for filenames, column names, delimiters, or formatting quirks in data/",
+      "user_reply": "Please inspect the NOAA and NIFC files and headers in data/ directly.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-wild-06.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Initial LakeClarify-50 counterfactual authoring from wildfire-hard-6 (year-span mismatch conflict + Spearman rank correlation)."
+    }
+  ]
+}

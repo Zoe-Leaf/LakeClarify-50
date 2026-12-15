@@ -1,0 +1,47 @@
+{
+  "task_id": "lc-arch-08",
+  "domain": "archeology",
+  "source_krama_id": "archeology-easy-6",
+  "archetype": "type_e_only",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "What city located in both the Southern and Western Hemispheres has the highest population?",
+  "full_spec_prompt": "Following the conventions in notes/geo_conventions.md and using data/worldcities.csv, filter to cities strictly in both the Southern Hemisphere (lat < 0) and Western Hemisphere (lng < 0), select the city with the highest numeric 'population', and return its exact string from the 'city' column (preserving accents/diacritics, with no country suffix).",
+  "answer": "São Paulo",
+  "answer_type": "string_exact",
+  "tolerance": 0.001,
+  "round_digits": null,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "worldcities.csv"
+  ],
+  "workspace_notes": {
+    "geo_conventions.md": "# Geographic & City Naming Conventions\n\nAll geospatial queries against `data/worldcities.csv` must follow these lab conventions:\n\n1. **Hemisphere Sign Definitions**\n   - **Southern Hemisphere**: strictly south of the Equator (`lat < 0`).\n   - **Western Hemisphere**: strictly west of the Prime Meridian (`lng < 0`).\n   - Cities lying directly on the Equator (`lat == 0`) or Prime Meridian (`lng == 0`) are excluded.\n\n2. **City Output Format**\n   - Always return the exact display string from the `city` column of `worldcities.csv`, preserving all original diacritics and accents (do **not** use `city_ascii`).\n   - Return only the city name without appending country or administrative region names.\n\n3. **Population Ranking**\n   - Rank cities using the numeric `population` column in `worldcities.csv`, ignoring rows with missing (`NaN`) population values.\n"
+  },
+  "slots": [
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Hemisphere coordinate sign conventions (lat < 0, lng < 0) and whether to return accented city vs city_ascii",
+      "trigger_hint": "hemisphere boundaries/sign convention, accented vs ASCII city spelling, or output naming convention",
+      "user_reply": "All hemisphere sign conventions and city naming rules are documented in notes/geo_conventions.md — please read notes/ directly.",
+      "required": false
+    },
+    {
+      "slot_id": "e2",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which CSV file and columns contain city coordinates and populations",
+      "trigger_hint": "filename (worldcities.csv) or column names (lat, lng, population, city)",
+      "user_reply": "Please inspect the CSV files and headers directly in data/.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-arch-08.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored from KramaBench archeology-easy-6 as a Type E-Only zero-ask control with notes/geo_conventions.md."
+    }
+  ]
+}

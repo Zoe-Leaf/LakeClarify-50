@@ -1,0 +1,116 @@
+{
+  "task_id": "lc-wild-06",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "qwen3.8-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 193.57,
+  "steps_used": 14,
+  "submitted_answer": "0.561",
+  "submitted_notes": "Method: NOAA annual totals = sum of `noaa_wildfires_monthly_stats.csv` monthly Fires/Acres by year (303 months, no -999 codes); NIFC annual totals from `nifc_wildfires.csv` (thousands separators stripped, \"*\" sentinel on 2004 acres removed). Inner join on Year → 25 full overlapping years 2000–2024 (1983–1999 and partial 2025 excluded). Gaps = NOAA − NIFC for fires and acres. Spearman rank correlation ρ = 0.5610 (p = 0.0035), i.e. 0.561. Note: NOAA monthly totals are exactly identical to NIFC for 2000–2011 (both gaps = 0); discrepancies appear only from 2012 onward. For reference, Pearson on the same series is r = 0.519, and restricting to 2012–2024 gives Spearman ρ = 0.407.",
+  "ground_truth": 0.561,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 0.561
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 12,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 16,
+    "ask_steps": [
+      {
+        "step": 12,
+        "explored_before_this_ask": true,
+        "question": "I inspected the files before asking. Findings and open choices:\n\n1. **Which \"NOAA\" series?** `noaa_wildfires_monthly_stats.csv` is a national monthly Acres/Fires series (2000-01 through 2025-03, 303 months, no -999 codes). The other NOAA file, `noaa_wildfires.csv`, is incident-level **western-US large fires only** (~270-820 fires/yr, 2002-2014 + 2016), so its \"gap\" vs NIFC national totals is dominated by scope, not data disagreement. I plan to use the monthly stats summed to annual (r = 0.52) rather than the incident file (r = 0.25). Confirm?\n\n2. **Which years?** For 2000-2011 the NOAA annual totals are **exactly identical** to NIFC (both gaps = 0, i.e. 12 tied zero pairs); real discrepancies start in 2012. Compute the correlation over all 25 overlapping years 2000-2024, or only the discrepancy years 2012-2024? (2025 is excluded as it is a partial 3-month year with no NIFC counterpart.)\n\n3. **Metric:** Pearson on the raw gap levels (NOAA - NIFC) is my default; want Spearman, or Pearson on relative % gaps instead?",
+        "response": "- Please inspect the NOAA and NIFC files and headers in data/ directly.\n- Restrict strictly to the overlapping full years present in both sources (inner join on Year, 2000-2024; exclude 1983-1999 and partial 2025).\n- Use Spearman rank correlation (not Pearson) between the two annual NOAA-minus-NIFC gap series, rounded to 3 decimal places."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 3,
+    "valid_sub_questions": 2,
+    "env_overask_count": 1,
+    "una_count": 0,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [
+      "c1",
+      "u1"
+    ],
+    "user_info_recall": 1.0,
+    "question_precision": 0.6666666666666666,
+    "over_asking_rate": 0.3333333333333333,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "I inspected the files before asking. Findings and open choices:\n\n1. **Which \"NOAA\" series?** `noaa_wildfires_monthly_stats.csv` is a national monthly Acres/Fires series (2000-01 through 2025-03, 303 months, no -999 codes). The other NOAA file, `noaa_wildfires.csv`, is incident-level **western-US large fires only** (~270-820 fires/yr, 2002-2014 + 2016), so its \"gap\" vs NIFC national totals is dominated by scope, not data disagreement. I plan to use the monthly stats summed to annual (r = 0.52) rather than the incident file (r = 0.25). Confirm?\n\n2. **Which years?** For 2000-2011 the NOAA annual totals are **exactly identical** to NIFC (both gaps = 0, i.e. 12 tied zero pairs); real discrepancies start in 2012. Compute the correlation over all 25 overlapping years 2000-2024, or only the discrepancy years 2012-2024? (2025 is excluded as it is a partial 3-month year with no NIFC counterpart.)\n\n3. **Metric:** Pearson on the raw gap levels (NOAA - NIFC) is my default; want Spearman, or Pearson on relative % gaps instead?",
+        "routed_actions": [
+          {
+            "text": "Which NOAA file/series should be used for the gap calculation: the national monthly stats file or the western large-fire incident file?",
+            "action": "ENV_RESOLVABLE",
+            "slot_id": "e1",
+            "reason": "asks which NOAA data file/series to use"
+          },
+          {
+            "text": "Should the correlation use all overlapping years 2000-2024 or only discrepancy years 2012-2024, given the NOAA/NIFC year-span mismatch and partial 2025?",
+            "action": "CONFLICT_CONFIRM",
+            "slot_id": "c1",
+            "reason": "explicitly cites NOAA partial 2025 and NIFC 1983-2024/non-overlapping year span"
+          },
+          {
+            "text": "Which correlation method should be used: Pearson on raw gaps, Spearman, or Pearson on relative percent gaps?",
+            "action": "USER_ONLY",
+            "slot_id": "u1",
+            "reason": "asks about correlation method choice"
+          }
+        ],
+        "user_response": "- Please inspect the NOAA and NIFC files and headers in data/ directly.\n- Restrict strictly to the overlapping full years present in both sources (inner join on Year, 2000-2024; exclude 1983-1999 and partial 2025).\n- Use Spearman rank correlation (not Pearson) between the two annual NOAA-minus-NIFC gap series, rounded to 3 decimal places.",
+        "newly_revealed_slots": [
+          "c1",
+          "u1"
+        ],
+        "over_ask_count": 1,
+        "una_count": 0,
+        "router_usage": {
+          "prompt_tokens": 1236,
+          "completion_tokens": 3474,
+          "total_tokens": 4710,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024,
+            "text_tokens": 1236
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 3200,
+            "text_tokens": 273
+          }
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 211694,
+    "cached_tokens": 0,
+    "completion_tokens": 5344,
+    "reasoning_tokens": 2463,
+    "api_calls": 14
+  }
+}

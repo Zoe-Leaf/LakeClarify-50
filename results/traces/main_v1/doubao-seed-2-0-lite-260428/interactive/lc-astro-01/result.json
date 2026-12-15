@@ -1,0 +1,58 @@
+{
+  "task_id": "lc-astro-01",
+  "domain": "astronomy",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "doubao-seed-2-0-lite-260428",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 120.34,
+  "steps_used": 19,
+  "submitted_answer": 15,
+  "submitted_notes": "The forecast issued March 9, 2025 predicted daily Ap values of 25 (March 10), 20 (March 11), and 12 (March 12). Actual observed Ap values for these dates are 10, 10, and 32 respectively. The mean absolute error (average of absolute differences between predicted and actual values) is (|25-10| + |20-10| + |12-32|)/3 = (15 +10 +20)/3 = 15.",
+  "ground_truth": 15.55,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "numeric_mismatch: got 15.0, expected 15.55",
+    "parsed": 15.0
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 18,
+    "ask_steps": []
+  },
+  "simulator_summary": {
+    "turns_used": 0,
+    "total_sub_questions": 0,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": null,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": true,
+    "turns": []
+  },
+  "usage": {
+    "prompt_tokens": 274078,
+    "cached_tokens": 0,
+    "completion_tokens": 8121,
+    "reasoning_tokens": 6881,
+    "api_calls": 19
+  }
+}

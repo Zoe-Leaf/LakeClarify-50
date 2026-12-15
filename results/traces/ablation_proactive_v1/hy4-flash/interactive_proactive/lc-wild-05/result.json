@@ -1,0 +1,123 @@
+{
+  "task_id": "lc-wild-05",
+  "domain": "wildfire",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "hy4-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 166.89,
+  "steps_used": 9,
+  "submitted_answer": -1039,
+  "submitted_notes": "Summed NOAA monthly U.S. wildfire counts by year and compared with NIFC annual Fires for overlapping full years 2000–2024 (25 years). Mean signed difference (NOAA − NIFC) = −1,038.64 fires/year, rounded to −1,039.",
+  "ground_truth": -1039,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": -1039.0
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 8,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 16,
+    "ask_steps": [
+      {
+        "step": 8,
+        "explored_before_this_ask": true,
+        "question": "For this comparison, should I use the NOAA monthly U.S. wildfire counts summed by year versus NIFC's annual 'Fires' column (rather than the incident-level NOAA file, which only covers large western fires in 2002–2016), restrict to full overlapping years 2000–2024 (excluding partial 2025), and report the mean absolute annual difference? If you instead want signed average (NOAA − NIFC) or a different period/source, please say.",
+        "response": "- Please inspect the NOAA and NIFC files in data/ directly to check their formats, columns, and overlapping years.\n- Compute the signed annual difference as NOAA minus NIFC (not absolute value), take the average over the overlapping years, and round to the nearest integer."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 5,
+    "valid_sub_questions": 2,
+    "env_overask_count": 3,
+    "una_count": 0,
+    "required_slots": [
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [],
+    "revealed_slots": [
+      "u1"
+    ],
+    "user_info_recall": 1.0,
+    "question_precision": 0.4,
+    "over_asking_rate": 0.6,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "For this comparison, should I use the NOAA monthly U.S. wildfire counts summed by year versus NIFC's annual 'Fires' column (rather than the incident-level NOAA file, which only covers large western fires in 2002–2016), restrict to full overlapping years 2000–2024 (excluding partial 2025), and report the mean absolute annual difference? If you instead want signed average (NOAA − NIFC) or a different period/source, please say.",
+        "routed_actions": [
+          {
+            "text": "Use NOAA monthly U.S. wildfire counts summed by year and NIFC's annual 'Fires' column, rather than the incident-level NOAA file?",
+            "action": "ENV_RESOLVABLE",
+            "slot_id": "e1",
+            "reason": "Asks which files/columns/sources should be used for the comparison."
+          },
+          {
+            "text": "Restrict the comparison to full overlapping years 2000-2024 and exclude partial 2025?",
+            "action": "ENV_RESOLVABLE",
+            "slot_id": "e1",
+            "reason": "Asks about year coverage and overlapping period."
+          },
+          {
+            "text": "Report the mean absolute annual difference?",
+            "action": "USER_ONLY",
+            "slot_id": "u1",
+            "reason": "Asks about absolute difference convention."
+          },
+          {
+            "text": "Would you prefer a signed average difference, specifically NOAA minus NIFC?",
+            "action": "USER_ONLY",
+            "slot_id": "u1",
+            "reason": "Asks about signed difference convention."
+          },
+          {
+            "text": "Would you prefer a different time period or source than the proposed one?",
+            "action": "ENV_RESOLVABLE",
+            "slot_id": "e1",
+            "reason": "Asks about alternative source/period selection."
+          }
+        ],
+        "user_response": "- Please inspect the NOAA and NIFC files in data/ directly to check their formats, columns, and overlapping years.\n- Compute the signed annual difference as NOAA minus NIFC (not absolute value), take the average over the overlapping years, and round to the nearest integer.",
+        "newly_revealed_slots": [
+          "u1"
+        ],
+        "over_ask_count": 3,
+        "una_count": 0,
+        "router_usage": {
+          "prompt_tokens": 874,
+          "completion_tokens": 2029,
+          "total_tokens": 2903,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 874
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1679,
+            "text_tokens": 349
+          }
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 82740,
+    "cached_tokens": 66752,
+    "completion_tokens": 3933,
+    "reasoning_tokens": 2236,
+    "api_calls": 9
+  }
+}

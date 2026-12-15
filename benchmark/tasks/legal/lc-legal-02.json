@@ -1,0 +1,45 @@
+{
+  "task_id": "lc-legal-02",
+  "domain": "legal",
+  "source_krama_id": "legal-easy-3",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "counterfactual_note": "Switched target report category from upstream Identity Theft (ratio 13.1628) to Fraud reports (2024 / 2001 = 18.9407).",
+  "ambiguous_prompt": "How have consumer reports changed between 2001 and 2024 in the FTC Consumer Sentinel dataset?",
+  "full_spec_prompt": "Using data/csn-data-book-2024-csv/CSVs/2024_CSN_Number_of_Reports_by_Type.csv, compute the ratio of Fraud reports in 2024 divided by Fraud reports in 2001 (Fraud_2024 / Fraud_2001). Return the ratio rounded to 4 decimal places.",
+  "answer": 18.9407,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.001,
+  "round_digits": 4,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "csn-data-book-2024-csv/CSVs/2024_CSN_Number_of_Reports_by_Type.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Which report category (Fraud, Identity Theft, Other, or Total), which change metric (ratio vs difference vs percentage change), and rounding precision to use",
+      "trigger_hint": "report type/category, change metric (ratio, percent increase, or absolute difference), or decimal rounding",
+      "user_reply": "Compute the change specifically for Fraud reports (not Identity Theft or Other) as the ratio of 2024 Fraud reports divided by 2001 Fraud reports, rounded to 4 decimal places.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which CSV file holds historical annual report counts by report type",
+      "trigger_hint": "filename, directory path, or column headers",
+      "user_reply": "Please inspect the CSV files and headers inside data/csn-data-book-2024-csv/CSVs/ directly.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-legal-02.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored counterfactual variant of legal-easy-3 targeting Fraud reports ratio instead of Identity Theft."
+    }
+  ]
+}

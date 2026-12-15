@@ -1,0 +1,61 @@
+{
+  "task_id": "lc-wild-01",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "doubao-seed-2-0-lite-260428",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 32.82,
+  "steps_used": 6,
+  "submitted_answer": 7805421,
+  "submitted_notes": "Found the highest 3-month period by calculating rolling 3-month sums of monthly acres burned from NOAA wildfire monthly stats. The top period is June 2015 to August 2015, with total acres burned of 7,805,421.",
+  "ground_truth": 7805421,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 7805421.0
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 5,
+    "ask_steps": []
+  },
+  "simulator_summary": {
+    "turns_used": 0,
+    "total_sub_questions": 0,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": null,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": true,
+    "turns": []
+  },
+  "usage": {
+    "prompt_tokens": 30214,
+    "cached_tokens": 0,
+    "completion_tokens": 1981,
+    "reasoning_tokens": 1008,
+    "api_calls": 6
+  }
+}

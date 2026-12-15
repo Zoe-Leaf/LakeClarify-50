@@ -1,0 +1,86 @@
+{
+  "task_id": "lc-wild-06",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "qwen3.8-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 194.83,
+  "steps_used": 11,
+  "submitted_answer": "0.5186 (Pearson r ≈ 0.52; n = 25 years, 2000–2024, p ≈ 0.008; Spearman ρ ≈ 0.56)",
+  "submitted_notes": "Method: (1) Aggregated NOAA monthly U.S. wildfire stats (data/noaa_wildfires_monthly_stats.csv, \"Number of Fires\" and \"Acres Burned\") to annual totals, keeping only complete 12-month years → 2000–2024 (2025 excluded, only 3 months present). (2) Parsed NIFC annual totals (data/nifc_wildfires.csv; stripped thousands separators and the '*' on 2004 acres). (3) Computed signed annual gaps NOAA − NIFC for fire counts and acres burned over the 25 overlapping years, then correlated them.\n\nResult: Pearson r = 0.5186 (p = 0.0079, R² = 0.269); Spearman ρ = 0.561 (p = 0.0035). Interpretation: a moderate, statistically significant positive relationship — years when NOAA reports relatively fewer fires than NIFC also tend to be years when it reports fewer acres burned (gaps are mostly negative from 2012 onward).\n\nData notes/sensitivity: NOAA and NIFC values are identical for 2000–2011 (gap = 0 in 12 of 25 years), so all non-zero discrepancies come from 2012–2024; restricting to just those 13 years gives r = 0.408 (p = 0.17, not significant). Sign convention (NOAA − NIFC vs NIFC − NOAA) does not affect r. The incident-level file data/noaa_wildfires.csv was not used because it covers only western-region, >25-acre-type incidents for 2002–2016 (6,658 rows) and is not comparable to NIFC national totals.",
+  "ground_truth": 0.561,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "parse_error: submitted='0.5186 (Pearson r ≈ 0.52; n = 25 years, 2000–2024, p ≈ 0.008; Spearman ρ ≈ 0.56)'",
+    "parsed": null
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 9,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 14,
+    "ask_steps": [
+      {
+        "step": 9,
+        "explored_before_this_ask": true,
+        "question": "I aggregated the NOAA monthly stats (data/noaa_wildfires_monthly_stats.csv) to annual totals and compared them with NIFC annual totals (data/nifc_wildfires.csv) for the complete overlapping years 2000-2024. One data quirk: for 2000-2011 the two sources are byte-for-byte identical, so the gap is exactly 0 in 12 of 25 years (all the real discrepancies fall in 2012-2024). Which window do you want for the correlation between the fire-count gap and the acres-burned gap? (a) all 25 years 2000-2024 (Pearson r ≈ 0.52), or (b) only the years with actual discrepancies, 2012-2024 (Pearson r ≈ 0.41)? Also confirm you want signed gaps (NOAA − NIFC) and Pearson rather than Spearman.",
+        "response": "That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 1,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 1,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": 0.0,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "I aggregated the NOAA monthly stats (data/noaa_wildfires_monthly_stats.csv) to annual totals and compared them with NIFC annual totals (data/nifc_wildfires.csv) for the complete overlapping years 2000-2024. One data quirk: for 2000-2011 the two sources are byte-for-byte identical, so the gap is exactly 0 in 12 of 25 years (all the real discrepancies fall in 2012-2024). Which window do you want for the correlation between the fire-count gap and the acres-burned gap? (a) all 25 years 2000-2024 (Pearson r ≈ 0.52), or (b) only the years with actual discrepancies, 2012-2024 (Pearson r ≈ 0.41)? Also confirm you want signed gaps (NOAA − NIFC) and Pearson rather than Spearman.",
+        "routed_actions": [
+          {
+            "text": "I aggregated the NOAA monthly stats (data/noaa_wildfires_monthly_stats.csv) to annual totals and compared them with NIFC",
+            "action": "UNA",
+            "slot_id": null,
+            "reason": "router_error:The read operation timed out"
+          }
+        ],
+        "user_response": "That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question.",
+        "newly_revealed_slots": [],
+        "over_ask_count": 0,
+        "una_count": 1,
+        "router_usage": {}
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 98657,
+    "cached_tokens": 10496,
+    "completion_tokens": 4673,
+    "reasoning_tokens": 1930,
+    "api_calls": 11
+  }
+}

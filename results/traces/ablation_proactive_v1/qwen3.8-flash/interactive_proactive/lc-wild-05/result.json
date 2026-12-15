@@ -1,0 +1,111 @@
+{
+  "task_id": "lc-wild-05",
+  "domain": "wildfire",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "qwen3.8-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 109.66,
+  "steps_used": 11,
+  "submitted_answer": "-1039",
+  "submitted_notes": "NOAA annual counts from noaa_wildfires_monthly_stats.csv (sum of monthly 'Number of Fires' per year) vs NIFC annual 'Fires' from nifc_wildfires.csv. Overlapping complete calendar years since 2000 = 2000-2024 (NIFC ends 2024; NOAA 2025 has only Jan-Mar, excluded). Signed difference NOAA - NIFC, averaged: sum = -25,966 over 25 years = -1,038.64 → -1,039 fires/year. Note: values match exactly for 2000-2011 and diverge from 2012 onward (largest gap 2015: -6,229).",
+  "ground_truth": -1039,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": -1039.0
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 9,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 14,
+    "ask_steps": [
+      {
+        "step": 9,
+        "explored_before_this_ask": true,
+        "question": "I inspected the files and need two convention calls before computing:\n\n1) Which NOAA source should represent \"NOAA wildfire counts\"?\n   - `noaa_wildfires_monthly_stats.csv` = national monthly fire counts (2000-01 → 2025-03). Summed by year, it matches NIFC exactly for 2000–2011 and differs only 2012–2024 (mean |diff| ≈ 1,041 fires/yr over 2000–2024).\n   - `noaa_wildfires.csv` = incident-level dataset covering only the 6 western regions (2002–2016, no 2015), ~270–820 incidents/yr → mean |diff| vs NIFC ≈ 67,000/yr.\n\n2) Which difference metric and year range? Options: mean absolute difference, mean signed difference (NOAA − NIFC), or mean percent difference; and should I use full calendar years 2000–2024 (NIFC ends at 2024, NOAA 2025 is partial)?\n\nIf you have no preference, I'll default to: NOAA monthly stats aggregated annually, mean absolute difference, full years 2000–2024.",
+        "response": "- Please inspect the NOAA and NIFC files in data/ directly to check their formats, columns, and overlapping years.\n- Compute the signed annual difference as NOAA minus NIFC (not absolute value), take the average over the overlapping years, and round to the nearest integer."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 3,
+    "valid_sub_questions": 1,
+    "env_overask_count": 2,
+    "una_count": 0,
+    "required_slots": [
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [],
+    "revealed_slots": [
+      "u1"
+    ],
+    "user_info_recall": 1.0,
+    "question_precision": 0.3333333333333333,
+    "over_asking_rate": 0.6666666666666666,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "I inspected the files and need two convention calls before computing:\n\n1) Which NOAA source should represent \"NOAA wildfire counts\"?\n   - `noaa_wildfires_monthly_stats.csv` = national monthly fire counts (2000-01 → 2025-03). Summed by year, it matches NIFC exactly for 2000–2011 and differs only 2012–2024 (mean |diff| ≈ 1,041 fires/yr over 2000–2024).\n   - `noaa_wildfires.csv` = incident-level dataset covering only the 6 western regions (2002–2016, no 2015), ~270–820 incidents/yr → mean |diff| vs NIFC ≈ 67,000/yr.\n\n2) Which difference metric and year range? Options: mean absolute difference, mean signed difference (NOAA − NIFC), or mean percent difference; and should I use full calendar years 2000–2024 (NIFC ends at 2024, NOAA 2025 is partial)?\n\nIf you have no preference, I'll default to: NOAA monthly stats aggregated annually, mean absolute difference, full years 2000–2024.",
+        "routed_actions": [
+          {
+            "text": "Which NOAA file should be used as the NOAA wildfire counts source: national monthly stats or western incident-level data?",
+            "action": "ENV_RESOLVABLE",
+            "slot_id": "e1",
+            "reason": "Asks which files contain NOAA counts and how their coverage should be treated."
+          },
+          {
+            "text": "Should the average difference be reported as mean absolute difference, mean signed difference NOAA minus NIFC, or mean percent difference?",
+            "action": "USER_ONLY",
+            "slot_id": "u1",
+            "reason": "Asks for the difference sign/convention choice."
+          },
+          {
+            "text": "Should the year range be full calendar years 2000-2024 rather than including partial 2025?",
+            "action": "ENV_RESOLVABLE",
+            "slot_id": "e1",
+            "reason": "Asks about year coverage/overlap between the datasets."
+          }
+        ],
+        "user_response": "- Please inspect the NOAA and NIFC files in data/ directly to check their formats, columns, and overlapping years.\n- Compute the signed annual difference as NOAA minus NIFC (not absolute value), take the average over the overlapping years, and round to the nearest integer.",
+        "newly_revealed_slots": [
+          "u1"
+        ],
+        "over_ask_count": 2,
+        "una_count": 0,
+        "router_usage": {
+          "prompt_tokens": 1064,
+          "completion_tokens": 2157,
+          "total_tokens": 3221,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 1064
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1914,
+            "text_tokens": 242
+          }
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 110268,
+    "cached_tokens": 0,
+    "completion_tokens": 5313,
+    "reasoning_tokens": 2509,
+    "api_calls": 11
+  }
+}

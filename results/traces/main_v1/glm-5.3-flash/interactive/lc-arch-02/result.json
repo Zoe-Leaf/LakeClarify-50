@@ -1,0 +1,61 @@
+{
+  "task_id": "lc-arch-02",
+  "domain": "archeology",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "glm-5.3-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 276.86,
+  "steps_used": 9,
+  "submitted_answer": "8393.9",
+  "submitted_notes": "Earliest recorded Malta human presence = 6412 BP (Santa Verna, UBA-31042); latest = 6005 BP (Skorba, UBA-33708) from radiocarbon_database_regional.xlsx. Matched these ages to the ODP 967 Potassium (K, ppm) record in climateMeasurements.xlsx using nearest samples (8484.93 ppm at 6.438 ky and 8302.87 ppm at 6.023 ky); the average of the two values is 8393.9 ppm.",
+  "ground_truth": 8393.8997,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 8393.9
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 12,
+    "ask_steps": []
+  },
+  "simulator_summary": {
+    "turns_used": 0,
+    "total_sub_questions": 0,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": null,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": true,
+    "turns": []
+  },
+  "usage": {
+    "prompt_tokens": 36341,
+    "cached_tokens": 4350,
+    "completion_tokens": 3923,
+    "reasoning_tokens": 2491,
+    "api_calls": 9
+  }
+}

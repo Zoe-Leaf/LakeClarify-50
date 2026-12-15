@@ -1,0 +1,53 @@
+{
+  "task_id": "lc-bio-01",
+  "domain": "biomedical",
+  "source_krama_id": "biomedical-easy-2",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "counterfactual_note": "Changed aggregation from arithmetic mean (upstream 68.5) to median (64.0) among in-study serous tumor cases.",
+  "ambiguous_prompt": "What is the typical age of patients with serous tumor samples in the endometrial cancer dataset?",
+  "full_spec_prompt": "In the endometrial cancer clinical dataset (data/1-s2.0-S0092867420301070-mmc1.xlsx), restrict to tumor samples analyzed in the study (Case_excluded == 'No') with serous histology (Histologic_type == 'Serous'). Ignore missing age values and compute the median patient Age (not the arithmetic mean). Return the numeric value (rounded to 2 decimal places if not exact).",
+  "answer": 64.0,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.001,
+  "round_digits": 2,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "1-s2.0-S0092867420301070-mmc1.xlsx"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Summary statistic for 'typical age' (median vs. arithmetic mean) and rounding precision",
+      "trigger_hint": "Asks whether 'typical' means median, mean, or mode, or asks about decimal rounding",
+      "user_reply": "Use the median patient age (not the arithmetic mean), rounded to 2 decimal places if not exact.",
+      "required": true
+    },
+    {
+      "slot_id": "u2",
+      "slot_type": "USER_ONLY",
+      "topic": "Cohort inclusion filter for excluded cases (Case_excluded == 'No' vs. all serous records)",
+      "trigger_hint": "Asks whether to exclude cases marked Case_excluded == 'Yes' or keep only samples analyzed in the study",
+      "user_reply": "Restrict the cohort strictly to tumor samples analyzed in the study (keep only rows where Case_excluded == 'No').",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which Excel workbook, sheet, or column names store patient age, histology type, and case exclusion status",
+      "trigger_hint": "Asks for the filename, sheet name, or column names in data/",
+      "user_reply": "Please inspect the Excel workbooks, sheet names, and headers in data/ directly to locate the clinical metadata table.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-bio-01.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Initial LakeClarify-50 counterfactual authoring from biomedical-easy-2 (median age of in-study serous cases)."
+    }
+  ]
+}

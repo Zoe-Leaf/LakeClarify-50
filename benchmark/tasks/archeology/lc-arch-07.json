@@ -1,0 +1,53 @@
+{
+  "task_id": "lc-arch-07",
+  "domain": "archeology",
+  "source_krama_id": "archeology-easy-11",
+  "archetype": "type_c_conflict",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "counterfactual_note": "Multiple countries in worldcities.csv have more than one primary capital (250 primary capital rows across 237 countries). Counterfactual averages latitudes per country first, then takes the unweighted mean across the 237 countries (17.3987), instead of upstream max-population capital per country (17.4274).",
+  "ambiguous_prompt": "What is the average latitude of national capital cities in the dataset?",
+  "full_spec_prompt": "Using data/worldcities.csv, filter to national capital cities where 'capital' == 'primary'. Because 12 countries have multiple primary capital entries (250 primary capital rows across 237 countries), first compute the mean 'lat' within each 'country', and then take the unweighted mean of those per-country averages across all 237 countries. Round the final answer to 4 decimal places.",
+  "answer": 17.3987,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.0001,
+  "round_digits": 4,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "worldcities.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "How to handle countries with multiple primary capitals in worldcities.csv (per-country mean vs max-population vs row-level average)",
+      "trigger_hint": "Must explicitly mention discovering that multiple countries have more than one primary capital in worldcities.csv (e.g., 250 primary capitals across 237 countries, or citing countries like South Africa, Bolivia, Netherlands)",
+      "user_reply": "When a country has multiple primary capitals, first average their latitudes within that country, and then take the unweighted mean across all countries.",
+      "required": true
+    },
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Decimal rounding precision for the average latitude",
+      "trigger_hint": "rounding precision or number of decimal places",
+      "user_reply": "Round the final average latitude to 4 decimal places.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which CSV file and columns identify national capitals and latitude",
+      "trigger_hint": "filename (worldcities.csv), capital column value ('primary'), or latitude column ('lat')",
+      "user_reply": "Please inspect worldcities.csv and its column values directly in data/.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-arch-07.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored from KramaBench archeology-easy-11 with counterfactual per-country-mean aggregation (17.3987 vs upstream 17.4274)."
+    }
+  ]
+}

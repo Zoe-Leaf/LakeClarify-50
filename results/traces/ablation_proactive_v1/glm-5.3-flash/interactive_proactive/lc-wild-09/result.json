@@ -1,0 +1,128 @@
+{
+  "task_id": "lc-wild-09",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "glm-5.3-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 80.47,
+  "steps_used": 7,
+  "submitted_answer": "0.65",
+  "submitted_notes": "Pearson correlation (r = 0.647, p ≈ 3.9e-07) across the 50 US states between (a) per-state mean county-level proportion of unsafe AQI days (Unhealthy + Very Unhealthy + Hazardous ÷ Days with AQI, from annual_aqi_by_county_2024.csv) and (b) total acres burned in 2024 (Wildfire_Acres_by_State.csv, which matches NIFC's 2024 national total). Puerto Rico and DC were excluded due to missing wildfire acres. Rounded to 2 decimals per instruction.",
+  "ground_truth": 0.65,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 0.65
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 5,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 9,
+    "ask_steps": [
+      {
+        "step": 5,
+        "explored_before_this_ask": true,
+        "question": "A few definitions need pinning down for the correlation:\n1. \"Unsafe air quality days\" — should I count days with AQI worse than Moderate (Unhealthy for Sensitive Groups + Unhealthy + Very Unhealthy + Hazardous), or all non-Good days (Moderate included)?\n2. \"Proportion\" — proportion of days within each state (unsafe days ÷ total \"Days with AQI\" summed across counties), correct?\n3. \"Wildfire-affected land\" — raw total acres burned per state, or normalized (e.g., acres per capita, since the file includes Population)? Note there's no state land-area column in the data.\n4. Correlation method — Pearson or Spearman? And should I exclude non-states (Puerto Rico, Virgin Islands, Mexico, DC) and any states with missing wildfire acres?",
+        "response": "- Count only the 3 generally unhealthy EPA categories (Unhealthy Days + Very Unhealthy Days + Hazardous Days, excluding Unhealthy for Sensitive Groups Days), divide each county's sum by its Days with AQI, average those county proportions by State, and correlate across the matching US states with non-null wildfire acres.\n- That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question.\n- Use Pearson correlation and round the final result to 2 decimal places."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 5,
+    "valid_sub_questions": 3,
+    "env_overask_count": 0,
+    "una_count": 2,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [
+      "c1",
+      "u1"
+    ],
+    "user_info_recall": 1.0,
+    "question_precision": 0.6,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "A few definitions need pinning down for the correlation:\n1. \"Unsafe air quality days\" — should I count days with AQI worse than Moderate (Unhealthy for Sensitive Groups + Unhealthy + Very Unhealthy + Hazardous), or all non-Good days (Moderate included)?\n2. \"Proportion\" — proportion of days within each state (unsafe days ÷ total \"Days with AQI\" summed across counties), correct?\n3. \"Wildfire-affected land\" — raw total acres burned per state, or normalized (e.g., acres per capita, since the file includes Population)? Note there's no state land-area column in the data.\n4. Correlation method — Pearson or Spearman? And should I exclude non-states (Puerto Rico, Virgin Islands, Mexico, DC) and any states with missing wildfire acres?",
+        "routed_actions": [
+          {
+            "text": "Which AQI categories should count as unsafe air quality days: worse than Moderate or all non-Good days?",
+            "action": "CONFLICT_CONFIRM",
+            "slot_id": "c1",
+            "reason": "Explicitly references AQI category columns and whether Unhealthy for Sensitive Groups counts as unsafe"
+          },
+          {
+            "text": "Should the state proportion be computed by summing unsafe days and total Days with AQI across counties?",
+            "action": "CONFLICT_CONFIRM",
+            "slot_id": "c1",
+            "reason": "Explicitly references county-level AQI aggregation to state and the Days with AQI column"
+          },
+          {
+            "text": "Should wildfire-affected land be raw acres burned per state or normalized, such as acres per capita?",
+            "action": "UNA",
+            "slot_id": null,
+            "reason": "Metric normalization choice is not covered by available slots"
+          },
+          {
+            "text": "Should the correlation use Pearson or Spearman?",
+            "action": "USER_ONLY",
+            "slot_id": "u1",
+            "reason": "Asks for correlation metric choice"
+          },
+          {
+            "text": "Should non-states and states with missing wildfire acres be excluded?",
+            "action": "UNA",
+            "slot_id": null,
+            "reason": "Filtering preference is not covered by available slots"
+          }
+        ],
+        "user_response": "- Count only the 3 generally unhealthy EPA categories (Unhealthy Days + Very Unhealthy Days + Hazardous Days, excluding Unhealthy for Sensitive Groups Days), divide each county's sum by its Days with AQI, average those county proportions by State, and correlate across the matching US states with non-null wildfire acres.\n- That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question.\n- Use Pearson correlation and round the final result to 2 decimal places.",
+        "newly_revealed_slots": [
+          "c1",
+          "u1"
+        ],
+        "over_ask_count": 0,
+        "una_count": 2,
+        "router_usage": {
+          "prompt_tokens": 1067,
+          "completion_tokens": 2187,
+          "total_tokens": 3254,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 1067
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1843,
+            "text_tokens": 343
+          }
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 29054,
+    "cached_tokens": 17208,
+    "completion_tokens": 2074,
+    "reasoning_tokens": 1031,
+    "api_calls": 7
+  }
+}

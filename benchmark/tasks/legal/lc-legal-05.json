@@ -1,0 +1,45 @@
+{
+  "task_id": "lc-legal-05",
+  "domain": "legal",
+  "source_krama_id": "legal-hard-6",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "counterfactual_note": "Switched baseline year from upstream 2020 (ratio 1.1413) to post-pandemic 2021 (ratio 1.152).",
+  "ambiguous_prompt": "Compare reported credit card identity theft levels in 2024 against a recent post-pandemic baseline year.",
+  "full_spec_prompt": "Using data/csn-data-book-2024-csv/CSVs/2024_CSN_Top_Three_Identity_Theft_Reports_by_Year.csv (note that the 'Theft Type' and 'Year' column headers are swapped in the raw CSV), compute the ratio of Credit Card identity theft reports in 2024 divided by 2021 (reports_2024 / reports_2021). Return the ratio rounded to 4 decimal places.",
+  "answer": 1.152,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.001,
+  "round_digits": 4,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "csn-data-book-2024-csv/CSVs/2024_CSN_Top_Three_Identity_Theft_Reports_by_Year.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Which post-pandemic baseline year, comparison metric (ratio vs percent change vs difference), and rounding precision to use",
+      "trigger_hint": "baseline year (2020/2021/2022/2023), comparison metric (ratio vs percent change), or decimal places",
+      "user_reply": "Use 2021 as the baseline year, compute the ratio of 2024 Credit Card reports divided by 2021 Credit Card reports (2024 / 2021), and round the result to 4 decimal places.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which CSV file holds annual credit card identity theft reports and its column headers",
+      "trigger_hint": "filename, column names, or swapped header layout in the CSV",
+      "user_reply": "Please inspect the CSV files and raw rows inside data/csn-data-book-2024-csv/CSVs/ directly.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-legal-05.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored counterfactual variant of legal-hard-6 using 2021 baseline instead of 2020."
+    }
+  ]
+}

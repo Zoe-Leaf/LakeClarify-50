@@ -1,0 +1,86 @@
+{
+  "task_id": "lc-wild-06",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "deepseek-v4.1-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 183.09,
+  "steps_used": 15,
+  "submitted_answer": 0.5186,
+  "submitted_notes": "Used the like-for-like national series: NOAA/NCEI monthly stats (`noaa_wildfires_monthly_stats.csv`, \"Number of Fires\" and \"Acres Burned\") summed to 12-month calendar years 2000-2024, minus NIFC annual totals (`nifc_wildfires.csv`; the \"*\" on 2004 acres stripped, value confirms match). Gaps = NOAA − NIFC (sign convention irrelevant for r). Across all 25 overlapping complete years: gap_fires ranges -6,229..+33, gap_acres -245,024..+152,343; Pearson r = 0.5186 (p = 0.008), Spearman rho = 0.561. Note: the two sources are identical (gap = 0) for 2000-2011 and only diverge from 2012 on; restricting to the 13 non-zero-gap years gives r = 0.408. The incident-level `noaa_wildfires.csv` was not used as the NOAA source because it covers only 11 western states and large fires (2002-2014, 2016; 2015 missing), making it not comparable to national NIFC totals.",
+  "ground_truth": 0.561,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "numeric_mismatch: got 0.5186, expected 0.561",
+    "parsed": 0.5186
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 12,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 22,
+    "ask_steps": [
+      {
+        "step": 12,
+        "explored_before_this_ask": true,
+        "question": "Which NOAA series should I use for the annual NOAA-vs-NIFC comparison? Two NOAA options exist in `data/`, and they give very different answers:\n\n1) `noaa_wildfires_monthly_stats.csv` (national monthly NOAA/NCEI \"Number of Fires\" + \"Acres Burned\", 2000-01..2025-03). Problem: its annual totals are *identical* to `nifc_wildfires.csv` for every year 2000-2011 (gap = 0 for 12 of 25 years), and only diverge from 2012-2024 (e.g., 2017: NOAA 66,131 fires / 9,781,062 ac vs NIFC 71,499 / 10,026,086).\n2) `noaa_wildfires.csv` (incident-level NOAA/Young et al. ICS-209 records, only 11 western states, years 2002-2014 and 2016 — 2015 is missing), aggregated to annual incident counts and acres (hec converted to acres). Gaps vs national NIFC are large every year.\n\nAlso: should the correlation use all overlapping years, or only years where the NOAA-NIFC gap is non-zero? And Pearson (default) or Spearman?",
+        "response": "That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 1,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 1,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": 0.0,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "Which NOAA series should I use for the annual NOAA-vs-NIFC comparison? Two NOAA options exist in `data/`, and they give very different answers:\n\n1) `noaa_wildfires_monthly_stats.csv` (national monthly NOAA/NCEI \"Number of Fires\" + \"Acres Burned\", 2000-01..2025-03). Problem: its annual totals are *identical* to `nifc_wildfires.csv` for every year 2000-2011 (gap = 0 for 12 of 25 years), and only diverge from 2012-2024 (e.g., 2017: NOAA 66,131 fires / 9,781,062 ac vs NIFC 71,499 / 10,026,086).\n2) `noaa_wildfires.csv` (incident-level NOAA/Young et al. ICS-209 records, only 11 western states, years 2002-2014 and 2016 — 2015 is missing), aggregated to annual incident counts and acres (hec converted to acres). Gaps vs national NIFC are large every year.\n\nAlso: should the correlation use all overlapping years, or only years where the NOAA-NIFC gap is non-zero? And Pearson (default) or Spearman?",
+        "routed_actions": [
+          {
+            "text": "Which NOAA series should I use for the annual NOAA-vs-NIFC comparison? Two NOAA options exist in `data/`, and they give",
+            "action": "UNA",
+            "slot_id": null,
+            "reason": "router_error:The read operation timed out"
+          }
+        ],
+        "user_response": "That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question.",
+        "newly_revealed_slots": [],
+        "over_ask_count": 0,
+        "una_count": 1,
+        "router_usage": {}
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 192163,
+    "cached_tokens": 137600,
+    "completion_tokens": 8562,
+    "reasoning_tokens": 4638,
+    "api_calls": 15
+  }
+}

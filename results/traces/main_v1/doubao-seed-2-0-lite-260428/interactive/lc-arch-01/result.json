@@ -1,0 +1,61 @@
+{
+  "task_id": "lc-arch-01",
+  "domain": "archeology",
+  "archetype": "type_c_conflict",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "doubao-seed-2-0-lite-260428",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 31.11,
+  "steps_used": 6,
+  "submitted_answer": 3.1333333333,
+  "submitted_notes": "The average rank is calculated from 135 ancient Greek cities in the 'roman_cities.csv' file. The 'Barrington Atlas Rank' column was processed: values like \"4 or 5\" were converted to their average (4.5) to handle ranges, then the mean of all valid ranks was computed.",
+  "ground_truth": 3.0074,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "numeric_mismatch: got 3.1333333333, expected 3.0074",
+    "parsed": 3.1333333333
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 5,
+    "ask_steps": []
+  },
+  "simulator_summary": {
+    "turns_used": 0,
+    "total_sub_questions": 0,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": null,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": true,
+    "turns": []
+  },
+  "usage": {
+    "prompt_tokens": 46326,
+    "cached_tokens": 0,
+    "completion_tokens": 1788,
+    "reasoning_tokens": 1148,
+    "api_calls": 6
+  }
+}

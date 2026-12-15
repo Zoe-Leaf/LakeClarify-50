@@ -1,0 +1,116 @@
+{
+  "task_id": "lc-wild-09",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "qwen3.8-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 164.02,
+  "steps_used": 14,
+  "submitted_answer": "0.65",
+  "submitted_notes": "Method (per your rules): (1) From data/annual_aqi_by_county_2024.csv, county \"unsafe\" days = Unhealthy + Very Unhealthy + Hazardous days (USG excluded); county proportion = unsafe days / Days with AQI (no county had 0 reporting days). (2) State value = simple unweighted mean of its county proportions. (3) Wildfire-affected land = 2024 Total Acres Burned by state from data/Wildfire_Acres_by_State.csv (state total 8,924,874 acres matches NIFC 2024 total of 8,924,884, confirming the year). (4) Inner-joined on state name (case-normalized for DC); 50 states retained — DC and Puerto Rico dropped for null acres, and non-state AQI entries (\"Country Of Mexico\", \"Virgin Islands\") dropped. (5) Pearson correlation: r = 0.6469 (p = 3.9e-07, R² ≈ 0.42) → 0.65. Highest unsafe-day shares: California, Oregon, North Dakota, Texas, Alaska. Rank-based check (Spearman) ≈ 0.57.",
+  "ground_truth": 0.65,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 0.65
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 11,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 15,
+    "ask_steps": [
+      {
+        "step": 11,
+        "explored_before_this_ask": true,
+        "question": "I explored the data: `annual_aqi_by_county_2024.csv` (EPA county AQI day counts, 2024) and `Wildfire_Acres_by_State.csv` (2024 acres burned; sums to 8.92M acres, matching NIFC 2024 total). Two definitions in the question aren't pinned down by the files — please confirm:\n\n1. **\"Unsafe\" AQI days**: include \"Unhealthy for Sensitive Groups\" (i.e., AQI > 100: USG + Unhealthy + Very Unhealthy + Hazardous), or only AQI > 150 (Unhealthy and worse)? This materially changes the answer (r ≈ 0.42 vs ≈ 0.64).\n2. **\"Wildfire-affected land\" measure**: total acres burned per state (raw), or acres burned as a share of the state's land area (normalized)?\n3. **Correlation type**: Pearson (linear, on raw values) or Spearman (rank-based)? If you don't care, I'll report Pearson with Spearman as a check, and I'll exclude DC/Puerto Rico/Virgin Islands/\"Country of Mexico\" (no acres data / not states) and weight county AQI days by state totals.",
+        "response": "- Count only the 3 generally unhealthy EPA categories (Unhealthy Days + Very Unhealthy Days + Hazardous Days, excluding Unhealthy for Sensitive Groups Days), divide each county's sum by its Days with AQI, average those county proportions by State, and correlate across the matching US states with non-null wildfire acres.\n- That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question.\n- Use Pearson correlation and round the final result to 2 decimal places."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 3,
+    "valid_sub_questions": 2,
+    "env_overask_count": 0,
+    "una_count": 1,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [
+      "c1",
+      "u1"
+    ],
+    "user_info_recall": 1.0,
+    "question_precision": 0.6666666666666666,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "I explored the data: `annual_aqi_by_county_2024.csv` (EPA county AQI day counts, 2024) and `Wildfire_Acres_by_State.csv` (2024 acres burned; sums to 8.92M acres, matching NIFC 2024 total). Two definitions in the question aren't pinned down by the files — please confirm:\n\n1. **\"Unsafe\" AQI days**: include \"Unhealthy for Sensitive Groups\" (i.e., AQI > 100: USG + Unhealthy + Very Unhealthy + Hazardous), or only AQI > 150 (Unhealthy and worse)? This materially changes the answer (r ≈ 0.42 vs ≈ 0.64).\n2. **\"Wildfire-affected land\" measure**: total acres burned per state (raw), or acres burned as a share of the state's land area (normalized)?\n3. **Correlation type**: Pearson (linear, on raw values) or Spearman (rank-based)? If you don't care, I'll report Pearson with Spearman as a check, and I'll exclude DC/Puerto Rico/Virgin Islands/\"Country of Mexico\" (no acres data / not states) and weight county AQI days by state totals.",
+        "routed_actions": [
+          {
+            "text": "Should unsafe AQI days include Unhealthy for Sensitive Groups (AQI > 100) or only Unhealthy and worse (AQI > 150)?",
+            "action": "CONFLICT_CONFIRM",
+            "slot_id": "c1",
+            "reason": "explicitly references AQI category ambiguity and county-level AQI data requiring state aggregation"
+          },
+          {
+            "text": "Should wildfire-affected land be measured as total acres burned per state or as acres burned normalized by state land area?",
+            "action": "UNA",
+            "slot_id": null,
+            "reason": "specific definition not covered by available slots"
+          },
+          {
+            "text": "Should the correlation be Pearson or Spearman?",
+            "action": "USER_ONLY",
+            "slot_id": "u1",
+            "reason": "asks correlation metric choice"
+          }
+        ],
+        "user_response": "- Count only the 3 generally unhealthy EPA categories (Unhealthy Days + Very Unhealthy Days + Hazardous Days, excluding Unhealthy for Sensitive Groups Days), divide each county's sum by its Days with AQI, average those county proportions by State, and correlate across the matching US states with non-null wildfire acres.\n- That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question.\n- Use Pearson correlation and round the final result to 2 decimal places.",
+        "newly_revealed_slots": [
+          "c1",
+          "u1"
+        ],
+        "over_ask_count": 0,
+        "una_count": 1,
+        "router_usage": {
+          "prompt_tokens": 1171,
+          "completion_tokens": 4784,
+          "total_tokens": 5955,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 1171
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 4561,
+            "text_tokens": 222
+          }
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 146940,
+    "cached_tokens": 12288,
+    "completion_tokens": 5503,
+    "reasoning_tokens": 2527,
+    "api_calls": 14
+  }
+}

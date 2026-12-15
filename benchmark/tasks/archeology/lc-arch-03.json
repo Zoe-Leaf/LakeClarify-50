@@ -1,0 +1,53 @@
+{
+  "task_id": "lc-arch-03",
+  "domain": "archeology",
+  "source_krama_id": "archeology-hard-2",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "Across the recorded climate timeline, what share of time steps saw the wet-dry index increase?",
+  "full_spec_prompt": "Using the first worksheet of data/climateMeasurements.xlsx (header on row 6, i.e., skiprows=5), extract the wet-dry index block consisting of its paired time axis 'Age_ky.3' (the fourth Age_ky column, in kiloyears BP) and 'ODP 967 wet-dry index'. Drop all trailing rows where either column is NaN (leaving 5,993 valid 0.5-ky samples from 4.0 to 3000.0 ky BP). Sort chronologically from oldest to newest (descending Age_ky.3, equivalently ascending calendar year 1950 - Age_ky.3 * 1000). Across all consecutive chronological step transitions (denominator N - 1 = 5,992), compute the percentage of transitions where 'ODP 967 wet-dry index' strictly increased (current > previous). Report the answer as a percentage on a 0-100 scale rounded to 2 decimal places.",
+  "answer": 49.75,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.0001,
+  "round_digits": 2,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "climateMeasurements.xlsx"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "Handling the four separate Age_ky blocks, 2,367 trailing NaN rows, reverse chronological order (youngest-first 0.5-ky spacing), and transition denominator in the wet-dry index table",
+      "trigger_hint": "Must explicitly cite concrete data anomalies found in climateMeasurements.xlsx: multiple Age_ky columns, trailing NaN rows in ODP 967 wet-dry index, reverse-chronological ordering (4.0 ky to 3000.0 ky), or 0.5-ky intervals",
+      "user_reply": "Use the wet-dry index's own paired Age_ky column (the fourth Age_ky column, 'Age_ky.3' in pandas) and drop all rows where either Age_ky.3 or ODP 967 wet-dry index is NaN. Sort chronologically from oldest to newest (descending Age_ky.3, from 3000.0 ky BP to 4.0 ky BP), and evaluate consecutive 0.5-ky step transitions with the denominator equal to the number of transitions (N - 1).",
+      "required": true
+    },
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Percentage format (0-100 scale vs 0-1 proportion), decimal rounding, and strict '>' vs '>=' increase rule",
+      "trigger_hint": "percentage vs proportion format, decimal places/rounding, or strict '>' vs '>=' for increasing steps",
+      "user_reply": "Count strictly increasing steps (current > previous), and report the result as a percentage on a 0-100 scale rounded to 2 decimal places (without a '%' symbol).",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which file, worksheet, header row, or column contains the wet-dry index",
+      "trigger_hint": "filename (climateMeasurements.xlsx), worksheet name, header row offset, or wet-dry index column name",
+      "user_reply": "Please inspect the Excel workbooks and column headers directly in data/.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-arch-03.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored from KramaBench archeology-hard-2; fixed upstream broken ../../input/ path and upstream column-mismatch bug (pairing wet-dry index with rounded Age_ky.1 + counting NaNs as 0 -> 38.33% vs workload 38.42%) by using the wet-dry index's own Age_ky.3 chronological timeline (49.75%)."
+    }
+  ]
+}

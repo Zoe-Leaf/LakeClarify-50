@@ -1,0 +1,72 @@
+{
+  "task_id": "lc-legal-08",
+  "domain": "legal",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "mode": "no_ask",
+  "model": "qwen3.8-flash",
+  "router_model": null,
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 43.87,
+  "steps_used": 8,
+  "submitted_answer": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2019
+  ],
+  "submitted_notes": "Source: FTC Consumer Sentinel Network Data Book 2024 — \"Number of Reports by Type\" (Fraud / Identity Theft / Other, 2001–2024) cross-checked with \"Number of ... Reports by Year.\" \"Dominant\" interpreted as Fraud exceeding 50% of all consumer reports. Shares: 2010 = 55.8%, 2011 = 54.9%, 2012 = 52.6%, 2013 = 54.3%, 2014 = 58.2%, 2019 = 54.4% (53.8% if using the sum of the three type columns). Every other year is below 50% (closest: 2009 = 49.6%, 2021 = 49.4%); the result is the same under either denominator. Fraud was the single largest category in most years, but held a majority share only in 2010–2014 and 2019.",
+  "ground_truth": [
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "list_len_mismatch: got 6 ([2010, 2011, 2012, 2013, 2014, 2019]), expected 18 ([2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2018, 2019, 2020, 2021, 2022, 2023])",
+    "parsed": [
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2019
+    ]
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 9,
+    "ask_steps": []
+  },
+  "simulator_summary": null,
+  "usage": {
+    "prompt_tokens": 34128,
+    "cached_tokens": 0,
+    "completion_tokens": 2409,
+    "reasoning_tokens": 794,
+    "api_calls": 8
+  }
+}

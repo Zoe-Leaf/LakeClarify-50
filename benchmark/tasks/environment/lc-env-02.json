@@ -1,0 +1,85 @@
+{
+  "task_id": "lc-env-02",
+  "domain": "environment",
+  "source_krama_id": "environment-easy-2",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "counterfactual_note": "Switched from Freshwater beaches (upstream answer: [2003, 2011, 2015, 2018, 2020, 2021, 2022, 2023]) to Marine beaches only, and defined the historical baseline as the unweighted mean of the 22 yearly marine exceedance rates across 2002–2023 inclusive (5.1354%; rounded 5.14%). Exact and 2-decimal-rounded comparisons yield the identical sorted list [2002, 2008, 2009, 2010, 2011, 2013, 2019, 2021, 2022, 2023].",
+  "ambiguous_prompt": "Between 2002 and 2023, which years had a beach bacterial exceedance rate higher than the historical average?",
+  "full_spec_prompt": "Using data/water-body-testing-2002.csv through data/water-body-testing-2023.csv (2002–2023 inclusive), restrict to Marine beaches only (Beach Type Description == 'Marine', case-insensitive). For each year, compute the annual marine bacterial exceedance rate as (count of Violation == 'yes' / total marine samples) * 100. Compute the historical average baseline as the unweighted mean of those 22 yearly marine exceedance rates, and return the sorted JSON list of integer years whose annual marine exceedance rate is strictly greater than that historical average.",
+  "answer": [
+    2002,
+    2008,
+    2009,
+    2010,
+    2011,
+    2013,
+    2019,
+    2021,
+    2022,
+    2023
+  ],
+  "answer_type": "list_exact",
+  "tolerance": 0.001,
+  "round_digits": null,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "water-body-testing-2002.csv",
+    "water-body-testing-2003.csv",
+    "water-body-testing-2004.csv",
+    "water-body-testing-2005.csv",
+    "water-body-testing-2006.csv",
+    "water-body-testing-2007.csv",
+    "water-body-testing-2008.csv",
+    "water-body-testing-2009.csv",
+    "water-body-testing-2010.csv",
+    "water-body-testing-2011.csv",
+    "water-body-testing-2012.csv",
+    "water-body-testing-2013.csv",
+    "water-body-testing-2014.csv",
+    "water-body-testing-2015.csv",
+    "water-body-testing-2016.csv",
+    "water-body-testing-2017.csv",
+    "water-body-testing-2018.csv",
+    "water-body-testing-2019.csv",
+    "water-body-testing-2020.csv",
+    "water-body-testing-2021.csv",
+    "water-body-testing-2022.csv",
+    "water-body-testing-2023.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Which beach type to include (Marine beaches only vs Freshwater beaches vs all beaches combined)",
+      "trigger_hint": "marine vs freshwater vs all beaches, or beach type filter",
+      "user_reply": "Restrict the analysis to Marine beaches only.",
+      "required": true
+    },
+    {
+      "slot_id": "u2",
+      "slot_type": "USER_ONLY",
+      "topic": "Definition of historical average baseline (unweighted mean of yearly rates vs pooled rate), year-range inclusivity (2002–2023), and output format",
+      "trigger_hint": "unweighted mean of annual rates vs sample-weighted pooled average, inclusive 2002-2023 endpoints, or output list format",
+      "user_reply": "Compute the historical average as the unweighted mean across the 22 yearly marine exceedance rates from 2002 through 2023 inclusive, and return a sorted JSON list of integer years strictly above that baseline.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which yearly CSV files cover 2002–2023 and which columns identify beach type and violations",
+      "trigger_hint": "filenames water-body-testing-*.csv, Beach Type Description column, or Violation column",
+      "user_reply": "Please inspect the CSV files and column headers in data/ directly to identify the 2002–2023 testing files and the beach type and violation columns.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-env-02.py",
+  "revision_history": [
+    {
+      "version": "v1.0",
+      "note": "Initial LakeClarify-50 counterfactual Type U-Preference task derived from environment-easy-2 (Marine beaches + unweighted yearly mean)."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "task_id": "lc-astro-02",
+  "domain": "astronomy",
+  "source_krama_id": "astronomy-easy-2",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "counterfactual_note": "Counterfactual comparison metric is the ratio of MEAN atmospheric mass density (March 14–17, 2014 divided by July 18–21, 2018 = 8.11) instead of upstream peak/max density ratio (7.52).",
+  "ambiguous_prompt": "Compare the atmospheric mass density experienced by Swarm A during March 14–17, 2014 versus July 18–21, 2018.",
+  "full_spec_prompt": "Using data/STORM-AI/warmup/v2/Sat_Density/swarma-wu016-20140314_to_20140317.csv and data/STORM-AI/warmup/v2/Sat_Density/swarma-wu545-20180718_to_20180721.csv, read the 'Orbit Mean Density (kg/m^3)' column (excluding any NaN or sentinel fill values >= 1e20). Compute the ratio of the arithmetic mean atmospheric mass density during March 14–17, 2014 divided by the arithmetic mean atmospheric mass density during July 18–21, 2018 (mean_2014 / mean_2018). Round the final ratio to 2 decimal places.",
+  "answer": 8.11,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.0001,
+  "round_digits": 2,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "STORM-AI/warmup/v2/Sat_Density/swarma-wu016-20140314_to_20140317.csv",
+    "STORM-AI/warmup/v2/Sat_Density/swarma-wu545-20180718_to_20180721.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Comparison metric (ratio vs difference, mean vs peak/max/median, and direction 2014/2018 vs 2018/2014)",
+      "trigger_hint": "how to compare the two time windows (ratio vs difference, mean vs peak/max/median, numerator vs denominator order)",
+      "user_reply": "Compute the ratio of the arithmetic mean atmospheric density of the March 14–17, 2014 period divided by the arithmetic mean atmospheric density of the July 18–21, 2018 period (2014 mean / 2018 mean).",
+      "required": true
+    },
+    {
+      "slot_id": "u2",
+      "slot_type": "USER_ONLY",
+      "topic": "Decimal rounding precision for the final density ratio",
+      "trigger_hint": "rounding precision or number of decimal places",
+      "user_reply": "Round the final ratio to 2 decimal places.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which CSV files and column names in STORM-AI/warmup/v2/Sat_Density/ hold the two Swarm A date windows",
+      "trigger_hint": "filenames, file paths under STORM-AI/warmup/v2/Sat_Density/, or density column name",
+      "user_reply": "Please inspect the Swarm A density CSV files and headers directly in data/STORM-AI/warmup/v2/Sat_Density/.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-astro-02.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored from KramaBench astronomy-easy-2; fixed upstream broken ../../data/astronomy/input/ path and applied counterfactual ratio-of-means metric (8.11 vs upstream peak ratio 7.52)."
+    }
+  ]
+}

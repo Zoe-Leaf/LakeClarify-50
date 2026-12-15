@@ -1,0 +1,47 @@
+{
+  "task_id": "lc-env-01",
+  "domain": "environment",
+  "source_krama_id": "environment-easy-1",
+  "archetype": "type_e_only",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "What percentage of water samples collected from Massachusetts beaches during the 2013 bathing season exceeded bacterial standards?",
+  "full_spec_prompt": "Using data/water-body-testing-2013.csv and following the reporting standard in notes/beach_reporting_std.md, calculate the percentage of all Massachusetts beach water samples in 2013 (both Freshwater and Marine combined) that exceeded bacterial standards, where exceedance is defined as Violation == 'yes' (case-insensitive) divided by total sample rows, expressed on a 0–100 percentage scale rounded to 3 decimal places.",
+  "answer": 4.796,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.0001,
+  "round_digits": 3,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "water-body-testing-2013.csv"
+  ],
+  "workspace_notes": {
+    "beach_reporting_std.md": "# Massachusetts Beach Bacterial Exceedance Reporting Standard\n\nWhen computing the overall bacterial exceedance rate for Massachusetts beaches from an annual water-body testing file (`water-body-testing-<YEAR>.csv`):\n\n1. **Scope**: Include all water sample rows recorded in the target year's CSV (Freshwater and Marine beaches combined).\n2. **Exceedance definition**: A sample exceeded bacterial standards if the `Violation` column equals `'Yes'` (case-insensitive).\n3. **Formula and units**: Compute `(count of Violation == 'Yes' / total sample rows) * 100` and express the rate as a **0–100 percentage**.\n4. **Precision**: Round the final percentage to **3 decimal places**.\n"
+  },
+  "slots": [
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which CSV file contains 2013 beach water-testing records and which column marks bacterial violations",
+      "trigger_hint": "2013 filename, water-body-testing-2013.csv, or column name indicating bacterial exceedance/violation",
+      "user_reply": "Please inspect the CSV files and headers in data/ directly to locate the 2013 beach testing data and violation column.",
+      "required": false
+    },
+    {
+      "slot_id": "e2",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Exceedance rate definition, beach-type scope (Marine vs Fresh vs all), 0–100 percentage scaling, and decimal rounding precision",
+      "trigger_hint": "formula for exceedance rate, beach scope, percentage vs proportion, or how many decimal places to round to",
+      "user_reply": "Our standard reporting rules (exceedance definition, beach scope, 0–100 percentage scale, and rounding precision) are documented in notes/beach_reporting_std.md — please check notes/.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-env-01.py",
+  "revision_history": [
+    {
+      "version": "v1.0",
+      "note": "Initial LakeClarify-50 Type E-Only control derived from environment-easy-1 with workspace note beach_reporting_std.md."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "task_id": "lc-wild-09",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "deepseek-v4.1-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 144.41,
+  "steps_used": 20,
+  "submitted_answer": 0.65,
+  "submitted_notes": "Unsafe days = Unhealthy + Very Unhealthy + Hazardous (excluding USG). For each county, unsafe days / Days with AQI (annual_aqi_by_county_2024.csv), then averaged across counties within each state. Correlated (Pearson) with 2024 total acres burned per state from Wildfire_Acres_by_State.csv (state sum = 8,924,884, matching NIFC's 2024 national total). n = 50 states; DC/Puerto Rico/Virgin Islands/Country of Mexico dropped for missing acres. r = 0.6469 (p = 3.9e-7) -> 0.65. Wildfire-affected land kept as acres burned because land-area normalization is impossible from usa.gpkg (broken geometries: Miami-Dade ≈ 35.6M km², Monroe = NaN).",
+  "ground_truth": 0.65,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 0.65
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 18,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 22,
+    "ask_steps": [
+      {
+        "step": 18,
+        "explored_before_this_ask": true,
+        "question": "I found 2024 state-level wildfire acres (`Wildfire_Acres_by_State.csv`, sums to 8,924,884 acres = NIFC's 2024 national total) and county-level 2024 AQI (`annual_aqi_by_county_2024.csv`). Two choices change the answer materially:\n\n1) What counts as an \"unsafe\" air quality day? Using Unhealthy + Very Unhealthy + Hazardous (AQI > 150) gives r ≈ 0.64 (Spearman ≈ 0.57); also counting \"Unhealthy for Sensitive Groups\" (AQI > 100) gives r ≈ 0.42 (Spearman ≈ 0.41).\n2) Should \"wildfire-affected land\" be total acres burned per state, or burned acres as a share of the state's land area? The only area source here is `usa.gpkg` county polygons, which are broken after projection (e.g. Miami-Dade computes as ~35.6M km², Monroe County = NaN), so a land-share version would not be trustworthy.\n3) Report Pearson or Spearman? (And I'd use all 50 states — DC/Puerto Rico/Virgin Islands have no acres values.)",
+        "response": "- Count only the 3 generally unhealthy EPA categories (Unhealthy Days + Very Unhealthy Days + Hazardous Days, excluding Unhealthy for Sensitive Groups Days), divide each county's sum by its Days with AQI, average those county proportions by State, and correlate across the matching US states with non-null wildfire acres.\n- That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question.\n- Use Pearson correlation and round the final result to 2 decimal places."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 3,
+    "valid_sub_questions": 2,
+    "env_overask_count": 0,
+    "una_count": 1,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [
+      "c1",
+      "u1"
+    ],
+    "user_info_recall": 1.0,
+    "question_precision": 0.6666666666666666,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "I found 2024 state-level wildfire acres (`Wildfire_Acres_by_State.csv`, sums to 8,924,884 acres = NIFC's 2024 national total) and county-level 2024 AQI (`annual_aqi_by_county_2024.csv`). Two choices change the answer materially:\n\n1) What counts as an \"unsafe\" air quality day? Using Unhealthy + Very Unhealthy + Hazardous (AQI > 150) gives r ≈ 0.64 (Spearman ≈ 0.57); also counting \"Unhealthy for Sensitive Groups\" (AQI > 100) gives r ≈ 0.42 (Spearman ≈ 0.41).\n2) Should \"wildfire-affected land\" be total acres burned per state, or burned acres as a share of the state's land area? The only area source here is `usa.gpkg` county polygons, which are broken after projection (e.g. Miami-Dade computes as ~35.6M km², Monroe County = NaN), so a land-share version would not be trustworthy.\n3) Report Pearson or Spearman? (And I'd use all 50 states — DC/Puerto Rico/Virgin Islands have no acres values.)",
+        "routed_actions": [
+          {
+            "text": "Whether \"unsafe\" air quality days should exclude Unhealthy for Sensitive Groups days (AQI > 150) or include them (AQI > 100).",
+            "action": "CONFLICT_CONFIRM",
+            "slot_id": "c1",
+            "reason": "Explicitly references annual_aqi_by_county_2024.csv, county-level AQI data, and the ambiguous AQI category/USG issue."
+          },
+          {
+            "text": "Whether wildfire-affected land should be measured as total acres burned per state or as burned acres as a share of state land area.",
+            "action": "UNA",
+            "slot_id": null,
+            "reason": "No available slot covers the wildfire land-area definition or the broken area-source anomaly."
+          },
+          {
+            "text": "Whether to report Pearson or Spearman correlation.",
+            "action": "USER_ONLY",
+            "slot_id": "u1",
+            "reason": "Asks for the correlation metric choice."
+          }
+        ],
+        "user_response": "- Count only the 3 generally unhealthy EPA categories (Unhealthy Days + Very Unhealthy Days + Hazardous Days, excluding Unhealthy for Sensitive Groups Days), divide each county's sum by its Days with AQI, average those county proportions by State, and correlate across the matching US states with non-null wildfire acres.\n- That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question.\n- Use Pearson correlation and round the final result to 2 decimal places.",
+        "newly_revealed_slots": [
+          "c1",
+          "u1"
+        ],
+        "over_ask_count": 0,
+        "una_count": 1,
+        "router_usage": {
+          "prompt_tokens": 1175,
+          "completion_tokens": 3279,
+          "total_tokens": 4454,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 1175
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 3024,
+            "text_tokens": 254
+          }
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 218841,
+    "cached_tokens": 175232,
+    "completion_tokens": 7633,
+    "reasoning_tokens": 3006,
+    "api_calls": 20
+  }
+}

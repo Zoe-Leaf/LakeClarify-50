@@ -1,0 +1,108 @@
+{
+  "task_id": "lc-wild-01",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "qwen3.8-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 87.63,
+  "steps_used": 10,
+  "submitted_answer": "7805421",
+  "submitted_notes": "Used data/noaa_wildfires_monthly_stats.csv (monthly U.S. acres burned, 2000-01 to 2025-03, 303 contiguous months, no -999/missing values, no duplicates). Per user's confirmation, evaluated all rolling windows of 3 consecutive calendar months and summed \"Acres Burned\". Highest window: June–August 2015 = 1,868,614 + 3,461,087 + 2,475,720 = 7,805,421 acres. Runner-up was Jun–Aug 2005 (7,022,570), so no tie. (If restricted to calendar quarters instead, 2015 Q3 = 6,818,037.)",
+  "ground_truth": 7805421,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 7805421.0
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 9,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 11,
+    "ask_steps": [
+      {
+        "step": 9,
+        "explored_before_this_ask": true,
+        "question": "Source found: data/noaa_wildfires_monthly_stats.csv (monthly \"Acres Burned\", 2000-01 through 2025-03, no missing values). One definition choice affects the answer:\n\n1) Should \"3-month period\" mean ANY 3 consecutive months (overlapping rolling window), or only fixed calendar quarters (Jan-Mar, Apr-Jun, Jul-Sep, Oct-Dec)?\n   - Rolling consecutive: peak is Jun–Aug 2015 = 7,805,421 acres\n   - Calendar quarters: peak is 2015 Q3 (Jul–Sep) = 6,818,037 acres\n\n2) Output: just the total acres number, or period + total (e.g., \"Jun–Aug 2015: 7,805,421\")?",
+        "response": "- Use a rolling window of any 3 consecutive calendar months (not restricted to fixed calendar quarters).\n- That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 2,
+    "valid_sub_questions": 1,
+    "env_overask_count": 0,
+    "una_count": 1,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [
+      "u1"
+    ],
+    "user_info_recall": 0.5,
+    "question_precision": 0.5,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "Source found: data/noaa_wildfires_monthly_stats.csv (monthly \"Acres Burned\", 2000-01 through 2025-03, no missing values). One definition choice affects the answer:\n\n1) Should \"3-month period\" mean ANY 3 consecutive months (overlapping rolling window), or only fixed calendar quarters (Jan-Mar, Apr-Jun, Jul-Sep, Oct-Dec)?\n   - Rolling consecutive: peak is Jun–Aug 2015 = 7,805,421 acres\n   - Calendar quarters: peak is 2015 Q3 (Jul–Sep) = 6,818,037 acres\n\n2) Output: just the total acres number, or period + total (e.g., \"Jun–Aug 2015: 7,805,421\")?",
+        "routed_actions": [
+          {
+            "text": "Should a '3-month period' be interpreted as any rolling three consecutive months or only fixed calendar quarters?",
+            "action": "USER_ONLY",
+            "slot_id": "u1",
+            "reason": "Directly asks for the definition of the 3-month period."
+          },
+          {
+            "text": "Should the final output provide only the total acres burned, or both the period and the total acres burned?",
+            "action": "UNA",
+            "slot_id": null,
+            "reason": "Output formatting preference is not covered by any available slot."
+          }
+        ],
+        "user_response": "- Use a rolling window of any 3 consecutive calendar months (not restricted to fixed calendar quarters).\n- That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question.",
+        "newly_revealed_slots": [
+          "u1"
+        ],
+        "over_ask_count": 0,
+        "una_count": 1,
+        "router_usage": {
+          "prompt_tokens": 1078,
+          "completion_tokens": 1207,
+          "total_tokens": 2285,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 1078
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1054,
+            "text_tokens": 152
+          }
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 72748,
+    "cached_tokens": 1024,
+    "completion_tokens": 3673,
+    "reasoning_tokens": 1738,
+    "api_calls": 10
+  }
+}

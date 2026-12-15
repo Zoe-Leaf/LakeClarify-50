@@ -1,0 +1,102 @@
+{
+  "task_id": "lc-wild-01",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "hy4-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 132.81,
+  "steps_used": 8,
+  "submitted_answer": "June–August 2015: 7,805,421 acres",
+  "submitted_notes": "Computed the maximum rolling 3-month sum of monthly acres burned from January 2000 through March 2025.",
+  "ground_truth": 7805421,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "parse_error: submitted='June–August 2015: 7,805,421 acres'",
+    "parsed": null
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 7,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 10,
+    "ask_steps": [
+      {
+        "step": 7,
+        "explored_before_this_ask": true,
+        "question": "Should “3-month period” mean any rolling window of three consecutive calendar months (e.g., June–August 2015), or only fixed calendar quarters (January–March, April–June, July–September, October–December)? The dataset contains complete monthly data from January 2000 through March 2025, and the two interpretations produce different winners.",
+        "response": "Use a rolling window of any 3 consecutive calendar months (not restricted to fixed calendar quarters)."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 1,
+    "valid_sub_questions": 1,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [
+      "u1"
+    ],
+    "user_info_recall": 0.5,
+    "question_precision": 1.0,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "Should “3-month period” mean any rolling window of three consecutive calendar months (e.g., June–August 2015), or only fixed calendar quarters (January–March, April–June, July–September, October–December)? The dataset contains complete monthly data from January 2000 through March 2025, and the two interpretations produce different winners.",
+        "routed_actions": [
+          {
+            "text": "Whether the requested 3-month period should be interpreted as any rolling three consecutive calendar months or only fixed calendar quarters.",
+            "action": "USER_ONLY",
+            "slot_id": "u1",
+            "reason": "Directly asks for the user's preferred definition of '3-month period'."
+          }
+        ],
+        "user_response": "Use a rolling window of any 3 consecutive calendar months (not restricted to fixed calendar quarters).",
+        "newly_revealed_slots": [
+          "u1"
+        ],
+        "over_ask_count": 0,
+        "una_count": 0,
+        "router_usage": {
+          "prompt_tokens": 967,
+          "completion_tokens": 347,
+          "total_tokens": 1314,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 967
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 255,
+            "text_tokens": 91
+          }
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 37610,
+    "cached_tokens": 25344,
+    "completion_tokens": 1623,
+    "reasoning_tokens": 691,
+    "api_calls": 8
+  }
+}

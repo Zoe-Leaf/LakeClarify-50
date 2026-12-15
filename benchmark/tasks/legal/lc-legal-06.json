@@ -1,0 +1,45 @@
+{
+  "task_id": "lc-legal-06",
+  "domain": "legal",
+  "source_krama_id": "legal-hard-7",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "Which identity theft category grew the most between 2020 and 2024?",
+  "full_spec_prompt": "Using data/csn-data-book-2024-csv/CSVs/2024_CSN_Top_Three_Identity_Theft_Reports_by_Year.csv (note that the 'Theft Type' and 'Year' column headers are swapped in the raw CSV), determine which identity theft category experienced the largest relative percentage growth between 2020 and 2024, calculated as (reports_2024 - reports_2020) / reports_2020. Return the exact category name.",
+  "answer": "Bank Account",
+  "answer_type": "string_exact",
+  "tolerance": 0.001,
+  "round_digits": null,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "csn-data-book-2024-csv/CSVs/2024_CSN_Top_Three_Identity_Theft_Reports_by_Year.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Whether 'grew the most' refers to relative percentage growth or absolute increase in report count",
+      "trigger_hint": "relative percentage growth vs absolute report count increase",
+      "user_reply": "Measure growth by relative percentage growth: (2024 reports - 2020 reports) / 2020 reports, NOT absolute report count increase. Return the exact category name from the table.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which CSV file contains 2020–2024 identity theft categories and how its columns are structured",
+      "trigger_hint": "filename, list of categories, or swapped column headers",
+      "user_reply": "Please inspect the CSV files and raw rows inside data/csn-data-book-2024-csv/CSVs/ directly.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-legal-06.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored from upstream legal-hard-7."
+    }
+  ]
+}

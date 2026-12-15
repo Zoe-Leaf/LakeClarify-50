@@ -1,0 +1,57 @@
+{
+  "task_id": "lc-env-08",
+  "domain": "environment",
+  "source_krama_id": "environment-hard-9",
+  "archetype": "type_u_preference",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "Which Boston Harbor beaches met swimming standards 100% of the time between 2020 and 2024?",
+  "full_spec_prompt": "Using data/boston-harbor-beaches.txt and all eight Boston Harbor *_beach_datasheet.csv files, evaluate every water sample collected between 2020 and 2024 (inclusive). Adjust censored Enterococcus readings using the Tag column (Tag == '<' -> Enterococcus / 2; Tag == '>' -> Enterococcus). A sample meets swimming standards if Enterococcus <= 104 counts per 100 mL. Evaluate each of the nine beaches listed in boston-harbor-beaches.txt individually (splitting pleasure_bay_and_castle_island_beach_datasheet.csv into Pleasure Bay Beach and Castle Island Beach by sampling location), and return a JSON list of the full official beach names from boston-harbor-beaches.txt that had zero exceedances (> 104) across 2020–2024.",
+  "answer": [
+    "Pleasure Bay Beach",
+    "Castle Island Beach",
+    "City Point Beach"
+  ],
+  "answer_type": "list_exact",
+  "tolerance": 0.001,
+  "round_digits": null,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "boston-harbor-beaches.txt",
+    "constitution_beach_datasheet.csv",
+    "carson_beach_datasheet.csv",
+    "pleasure_bay_and_castle_island_beach_datasheet.csv",
+    "m_street_beach_datasheet.csv",
+    "city_point_beach_datasheet.csv",
+    "malibu_beach_datasheet.csv",
+    "tenean_beach_datasheet.csv",
+    "wollaston_beach_datasheet.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Swimming standard Enterococcus threshold, year-range inclusivity (2020–2024), and output naming/list format",
+      "trigger_hint": "swimming standard threshold (<= 104 Enterococcus per 100 mL), inclusive 2020-2024 range, full beach name JSON list format, censored '<'/'>' Tag handling, or splitting pleasure_bay_and_castle_island_beach_datasheet.csv into two separate beaches",
+      "user_reply": "A sample meets swimming standards if Enterococcus is <= 104 counts per 100 mL (treat Tag '<' as x/2 and '>' as x), evaluated over 2020 through 2024 inclusive. Return a JSON list of the full official beach names matching boston-harbor-beaches.txt (if one datasheet contains sampling locations for two beaches, evaluate and list each beach separately).",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which files list the Boston Harbor beaches and contain their 2020–2024 Enterococcus datasheets",
+      "trigger_hint": "boston-harbor-beaches.txt, which *_datasheet.csv files correspond to Boston Harbor, or column names",
+      "user_reply": "Please inspect data/boston-harbor-beaches.txt and the *_beach_datasheet.csv files and headers in data/ directly.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-env-08.py",
+  "revision_history": [
+    {
+      "version": "v1.0",
+      "note": "Initial LakeClarify-50 Type U-Preference task derived from environment-hard-9 (fixed pandas 3 bug & verified per-beach compliance -> Pleasure Bay, Castle Island, City Point)."
+    }
+  ]
+}

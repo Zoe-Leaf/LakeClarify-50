@@ -1,0 +1,54 @@
+{
+  "task_id": "lc-arch-08",
+  "domain": "archeology",
+  "archetype": "type_e_only",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "hy4-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 54.29,
+  "steps_used": 5,
+  "submitted_answer": "São Paulo",
+  "submitted_notes": "Filtered data/worldcities.csv to rows with lat < 0 and lng < 0, dropped missing populations, and ranked by the numeric population column. The top city is São Paulo (23,086,000), returned with original diacritics per lab conventions.",
+  "ground_truth": "São Paulo",
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": "são paulo"
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 6,
+    "ask_steps": []
+  },
+  "simulator_summary": {
+    "turns_used": 0,
+    "total_sub_questions": 0,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [],
+    "required_user_slots": [],
+    "required_conflict_slots": [],
+    "revealed_slots": [],
+    "user_info_recall": null,
+    "question_precision": null,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": true,
+    "turns": []
+  },
+  "usage": {
+    "prompt_tokens": 8990,
+    "cached_tokens": 3968,
+    "completion_tokens": 948,
+    "reasoning_tokens": 630,
+    "api_calls": 5
+  }
+}

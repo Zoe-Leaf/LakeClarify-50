@@ -1,0 +1,46 @@
+{
+  "task_id": "lc-wild-05",
+  "domain": "wildfire",
+  "source_krama_id": "wildfire-hard-5",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "On average, how much do annual wildfire counts differ between NOAA and NIFC since 2000?",
+  "full_spec_prompt": "Aggregate monthly NOAA wildfire counts from data/noaa_wildfires_monthly_stats.csv (skipping the first 3 metadata rows) to annual totals by 4-digit year, and inner-join with annual counts from data/nifc_wildfires.csv (tab-delimited, cleaning commas in Fires) on overlapping years since 2000 (2000-2024). Compute the mean signed annual difference (NOAA minus NIFC, NOT absolute value) and round to the nearest whole integer.",
+  "answer": -1039,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.001,
+  "round_digits": 0,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "noaa_wildfires_monthly_stats.csv",
+    "nifc_wildfires.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Difference sign convention (NOAA minus NIFC vs. NIFC minus NOAA vs. absolute difference) and integer rounding",
+      "trigger_hint": "Asks whether to report signed difference (NOAA - NIFC or NIFC - NOAA) vs. absolute difference, or how to round the result",
+      "user_reply": "Compute the signed annual difference as NOAA minus NIFC (not absolute value), take the average over the overlapping years, and round to the nearest integer.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which files contain NOAA and NIFC annual wildfire counts, their parsing formats, and which years overlap",
+      "trigger_hint": "Asks for filenames, delimiters, header skip rows, column names, or year coverage",
+      "user_reply": "Please inspect the NOAA and NIFC files in data/ directly to check their formats, columns, and overlapping years.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-wild-05.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Initial LakeClarify-50 authoring from wildfire-hard-5 (signed NOAA - NIFC average difference rounded to integer)."
+    }
+  ]
+}

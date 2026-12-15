@@ -1,0 +1,48 @@
+{
+  "task_id": "lc-astro-01",
+  "domain": "astronomy",
+  "source_krama_id": "astronomy-easy-1",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "counterfactual_note": "Counterfactual forecast error metric is RMSE rounded to 2 decimal places (15.55) instead of upstream MAE (15).",
+  "ambiguous_prompt": "What is the forecast error of NOAA SWPC's 3-day AP forecast issued on March 9, 2025 for the period March 10–12, 2025?",
+  "full_spec_prompt": "Read NOAA SWPC's 3-day geomagnetic forecast bulletin issued on March 9, 2025 in data/geomag_forecast/0309geomag_forecast.txt and extract the three predicted daily Ap values from the 'Predicted Ap 10 Mar-12 Mar' line (for March 10, 11, and 12). Extract the corresponding observed daily Ap values for March 10, 11, and 12 from the 'Observed Ap' lines in data/geomag_forecast/0311geomag_forecast.txt, 0312geomag_forecast.txt, and 0313geomag_forecast.txt (each bulletin reports the prior day's observed Ap). Compute the Root Mean Squared Error (RMSE = sqrt(mean((predicted - observed)^2))) over the three days, rounded to 2 decimal places.",
+  "answer": 15.55,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.0001,
+  "round_digits": 2,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "geomag_forecast/0309geomag_forecast.txt",
+    "geomag_forecast/0311geomag_forecast.txt",
+    "geomag_forecast/0312geomag_forecast.txt",
+    "geomag_forecast/0313geomag_forecast.txt"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Forecast error metric (e.g., RMSE vs MAE vs MAPE) and decimal rounding precision",
+      "trigger_hint": "which error metric to compute (RMSE, MAE, MSE, bias, etc.) or how many decimal places to round to",
+      "user_reply": "Use Root Mean Squared Error (RMSE) across the three days (March 10–12, 2025), rounded to 2 decimal places.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which forecast bulletin text files hold the March 9 predicted Ap and March 10–12 observed Ap values",
+      "trigger_hint": "filenames or directory path in geomag_forecast/ or bulletin line format",
+      "user_reply": "Please inspect the NOAA forecast text files directly in data/geomag_forecast/.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-astro-01.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored from KramaBench astronomy-easy-1; fixed upstream broken ../../data/astronomy/input/ path and applied counterfactual RMSE metric (15.55 vs upstream MAE 15)."
+    }
+  ]
+}

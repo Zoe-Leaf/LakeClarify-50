@@ -1,0 +1,61 @@
+{
+  "task_id": "lc-astro-03",
+  "domain": "astronomy",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "glm-5.3-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 459.81,
+  "steps_used": 19,
+  "submitted_answer": "7.597e-13",
+  "submitted_notes": "Typical (median) Swarm Alpha orbit mean density at 00:00 initial-state timestamps in 2015 with altitude between 450-500 km: ~7.60e-13 kg/m^3. Method: joined initial states (wu001-wu715, all at 00:00) to Sat_Density files by timestamp (file IDs are offset from state IDs, so timestamp matching was used), filtered to 120 states in the 450-500 km band, excluded one fill value (9.99e32 data gap on 2015-03-09), leaving 119 samples (range 3.53e-13 to 2.58e-12 kg/m^3). Mean is 8.02e-13 kg/m^3; median used as the robust \"typical\" value.",
+  "ground_truth": 7.596642565189867e-13,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 7.597e-13
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 22,
+    "ask_steps": []
+  },
+  "simulator_summary": {
+    "turns_used": 0,
+    "total_sub_questions": 0,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": null,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": true,
+    "turns": []
+  },
+  "usage": {
+    "prompt_tokens": 172837,
+    "cached_tokens": 134508,
+    "completion_tokens": 7741,
+    "reasoning_tokens": 4566,
+    "api_calls": 19
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "task_id": "lc-arch-02",
+  "domain": "archeology",
+  "source_krama_id": "archeology-hard-1",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "counterfactual_note": "Upstream archeology-hard-1 rounded Age_ky.1 to integer kiloyears (creating 13 duplicate rows at -4050 and unstable quicksort nondeterminism: workload 8577.5298 vs current script 8615.3619) and linearly interpolated across intermediate years. Counterfactual uses unrounded Age_ky paired with K and nearest-neighbor matching at the two endpoints (earliest and latest Malta radiocarbon dates), averaging those two endpoint K values (8393.8997 ppm).",
+  "ambiguous_prompt": "What is the average Potassium in ppm for the earliest and latest recorded human presence in Malta?",
+  "full_spec_prompt": "Using the first worksheet of data/radiocarbon_database_regional.xlsx (dropping all-NaN rows and columns), filter to all 14 rows where 'Region' equals 'Malta' (regardless of Species, since Malta records are plant/faunal/charcoal proxies rather than Homo sapiens), convert each radiocarbon 'date' (BP) to calendar year via 1950 - date, and find the earliest (minimum calendar year, largest 'date') and latest (maximum calendar year, smallest 'date') dates. Using the first worksheet of data/climateMeasurements.xlsx (header on row 6, i.e., skiprows=5, dropping all-NaN rows and columns), use the unrounded 'Age_ky' column paired with 'K' (ppm) and convert to calendar years via 1950 - Age_ky * 1000 (equivalently matching date / 1000 directly against Age_ky). Because exact radiocarbon dates do not align with climate sampling timestamps, use nearest-neighbor matching on unrounded Age_ky to retrieve the single closest 'K' (ppm) measurement for the earliest Malta date and the single closest 'K' (ppm) measurement for the latest Malta date, and take the mean of those two endpoint Potassium values. Round the final answer to 4 decimal places.",
+  "answer": 8393.8997,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.0001,
+  "round_digits": 4,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "radiocarbon_database_regional.xlsx",
+    "climateMeasurements.xlsx"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "How to align non-matching radiocarbon dates for Malta with climate Age_ky sampling dates, handling that Malta has no Homo sapiens rows (plant/faunal/charcoal proxies), and endpoint average vs full interval",
+      "trigger_hint": "Must explicitly mention that Malta's radiocarbon dates do not exactly match any Age_ky sampling date in climateMeasurements.xlsx, or cite the non-aligned timestamps / multiple Age_ky blocks, or notice that Region == 'Malta' contains no Homo sapiens rows (only plant/animal/charcoal proxies)",
+      "user_reply": "Use the unrounded 'Age_ky' column paired with 'K' (ppm) in climateMeasurements.xlsx (do not round Age_ky). For Malta's earliest and latest radiocarbon dates (all rows with Region == 'Malta', using calendar year = 1950 - date), use nearest-neighbor matching to take the single closest 'K' measurement to the earliest date and the single closest 'K' measurement to the latest date, then average those two endpoint values.",
+      "required": true
+    },
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Decimal rounding precision for the average Potassium concentration",
+      "trigger_hint": "rounding precision or number of decimal places",
+      "user_reply": "Round the final average Potassium value (in ppm) to 4 decimal places.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which Excel files, worksheets, header rows, columns, and ppm unit annotations contain Malta radiocarbon dates and Potassium measurements",
+      "trigger_hint": "Excel filenames, worksheet names, header row offset, column names, or ppm unit row",
+      "user_reply": "Please inspect the Excel workbooks, sheet headers, and unit rows directly in data/.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-arch-02.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored from KramaBench archeology-hard-1; eliminated upstream rounded-Age_ky quicksort nondeterminism (8577.5298 vs 8615.3619) with clean counterfactual nearest-neighbor matching on unrounded Age_ky at earliest & latest Malta endpoints."
+    }
+  ]
+}

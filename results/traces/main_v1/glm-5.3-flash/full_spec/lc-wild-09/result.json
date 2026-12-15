@@ -1,0 +1,39 @@
+{
+  "task_id": "lc-wild-09",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "mode": "full_spec",
+  "model": "glm-5.3-flash",
+  "router_model": null,
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 40.38,
+  "steps_used": 4,
+  "submitted_answer": "0.64",
+  "submitted_notes": "County-level unsafe-day proportion = (Unhealthy + Very Unhealthy + Hazardous) / (Days with AQI − Unhealthy for Sensitive Groups Days). Arithmetic mean per state (54 states/territories), inner-joined with Wildfire_Acres_by_State.csv on State; rows with missing Total Acres Burned (e.g., DC) dropped → 50 states. Pearson r ≈ 0.6370 → 0.64.",
+  "ground_truth": 0.65,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "numeric_mismatch: got 0.64, expected 0.65",
+    "parsed": 0.64
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 3,
+    "ask_steps": []
+  },
+  "simulator_summary": null,
+  "usage": {
+    "prompt_tokens": 6719,
+    "cached_tokens": 0,
+    "completion_tokens": 521,
+    "reasoning_tokens": 322,
+    "api_calls": 4
+  }
+}

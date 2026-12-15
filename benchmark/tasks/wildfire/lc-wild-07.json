@@ -1,0 +1,53 @@
+{
+  "task_id": "lc-wild-07",
+  "domain": "wildfire",
+  "source_krama_id": "wildfire-easy-9",
+  "archetype": "type_c_conflict",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "How do wildfire fatalities on low-humidity days compare to the overall average?",
+  "full_spec_prompt": "Using data/Fire_Weather_Data_2002-2014_2016.csv, keep all 6,658 incident rows intact without dropping rows for missing values in unrelated columns (such as subdom_strategy) and without deduplicating by incident_number. Define low-humidity incidents strictly as avrh_mean < 30 (percent), compute the signed difference between the mean of fatalities_last for that low-humidity subset and the overall mean of fatalities_last across all rows (low_humidity_mean - overall_mean), and round to 4 decimal places.",
+  "answer": -0.0053,
+  "answer_type": "numeric_tol",
+  "tolerance": 0.001,
+  "round_digits": 4,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "Fire_Weather_Data_2002-2014_2016.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "Missing values in unrelated columns (3,131 NaNs in subdom_strategy, plus nulls in cause/incident_name/erc_med), incident-level vs. daily granularity, and repeated incident_number entries in Fire_Weather_Data_2002-2014_2016.csv",
+      "trigger_hint": "Must explicitly reference concrete data anomalies observed by inspecting Fire_Weather_Data_2002-2014_2016.csv / noaa_wildfires.csv: missing values in non-target columns like subdom_strategy (3,131 NaNs), incident-level mean humidity (avrh_mean) rather than daily observations, or duplicate incident_number rows",
+      "user_reply": "Keep all 6,658 incident rows without running global dropna() on unrelated columns (like subdom_strategy) and without deduplicating by incident_number; evaluate each row directly using avrh_mean and fatalities_last.",
+      "required": true
+    },
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Low-humidity threshold (< 30% strictly), comparison metric (signed difference low-humidity mean minus overall mean), and 4-decimal rounding",
+      "trigger_hint": "Asks what humidity cutoff defines 'low humidity' (< 30% vs. <= 30% or another cutoff), whether to report signed difference vs. ratio/percentage, or rounding precision",
+      "user_reply": "Define low humidity strictly as avrh_mean < 30 (percent), report the signed difference (low-humidity mean fatalities minus overall mean fatalities, where negative means fewer), and round to 4 decimal places.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which CSV file and column names contain relative humidity and wildfire fatalities",
+      "trigger_hint": "Asks for the filename or column names (avrh_mean, fatalities_last) in data/",
+      "user_reply": "Please inspect the CSV files and variable descriptions in data/ directly to locate the humidity and fatalities columns.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-wild-07.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Initial LakeClarify-50 authoring from wildfire-easy-9; fixed missing print in upstream script and resolved upstream JSON/code mismatch (-0.0053 for strict <30% vs -0.0059 for <=30%)."
+    }
+  ]
+}

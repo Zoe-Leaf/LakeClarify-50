@@ -1,0 +1,54 @@
+{
+  "task_id": "lc-wild-09",
+  "domain": "wildfire",
+  "source_krama_id": "wildfire-hard-14",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "What is the correlation between the proportion of unsafe air quality days and wildfire-affected land across US states in 2024?",
+  "full_spec_prompt": "Using data/annual_aqi_by_county_2024.csv and data/Wildfire_Acres_by_State.csv, define each county's generally unsafe air quality day proportion as (Unhealthy Days + Very Unhealthy Days + Hazardous Days) / Days with AQI (excluding Unhealthy for Sensitive Groups Days). Aggregate to the state level by taking the arithmetic mean of those county-level proportions per State, join on State with Wildfire_Acres_by_State.csv (dropping non-matching jurisdictions or rows with missing Total Acres Burned), and compute the Pearson correlation coefficient between the state mean unsafe-day proportion and Total Acres Burned. Round to 2 decimal places.",
+  "answer": 0.65,
+  "answer_type": "numeric_tol",
+  "tolerance": 0.001,
+  "round_digits": 2,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "annual_aqi_by_county_2024.csv",
+    "Wildfire_Acres_by_State.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "Six separate EPA AQI category columns (including whether 'Unhealthy for Sensitive Groups Days' counts as unsafe) and county-to-state aggregation (mean of county proportions vs. pooled sum) across mismatched jurisdictions",
+      "trigger_hint": "Must explicitly observe after inspecting annual_aqi_by_county_2024.csv that AQI is split into 6 separate category columns (Good, Moderate, Unhealthy for Sensitive Groups, Unhealthy, Very Unhealthy, Hazardous) with no single 'unsafe' column and/or that AQI data is county-level requiring aggregation to State",
+      "user_reply": "Count only the 3 generally unhealthy EPA categories (Unhealthy Days + Very Unhealthy Days + Hazardous Days, excluding Unhealthy for Sensitive Groups Days), divide each county's sum by its Days with AQI, average those county proportions by State, and correlate across the matching US states with non-null wildfire acres.",
+      "required": true
+    },
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Correlation metric (Pearson vs. Spearman) and 2-decimal rounding",
+      "trigger_hint": "Asks whether to use Pearson or Spearman correlation, or how many decimal places to round",
+      "user_reply": "Use Pearson correlation and round the final result to 2 decimal places.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which CSV files and columns hold 2024 EPA air quality statistics and state wildfire acres burned",
+      "trigger_hint": "Asks for filenames or column names in data/",
+      "user_reply": "Please inspect the 2024 AQI and wildfire CSV files and column headers in data/ directly.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-wild-09.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Initial LakeClarify-50 authoring from wildfire-hard-14; fixed pandas 3 groupby.mean([col]) ValueError and verified 3-category generally unsafe EPA definition matching upstream 0.65."
+    }
+  ]
+}

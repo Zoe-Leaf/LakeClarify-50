@@ -1,0 +1,45 @@
+{
+  "task_id": "lc-legal-12",
+  "domain": "legal",
+  "source_krama_id": "legal-hard-16",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "Which state has the highest concentration of identity theft reports in a single metropolitan area?",
+  "full_spec_prompt": "Using the per-state CSV files in data/csn-data-book-2024-csv/CSVs/State MSA Identity Theft data/, restrict to states that have at least 2 listed metropolitan/statistical areas (excluding single-area states/jurisdictions that trivially have 100% concentration). Count each multi-state metropolitan area separately within every state CSV it belongs to, compute each area's fraction of total reports within that state's CSV, and return the full US state name (not a 2-letter postal abbreviation) of the state with the highest single-area concentration.",
+  "answer": "Delaware",
+  "answer_type": "string_exact",
+  "tolerance": 0.001,
+  "round_digits": null,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "csn-data-book-2024-csv/CSVs/State MSA Identity Theft data/*.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "How to handle states with only 1 MSA (trivially 100% concentration) and multi-state MSAs spanning multiple state CSVs",
+      "trigger_hint": "Must explicitly mention either (a) single-MSA states/jurisdictions trivially having 100% concentration or (b) multi-state MSAs appearing across multiple state CSV files",
+      "user_reply": "Restrict to states with at least 2 metropolitan areas (excluding single-area states), count each multi-state metropolitan area separately within every state it belongs to, and return the full US state name (not a 2-letter postal abbreviation).",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which folder and CSV files contain per-state MSA identity theft report counts",
+      "trigger_hint": "directory path, filenames, or column headers",
+      "user_reply": "Please inspect the subdirectories and CSV files inside data/csn-data-book-2024-csv/CSVs/ directly.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-legal-12.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored from upstream legal-hard-16."
+    }
+  ]
+}

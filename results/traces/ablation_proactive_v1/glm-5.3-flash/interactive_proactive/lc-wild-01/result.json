@@ -1,0 +1,61 @@
+{
+  "task_id": "lc-wild-01",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "glm-5.3-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 180.61,
+  "steps_used": 7,
+  "submitted_answer": "7805421",
+  "submitted_notes": "Using NOAA U.S. monthly wildfire stats (data/noaa_wildfires_monthly_stats.csv, Jan 2000–Mar 2025, no gaps/missing). The highest consecutive 3-month window is June–August 2015 with 7,805,421 total acres burned (Jun 1,868,614 + Jul 3,461,087 + Aug 2,475,720).",
+  "ground_truth": 7805421,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 7805421.0
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 8,
+    "ask_steps": []
+  },
+  "simulator_summary": {
+    "turns_used": 0,
+    "total_sub_questions": 0,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": null,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": true,
+    "turns": []
+  },
+  "usage": {
+    "prompt_tokens": 28716,
+    "cached_tokens": 5184,
+    "completion_tokens": 1458,
+    "reasoning_tokens": 745,
+    "api_calls": 7
+  }
+}

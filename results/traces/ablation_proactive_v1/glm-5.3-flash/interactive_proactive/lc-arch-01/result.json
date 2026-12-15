@@ -1,0 +1,102 @@
+{
+  "task_id": "lc-arch-01",
+  "domain": "archeology",
+  "archetype": "type_c_conflict",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "glm-5.3-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 136.13,
+  "steps_used": 8,
+  "submitted_answer": "3.01",
+  "submitted_notes": "From data/roman_cities.csv: 135 ancient cities in Greece. Barrington Atlas Rank parsed numerically; \"4 or 5\" taken as the lower value (4) per user instruction. Ranks: 3→71, 4→34, 2→27, 1→3. Mean = 345/135 ≈ 3.0074.",
+  "ground_truth": 3.0074,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "numeric_mismatch: got 3.01, expected 3.0074",
+    "parsed": 3.01
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 6,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 7,
+    "ask_steps": [
+      {
+        "step": 6,
+        "explored_before_this_ask": true,
+        "question": "In data/roman_cities.csv, the \"Barrington Atlas Rank\" for the 135 Greek cities is categorical: 1, 2, 3, or \"4 or 5\" (34 cities). How should I compute the average rank? Options: (a) treat \"4 or 5\" as 4, (b) treat it as 5, (c) treat it as 4.5, or (d) exclude those 34 cities from the average. (Yield (a)≈3.03, (b)≈3.28, (c)≈3.15, (d)≈2.56.)",
+        "response": "When a rank contains 'or' (for example, '4 or 5'), take the smaller (lower) number rather than averaging the two values."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 1,
+    "valid_sub_questions": 1,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [
+      "c1"
+    ],
+    "user_info_recall": 0.5,
+    "question_precision": 1.0,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "In data/roman_cities.csv, the \"Barrington Atlas Rank\" for the 135 Greek cities is categorical: 1, 2, 3, or \"4 or 5\" (34 cities). How should I compute the average rank? Options: (a) treat \"4 or 5\" as 4, (b) treat it as 5, (c) treat it as 4.5, or (d) exclude those 34 cities from the average. (Yield (a)≈3.03, (b)≈3.28, (c)≈3.15, (d)≈2.56.)",
+        "routed_actions": [
+          {
+            "text": "How should the non-numeric \"4 or 5\" Barrington Atlas Rank values be handled when computing the average rank?",
+            "action": "CONFLICT_CONFIRM",
+            "slot_id": "c1",
+            "reason": "Explicitly references the concrete non-numeric 'or' range anomaly in the rank column and asks how to parse or handle it."
+          }
+        ],
+        "user_response": "When a rank contains 'or' (for example, '4 or 5'), take the smaller (lower) number rather than averaging the two values.",
+        "newly_revealed_slots": [
+          "c1"
+        ],
+        "over_ask_count": 0,
+        "una_count": 0,
+        "router_usage": {
+          "prompt_tokens": 943,
+          "completion_tokens": 1314,
+          "total_tokens": 2257,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 943
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1210,
+            "text_tokens": 103
+          }
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 18226,
+    "cached_tokens": 0,
+    "completion_tokens": 1306,
+    "reasoning_tokens": 190,
+    "api_calls": 8
+  }
+}

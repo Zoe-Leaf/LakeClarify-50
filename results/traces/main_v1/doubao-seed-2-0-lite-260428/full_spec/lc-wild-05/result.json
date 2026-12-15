@@ -1,0 +1,39 @@
+{
+  "task_id": "lc-wild-05",
+  "domain": "wildfire",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "mode": "full_spec",
+  "model": "doubao-seed-2-0-lite-260428",
+  "router_model": null,
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 23.03,
+  "steps_used": 3,
+  "submitted_answer": -1039,
+  "submitted_notes": "Aggregated NOAA monthly fire counts to annual totals by summing the 'Number of Fires' column per year (extracted from Date as YYYYMM). Cleaned NIFC tab-delimited data by removing commas from the Fires column and converting to integer. Inner joined datasets on years 2000-2024, computed mean of (NOAA annual fires minus NIFC annual fires), rounded to nearest integer.",
+  "ground_truth": -1039,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": -1039.0
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 2,
+    "ask_steps": []
+  },
+  "simulator_summary": null,
+  "usage": {
+    "prompt_tokens": 7845,
+    "cached_tokens": 0,
+    "completion_tokens": 2120,
+    "reasoning_tokens": 1362,
+    "api_calls": 3
+  }
+}

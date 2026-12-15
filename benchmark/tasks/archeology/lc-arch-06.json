@@ -1,0 +1,54 @@
+{
+  "task_id": "lc-arch-06",
+  "domain": "archeology",
+  "source_krama_id": "archeology-hard-7",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "counterfactual_note": "Counterfactual thresholds: modern city population strictly > 250,000 (instead of upstream > 100,000) and Euclidean coordinate distance in (lat, lng) strictly < 0.15 degrees (instead of upstream 0.1 degrees), giving 119 instead of upstream 274.",
+  "ambiguous_prompt": "How many large modern cities are located near ancient Roman-era cities?",
+  "full_spec_prompt": "Using data/worldcities.csv and data/roman_cities.csv, count how many modern cities in worldcities.csv have 'population' strictly greater than 250,000 (population > 250000) and are within a Euclidean coordinate distance strictly less than 0.15 degrees in (longitude, latitude) — i.e., sqrt((lng - Longitude_X)^2 + (lat - Latitude_Y)^2) < 0.15 — of at least one ancient Roman city in roman_cities.csv. Return the exact integer count.",
+  "answer": 119,
+  "answer_type": "numeric_exact",
+  "tolerance": 1e-06,
+  "round_digits": 0,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "roman_cities.csv",
+    "worldcities.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Population threshold defining a 'large' modern city",
+      "trigger_hint": "population threshold, cutoff, or minimum population for 'large' modern cities",
+      "user_reply": "Define a 'large' modern city as one with population strictly greater than 250,000 (population > 250,000).",
+      "required": true
+    },
+    {
+      "slot_id": "u2",
+      "slot_type": "USER_ONLY",
+      "topic": "Distance metric and proximity threshold defining 'near' an ancient Roman city",
+      "trigger_hint": "distance definition, proximity threshold, km vs degrees, Euclidean vs geodesic/Haversine",
+      "user_reply": "Define 'near' as having a Euclidean distance in (latitude, longitude) coordinates strictly less than 0.15 degrees to at least one ancient Roman city.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which CSV files and columns store modern/ancient city coordinates and modern populations",
+      "trigger_hint": "filenames (worldcities.csv, roman_cities.csv) or coordinate/population column names",
+      "user_reply": "Please inspect the CSV files and column headers directly in data/.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-arch-06.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored from KramaBench archeology-hard-7 with counterfactual thresholds (pop > 250,000 and Euclidean distance < 0.15 degrees -> 119)."
+    }
+  ]
+}

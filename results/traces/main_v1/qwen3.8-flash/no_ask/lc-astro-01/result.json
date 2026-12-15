@@ -1,0 +1,39 @@
+{
+  "task_id": "lc-astro-01",
+  "domain": "astronomy",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "mode": "no_ask",
+  "model": "qwen3.8-flash",
+  "router_model": null,
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 82.01,
+  "steps_used": 11,
+  "submitted_answer": "15",
+  "submitted_notes": "Verification of SWPC's 09 Mar 2025 2205 UTC 3-day Ap forecast (predicted Ap 10–12 Mar = 25 / 20 / 12) against the \"Observed Ap\" values reported in the subsequent SWPC products (10 Mar = 10, in the 11 Mar product; 11 Mar = 10, in the 12 Mar product; 12 Mar = 32, in the 13 Mar product).\n\nDaily errors (observed − forecast): −15, −10, +20 → absolute errors 15, 10, 20.\nMean absolute forecast error (MAE) = 45/3 = 15 Ap units.\n(For reference: RMSE = 15.55 Ap units; mean bias obs−fcst = −1.67, i.e., the forecast was too high on Mar 10–11 and missed the Mar 12 intensification.)",
+  "ground_truth": 15.55,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "numeric_mismatch: got 15.0, expected 15.55",
+    "parsed": 15.0
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 24,
+    "ask_steps": []
+  },
+  "simulator_summary": null,
+  "usage": {
+    "prompt_tokens": 59921,
+    "cached_tokens": 1024,
+    "completion_tokens": 4256,
+    "reasoning_tokens": 2893,
+    "api_calls": 11
+  }
+}

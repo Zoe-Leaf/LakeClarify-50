@@ -1,0 +1,39 @@
+{
+  "task_id": "lc-astro-03",
+  "domain": "astronomy",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "mode": "no_ask",
+  "model": "qwen3.8-flash",
+  "router_model": null,
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 196.72,
+  "steps_used": 21,
+  "submitted_answer": "\"7.6e-13 kg/m^3\"",
+  "submitted_notes": "Typical (median) Swarm Alpha orbit-mean atmospheric density at the 00:00 daily warmup initial-state timestamps in 2015 for cases with initial altitude 450-500 km: median 7.60e-13 kg/m^3 (mean 8.02e-13, geometric mean 7.38e-13, IQR 5.18e-13 to 9.65e-13, full range 3.53e-13 to 2.58e-12; n=119 valid of 120 cases, one 9.99e32 fill value excluded). Cross-checks: pooled 10-min samples in the same windows = 7.68e-13; per-window medians = 7.46e-13; all 2015 cases unfiltered by altitude = 7.58e-13. Important data caveat: the 'wu' File IDs in wu001_to_wu715-initial_states.csv are offset relative to the swarma-wuNNN-*.csv density filenames, so the correct join is by date (each density window ends exactly at that case's 00:00 initial-state timestamp), not by File ID.",
+  "ground_truth": 7.596642565189867e-13,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "parse_error: submitted='\"7.6e-13 kg/m^3\"'",
+    "parsed": null
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 27,
+    "ask_steps": []
+  },
+  "simulator_summary": null,
+  "usage": {
+    "prompt_tokens": 251357,
+    "cached_tokens": 7168,
+    "completion_tokens": 12734,
+    "reasoning_tokens": 7126,
+    "api_calls": 21
+  }
+}

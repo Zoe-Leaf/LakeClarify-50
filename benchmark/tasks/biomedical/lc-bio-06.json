@@ -1,0 +1,47 @@
+{
+  "task_id": "lc-bio-06",
+  "domain": "biomedical",
+  "source_krama_id": "biomedical-easy-9",
+  "archetype": "type_e_only",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "What is the difference between the average false discovery rate (FDR) for CBX3 and the average FDR for all other genes? Follow the analysis note in the workspace.",
+  "full_spec_prompt": "Following notes/fdr_analysis_note.md, load sheet 'F-SS-phospho' from data/1-s2.0-S0092867420301070-mmc3.xlsx, compute the row-level arithmetic mean of FDR.phos where Gene == 'CBX3' minus the row-level arithmetic mean of FDR.phos where Gene != 'CBX3' (mean(CBX3) - mean(non-CBX3)), and round the signed difference to 6 decimal places.",
+  "answer": -0.008004,
+  "answer_type": "numeric_tol",
+  "tolerance": 0.001,
+  "round_digits": 6,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "1-s2.0-S0092867420301070-mmc3.xlsx"
+  ],
+  "workspace_notes": {
+    "fdr_analysis_note.md": "# Phosphoproteomics FDR Comparison Note\n\nFor single-gene vs. background FDR comparisons in the serous-vs-endometrioid phosphoproteomics analysis:\n\n1. **Source Table**: Use sheet `F-SS-phospho` in `data/1-s2.0-S0092867420301070-mmc3.xlsx`.\n2. **FDR Column**: Use the phosphorylation-site FDR column `FDR.phos` (do not use `FDR.prot`).\n3. **Direction & Aggregation**: Compute the signed difference as `mean(CBX3) - mean(non-CBX3)`, where each mean is the row-level arithmetic mean of `FDR.phos` across all matching phosphosite rows (`Gene == 'CBX3'` vs. `Gene != 'CBX3'`).\n4. **Precision**: Round the final numeric result to 6 decimal places.\n"
+  },
+  "slots": [
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which Excel workbook, sheet name, and FDR column (FDR.phos vs. FDR.prot) to use",
+      "trigger_hint": "Asks for the filename, sheet name, or FDR column name in data/",
+      "user_reply": "Please check data/ and notes/fdr_analysis_note.md directly to see the exact workbook, sheet, and FDR column.",
+      "required": false
+    },
+    {
+      "slot_id": "e2",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Subtraction sign direction (CBX3 minus non-CBX3), row-level vs. gene-level averaging, and 6-decimal rounding",
+      "trigger_hint": "Asks about subtraction order, weighting/aggregation across rows vs. genes, or rounding precision",
+      "user_reply": "The sign direction, row-level averaging rule, and 6-decimal rounding precision are already written in notes/fdr_analysis_note.md.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-bio-06.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Initial LakeClarify-50 Type E-Only control from biomedical-easy-9 with notes/fdr_analysis_note.md."
+    }
+  ]
+}

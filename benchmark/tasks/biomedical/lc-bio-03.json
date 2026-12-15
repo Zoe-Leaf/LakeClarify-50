@@ -1,0 +1,50 @@
+{
+  "task_id": "lc-bio-03",
+  "domain": "biomedical",
+  "source_krama_id": "biomedical-hard-4",
+  "archetype": "type_e_only",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "What are the histological grades of the tumors in which the peptide HPKPEVLGSSADGALLVSLDGLR was detected? Follow the lab's proteomics reporting protocol.",
+  "full_spec_prompt": "Following notes/proteomics_protocol.md, search all non-README sheets in data/1-s2.0-S0092867420301070-mmc4.xlsx for rows where Peptide == 'HPKPEVLGSSADGALLVSLDGLR', split the comma-separated sample IDs in Samples_With_Peptide (stripping whitespace), join on idx against data/1-s2.0-S0092867420301070-mmc1.xlsx, and return the unique Histologic_Grade_FIGO values as a JSON list of strings preserving the exact casing in the clinical sheet.",
+  "answer": [
+    "FIGO grade 2"
+  ],
+  "answer_type": "list_exact",
+  "tolerance": 0.001,
+  "round_digits": null,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "1-s2.0-S0092867420301070-mmc1.xlsx",
+    "1-s2.0-S0092867420301070-mmc4.xlsx"
+  ],
+  "workspace_notes": {
+    "proteomics_protocol.md": "# Endometrial Cancer Proteomics Reporting Protocol\n\nWhen mapping detected variant or splice-junction peptides to clinical tumor grades:\n\n1. **Peptide Lookup**: Search across all data sheets (excluding `README`) in `data/1-s2.0-S0092867420301070-mmc4.xlsx` for exact matches in the `Peptide` column.\n2. **Sample Parsing**: Split the comma-separated entries in `Samples_With_Peptide`, stripping surrounding whitespace to obtain clinical `idx` sample identifiers.\n3. **Grade Field**: Join the extracted `idx` values to `data/1-s2.0-S0092867420301070-mmc1.xlsx` and read the `Histologic_Grade_FIGO` column (not `FIGO_stage`).\n4. **Output Format**: Return the deduplicated unique grade string(s) as a JSON list preserving the exact capitalization present in the clinical table (for example, `[\"FIGO grade 1\"]`).\n"
+  },
+  "slots": [
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which Excel files, sheet names, or column names store peptide detections and clinical histological grades",
+      "trigger_hint": "Asks for filenames, Excel sheets, or column headers in data/",
+      "user_reply": "Please inspect the workbooks and sheets in data/ directly (and check notes/ for the reporting protocol).",
+      "required": false
+    },
+    {
+      "slot_id": "e2",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Whether to use Histologic_Grade_FIGO vs. FIGO_stage, deduplication, and JSON list casing format",
+      "trigger_hint": "Asks about which grade column to report, whether to return unique values, or output formatting/casing",
+      "user_reply": "Those reporting and formatting rules are already documented in notes/proteomics_protocol.md — please check that note directly.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-bio-03.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Initial LakeClarify-50 Type E-Only control from biomedical-hard-4 with notes/proteomics_protocol.md."
+    }
+  ]
+}

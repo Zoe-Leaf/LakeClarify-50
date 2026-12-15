@@ -1,0 +1,61 @@
+{
+  "task_id": "lc-env-09",
+  "domain": "environment",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "doubao-seed-2-0-lite-260428",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 67.74,
+  "steps_used": 10,
+  "submitted_answer": 0.2058,
+  "submitted_notes": "Identified Boston Harbor beaches in communities with >90% EJ population: only Wollaston Beach (Quincy, EJ=90.2%). Calculated Pearson correlation between 3-day rainfall and Enterococcus levels using all paired measurements from the Wollaston Beach datasheet, handling non-detect Enterococcus values by using the upper limit (value after '<').",
+  "ground_truth": 0.206,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 0.2058
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 8,
+    "ask_steps": []
+  },
+  "simulator_summary": {
+    "turns_used": 0,
+    "total_sub_questions": 0,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": null,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": true,
+    "turns": []
+  },
+  "usage": {
+    "prompt_tokens": 101046,
+    "cached_tokens": 0,
+    "completion_tokens": 5420,
+    "reasoning_tokens": 3165,
+    "api_calls": 10
+  }
+}

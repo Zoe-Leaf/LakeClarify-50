@@ -1,0 +1,39 @@
+{
+  "task_id": "lc-astro-03",
+  "domain": "astronomy",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "mode": "full_spec",
+  "model": "glm-5.3-flash",
+  "router_model": null,
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 149.41,
+  "steps_used": 4,
+  "submitted_answer": "7.596642565189867e-13",
+  "submitted_notes": "Parsed 123 Swarm A 2015 density files, kept only 2015 timestamps at exactly 00:00:00 UTC (481 rows), coerced density to numeric, dropped NaN and sentinel values >= 1e20, left-joined File ID with initial-states table, filtered Altitude (km) to 450–500 inclusive (469 rows), and computed the median Orbit Mean Density = 7.596642565189867e-13 kg/m^3 (~7.5966e-13).",
+  "ground_truth": 7.596642565189867e-13,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 7.596642565189867e-13
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 3,
+    "ask_steps": []
+  },
+  "simulator_summary": null,
+  "usage": {
+    "prompt_tokens": 6723,
+    "cached_tokens": 0,
+    "completion_tokens": 801,
+    "reasoning_tokens": 48,
+    "api_calls": 4
+  }
+}

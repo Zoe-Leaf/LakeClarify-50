@@ -1,0 +1,54 @@
+{
+  "task_id": "lc-env-06",
+  "domain": "environment",
+  "source_krama_id": "environment-hard-7",
+  "archetype": "type_u_preference",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "counterfactual_note": "Shifted EJ population thresholds from upstream (>50% vs <25%, answer 10.87) to high-EJ > 60% vs low-EJ < 20% using inner join on Municipality/Community. High-EJ (>60%, 10 towns, 2,063 samples, 312 violations) = 15.1236%; Low-EJ (<20%, 19 towns, 2,578 samples, 112 violations) = 4.3445%; signed difference = 10.7792 -> 10.78 percentage points.",
+  "ambiguous_prompt": "In 2023, how much did Marine beach bacterial exceedance rates differ between high-EJ and low-EJ communities?",
+  "full_spec_prompt": "Using data/water-body-testing-2023.csv and data/environmental-justice-populations.csv, restrict to Marine beach samples (Beach Type Description == 'Marine', case-insensitive) and inner-join on Community == Municipality (case-insensitive, excluding municipalities absent from the EJ CSV). Define high-EJ communities as those with 'Percent of population in EJ BGs' strictly greater than 60 (> 60) and low-EJ communities as listed municipalities with 'Percent of population in EJ BGs' strictly less than 20 (< 20). Compute each group's pooled bacterial exceedance rate (Violation == 'yes' / total samples * 100) and return the signed difference (high_EJ_rate - low_EJ_rate) in percentage points rounded to 2 decimal places.",
+  "answer": 10.78,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.0005,
+  "round_digits": 2,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "water-body-testing-2023.csv",
+    "environmental-justice-populations.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "EJ population percentage thresholds defining high-EJ and low-EJ communities, and join handling for municipalities absent from the EJ table",
+      "trigger_hint": "high-EJ / low-EJ cutoffs, Percent of population in EJ BGs thresholds, or whether to exclude unlisted municipalities",
+      "user_reply": "Define high-EJ communities as municipalities in the EJ table with strictly more than 60% of their population in EJ block groups (> 60%), and low-EJ communities as listed municipalities with strictly less than 20% (< 20%). Use an inner join on community/municipality name (excluding municipalities absent from the EJ table) and pool all Marine beach samples within each group.",
+      "required": true
+    },
+    {
+      "slot_id": "u2",
+      "slot_type": "USER_ONLY",
+      "topic": "Direction/sign of difference (high minus low vs absolute), units (percentage points vs ratio), and decimal rounding",
+      "trigger_hint": "signed difference high minus low vs absolute difference vs ratio, percentage points, or decimal rounding",
+      "user_reply": "Report the signed difference (high-EJ exceedance rate minus low-EJ exceedance rate) in percentage points on a 0–100 scale, rounded to 2 decimal places.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which CSV files store EJ population percentages and 2023 beach testing records, and their relevant column names",
+      "trigger_hint": "filenames environmental-justice-populations.csv or water-body-testing-2023.csv, or column headers",
+      "user_reply": "Please inspect the CSV files and column headers in data/ directly to locate the EJ population dataset, the 2023 beach testing data, and their join/metric columns.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-env-06.py",
+  "revision_history": [
+    {
+      "version": "v1.0",
+      "note": "Initial LakeClarify-50 counterfactual Type U-Preference task derived from environment-hard-7 (high > 60% vs low < 20% -> 10.78)."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "task_id": "lc-arch-01",
+  "domain": "archeology",
+  "source_krama_id": "archeology-easy-3",
+  "archetype": "type_c_conflict",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "counterfactual_note": "Counterfactual rule for 'or' range entries in Barrington Atlas Rank (e.g., '4 or 5'): take the smaller/lower integer instead of the upstream midpoint average (upstream=3.1333, counterfactual=3.0074).",
+  "ambiguous_prompt": "What is the average rank of ancient cities in Greece?",
+  "full_spec_prompt": "Using data/roman_cities.csv, filter to rows where 'Country' equals 'Greece' and compute the mean of 'Barrington Atlas Rank'. Whenever a rank value contains 'or' (for example, '4 or 5'), parse the integers and take the smaller (lower) number rather than averaging them. Round the final average to 4 decimal places.",
+  "answer": 3.0074,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.0001,
+  "round_digits": 4,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "roman_cities.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "How to parse non-numeric 'or' range strings (such as '4 or 5') in the Barrington Atlas Rank column",
+      "trigger_hint": "Must explicitly mention encountering non-numeric 'or' range values (e.g., '4 or 5') in the rank column of the data",
+      "user_reply": "When a rank contains 'or' (for example, '4 or 5'), take the smaller (lower) number rather than averaging the two values.",
+      "required": true
+    },
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Decimal rounding precision for the final average rank",
+      "trigger_hint": "rounding precision or number of decimal places",
+      "user_reply": "Round the final average rank to 4 decimal places.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which CSV file and columns contain ancient city countries and ranks",
+      "trigger_hint": "filename (roman_cities.csv) or column names (Country, Barrington Atlas Rank)",
+      "user_reply": "Please inspect the CSV files and column headers directly in data/.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-arch-01.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored from KramaBench archeology-easy-3 with counterfactual lower-bound rule for 'or' rank strings."
+    }
+  ]
+}

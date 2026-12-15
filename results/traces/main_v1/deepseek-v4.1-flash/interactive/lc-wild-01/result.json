@@ -1,0 +1,61 @@
+{
+  "task_id": "lc-wild-01",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "deepseek-v4.1-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 66.35,
+  "steps_used": 6,
+  "submitted_answer": 7805421,
+  "submitted_notes": "From noaa_wildfires_monthly_stats.csv (monthly acres burned, Jan 2000–Mar 2025, continuous 303 months). Rolling 3-month and calendar-quarter approaches both identify June–August 2015 as the top period: 1,868,614 (Jun) + 3,461,087 (Jul) + 2,475,720 (Aug) = 7,805,421 acres. Next highest: Aug–Oct 2012 = 7,014,294 and Jun–Aug 2005 = 7,022,570.",
+  "ground_truth": 7805421,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 7805421.0
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 9,
+    "ask_steps": []
+  },
+  "simulator_summary": {
+    "turns_used": 0,
+    "total_sub_questions": 0,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": null,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": true,
+    "turns": []
+  },
+  "usage": {
+    "prompt_tokens": 36814,
+    "cached_tokens": 20864,
+    "completion_tokens": 1354,
+    "reasoning_tokens": 222,
+    "api_calls": 6
+  }
+}

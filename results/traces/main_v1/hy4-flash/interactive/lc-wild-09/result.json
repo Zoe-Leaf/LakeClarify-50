@@ -1,0 +1,116 @@
+{
+  "task_id": "lc-wild-09",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "hy4-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 331.39,
+  "steps_used": 19,
+  "submitted_answer": 0.65,
+  "submitted_notes": "Per clarification: unsafe = Unhealthy + Very Unhealthy + Hazardous days (excluding Unhealthy for Sensitive Groups) / Days with AQI per county; averaged by state; Pearson correlation with total wildfire acres burned across 50 matching states (DC/PR/territories excluded, null acres dropped). r = 0.6469 → 0.65.",
+  "ground_truth": 0.65,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 0.65
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 15,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 29,
+    "ask_steps": [
+      {
+        "step": 15,
+        "explored_before_this_ask": true,
+        "question": "The EPA AQI file has separate columns for 'Unhealthy for Sensitive Groups' (AQI 101–150), 'Unhealthy' (151–200), 'Very Unhealthy', and 'Hazardous'. How should I define 'unsafe air quality days'? (a) AQI >100 = all four columns → Pearson r≈0.42 vs. total acres burned; (b) AQI >150 = Unhealthy+Very Unhealthy+Hazardous → r≈0.64. Also, should 'wildfire-affected land' be total acres burned (raw) or normalized, and should I report Pearson (default) or Spearman?",
+        "response": "- Count only the 3 generally unhealthy EPA categories (Unhealthy Days + Very Unhealthy Days + Hazardous Days, excluding Unhealthy for Sensitive Groups Days), divide each county's sum by its Days with AQI, average those county proportions by State, and correlate across the matching US states with non-null wildfire acres.\n- That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question.\n- Use Pearson correlation and round the final result to 2 decimal places."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 3,
+    "valid_sub_questions": 2,
+    "env_overask_count": 0,
+    "una_count": 1,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [
+      "c1",
+      "u1"
+    ],
+    "user_info_recall": 1.0,
+    "question_precision": 0.6666666666666666,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "The EPA AQI file has separate columns for 'Unhealthy for Sensitive Groups' (AQI 101–150), 'Unhealthy' (151–200), 'Very Unhealthy', and 'Hazardous'. How should I define 'unsafe air quality days'? (a) AQI >100 = all four columns → Pearson r≈0.42 vs. total acres burned; (b) AQI >150 = Unhealthy+Very Unhealthy+Hazardous → r≈0.64. Also, should 'wildfire-affected land' be total acres burned (raw) or normalized, and should I report Pearson (default) or Spearman?",
+        "routed_actions": [
+          {
+            "text": "Should 'unsafe air quality days' include Unhealthy for Sensitive Groups days (AQI >100) or only Unhealthy, Very Unhealthy, and Hazardous days (AQI >150)?",
+            "action": "CONFLICT_CONFIRM",
+            "slot_id": "c1",
+            "reason": "Explicitly references the split EPA AQI category columns and asks the user to resolve the definition of 'unsafe'."
+          },
+          {
+            "text": "Should 'wildfire-affected land' be measured as raw total acres burned or normalized?",
+            "action": "UNA",
+            "slot_id": null,
+            "reason": "This is a user preference about the wildfire exposure metric and does not match the available slots."
+          },
+          {
+            "text": "Should the reported correlation use Pearson or Spearman?",
+            "action": "USER_ONLY",
+            "slot_id": "u1",
+            "reason": "Asks whether to use Pearson or Spearman correlation."
+          }
+        ],
+        "user_response": "- Count only the 3 generally unhealthy EPA categories (Unhealthy Days + Very Unhealthy Days + Hazardous Days, excluding Unhealthy for Sensitive Groups Days), divide each county's sum by its Days with AQI, average those county proportions by State, and correlate across the matching US states with non-null wildfire acres.\n- That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question.\n- Use Pearson correlation and round the final result to 2 decimal places.",
+        "newly_revealed_slots": [
+          "c1",
+          "u1"
+        ],
+        "over_ask_count": 0,
+        "una_count": 1,
+        "router_usage": {
+          "prompt_tokens": 1041,
+          "completion_tokens": 1234,
+          "total_tokens": 2275,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 1041
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 984,
+            "text_tokens": 249
+          }
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 256457,
+    "cached_tokens": 213888,
+    "completion_tokens": 9776,
+    "reasoning_tokens": 6417,
+    "api_calls": 19
+  }
+}

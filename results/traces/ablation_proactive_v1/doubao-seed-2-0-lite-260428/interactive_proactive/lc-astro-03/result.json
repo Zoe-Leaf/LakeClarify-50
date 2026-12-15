@@ -1,0 +1,61 @@
+{
+  "task_id": "lc-astro-03",
+  "domain": "astronomy",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "doubao-seed-2-0-lite-260428",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 180.1,
+  "steps_used": 24,
+  "submitted_answer": "7.596642565189867e-13",
+  "submitted_notes": "Filtered 2015 initial states with 00:00 timestamp and altitude 450-500 km (119 valid entries), computed median atmospheric density (kg/m^3) from Swarm Alpha satellite density data matching the exact initial state timestamps, excluding one outlier value (9.99e+32).",
+  "ground_truth": 7.596642565189867e-13,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 7.596642565189867e-13
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 23,
+    "ask_steps": []
+  },
+  "simulator_summary": {
+    "turns_used": 0,
+    "total_sub_questions": 0,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": null,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": true,
+    "turns": []
+  },
+  "usage": {
+    "prompt_tokens": 514840,
+    "cached_tokens": 0,
+    "completion_tokens": 13052,
+    "reasoning_tokens": 7800,
+    "api_calls": 24
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "task_id": "lc-wild-09",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "hy4-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 303.48,
+  "steps_used": 11,
+  "submitted_answer": 0.65,
+  "submitted_notes": "Pearson correlation across 50 states (county-level unsafe-day proportions averaged by state; wildfire-affected land measured as total acres burned).",
+  "ground_truth": 0.65,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 0.65
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 9,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 19,
+    "ask_steps": [
+      {
+        "step": 9,
+        "explored_before_this_ask": true,
+        "question": "Please confirm the calculation choices (the files do not specify them): (1) Should “unsafe” AQI days include “Unhealthy for Sensitive Groups” plus Unhealthy/Very Unhealthy/Hazardous (AQI > 100), or only the latter three categories? (2) Should each state’s proportion pool all county days (total unsafe ÷ total days with AQI) or average county-level proportions? (3) Should wildfire-affected land be total acres burned, acres per resident, or share of state land area? (4) Do you want Pearson or Spearman correlation? I plan to use the 50 states only, since DC/Puerto Rico have blank wildfire acreage and the AQI file also contains territories/non-state rows—unless you prefer another inclusion rule.",
+        "response": "- Count only the 3 generally unhealthy EPA categories (Unhealthy Days + Very Unhealthy Days + Hazardous Days, excluding Unhealthy for Sensitive Groups Days), divide each county's sum by its Days with AQI, average those county proportions by State, and correlate across the matching US states with non-null wildfire acres.\n- That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question.\n- Use Pearson correlation and round the final result to 2 decimal places."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 5,
+    "valid_sub_questions": 3,
+    "env_overask_count": 0,
+    "una_count": 2,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [
+      "c1",
+      "u1"
+    ],
+    "user_info_recall": 1.0,
+    "question_precision": 0.6,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "Please confirm the calculation choices (the files do not specify them): (1) Should “unsafe” AQI days include “Unhealthy for Sensitive Groups” plus Unhealthy/Very Unhealthy/Hazardous (AQI > 100), or only the latter three categories? (2) Should each state’s proportion pool all county days (total unsafe ÷ total days with AQI) or average county-level proportions? (3) Should wildfire-affected land be total acres burned, acres per resident, or share of state land area? (4) Do you want Pearson or Spearman correlation? I plan to use the 50 states only, since DC/Puerto Rico have blank wildfire acreage and the AQI file also contains territories/non-state rows—unless you prefer another inclusion rule.",
+        "routed_actions": [
+          {
+            "text": "Define whether unsafe AQI days include Unhealthy for Sensitive Groups in addition to Unhealthy, Very Unhealthy, and Hazardous days.",
+            "action": "CONFLICT_CONFIRM",
+            "slot_id": "c1",
+            "reason": "asks to resolve the unsafe AQI definition from split EPA AQI category fields"
+          },
+          {
+            "text": "Choose whether state unsafe-day proportions should pool all county days or average county-level proportions.",
+            "action": "CONFLICT_CONFIRM",
+            "slot_id": "c1",
+            "reason": "explicitly references county-to-state aggregation ambiguity"
+          },
+          {
+            "text": "Choose the wildfire-affected land metric: total acres burned, acres per resident, or share of state land area.",
+            "action": "UNA",
+            "slot_id": null,
+            "reason": "no matching slot for wildfire metric definition"
+          },
+          {
+            "text": "Choose whether to use Pearson or Spearman correlation.",
+            "action": "USER_ONLY",
+            "slot_id": "u1",
+            "reason": "matches the correlation metric slot"
+          },
+          {
+            "text": "Confirm whether to include only the 50 states and exclude DC, Puerto Rico, territories, and non-state rows.",
+            "action": "UNA",
+            "slot_id": null,
+            "reason": "no matching slot for geographic inclusion rule"
+          }
+        ],
+        "user_response": "- Count only the 3 generally unhealthy EPA categories (Unhealthy Days + Very Unhealthy Days + Hazardous Days, excluding Unhealthy for Sensitive Groups Days), divide each county's sum by its Days with AQI, average those county proportions by State, and correlate across the matching US states with non-null wildfire acres.\n- That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question.\n- Use Pearson correlation and round the final result to 2 decimal places.",
+        "newly_revealed_slots": [
+          "c1",
+          "u1"
+        ],
+        "over_ask_count": 0,
+        "una_count": 2,
+        "router_usage": {
+          "prompt_tokens": 1054,
+          "completion_tokens": 3740,
+          "total_tokens": 4794,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 1054
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 3395,
+            "text_tokens": 344
+          }
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 108144,
+    "cached_tokens": 71168,
+    "completion_tokens": 4593,
+    "reasoning_tokens": 2514,
+    "api_calls": 11
+  }
+}

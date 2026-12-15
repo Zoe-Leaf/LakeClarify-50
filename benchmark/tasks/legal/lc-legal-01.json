@@ -1,0 +1,66 @@
+{
+  "task_id": "lc-legal-01",
+  "domain": "legal",
+  "source_krama_id": "legal-hard-1",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "What is the average number of reported identity thefts across US metropolitan areas with population over one million in 2023?",
+  "full_spec_prompt": "Compute the average number of reported 2024 identity thefts across US metropolitan statistical areas whose estimated 2023 population exceeds 1,000,000. Load population data from data/metropolitan_statistics.html (the table captioned 'The 387 metropolitan statistical areas of the United States') and identity theft report counts from the per-state CSV files in data/csn-data-book-2024-csv/CSVs/State MSA Identity Theft data/. Because the HTML table only contains 2020 census and 2024 estimate columns, estimate each MSA's 2023 population via linear interpolation: pop_2020 + (3/4) * (pop_2024 - pop_2020) (int truncation or float yields the exact same >1,000,000 set). Deduplicate identical MSA rows across state CSVs, robustly match MSA names between CSVs and HTML by taking only the city and state portion (lowercased, stripping trailing 'Metropolitan Statistical Area' or 'MSA', and removing all non-alphanumeric punctuation), and drop any CSV entries without a match in the HTML population table. Return the mean '# of Reports' rounded to 4 decimal places.",
+  "answer": 12964.8727,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.001,
+  "round_digits": 4,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "metropolitan_statistics.html",
+    "csn-data-book-2024-csv/CSVs/State MSA Identity Theft data/*.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "How to estimate 2023 MSA population when metropolitan_statistics.html only has 2020 census and 2024 estimate columns",
+      "trigger_hint": "Must explicitly mention that metropolitan_statistics.html has no 2023 population column and only provides 2020 census and 2024 estimate",
+      "user_reply": "Estimate each metropolitan area's 2023 population by linear interpolation between the 2020 census and 2024 estimate: 2020_census + (3/4) * (2024_estimate - 2020_census), then filter for areas strictly over 1,000,000.",
+      "required": true
+    },
+    {
+      "slot_id": "c2",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "How to handle MSA name suffix/punctuation mismatches, cross-state duplicate rows, unmatched entries, and whether to include the separate Puerto Rico table in metropolitan_statistics.html",
+      "trigger_hint": "Must mention concrete name formatting differences ('Metropolitan Statistical Area' vs 'MSA', en-dashes/punctuation), duplicate rows across state CSVs, unmatched entries between CSVs and the HTML population table, or whether to include the separate Puerto Rico table in metropolitan_statistics.html",
+      "user_reply": "Deduplicate repeated MSA rows across state CSVs, normalize names using only the city and state portion (ignoring trailing 'Metropolitan Statistical Area' or 'MSA' suffixes and stripping punctuation/case), drop entries that have no match in the HTML table, and use only the main HTML table ('The 387 metropolitan statistical areas of the United States'), excluding the separate Puerto Rico table.",
+      "required": true
+    },
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Decimal rounding precision for the final average",
+      "trigger_hint": "rounding or number of decimal places",
+      "user_reply": "Round the final average to 4 decimal places.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which files and directories hold metropolitan population data and state MSA identity theft CSVs",
+      "trigger_hint": "filename, directory path, or CSV column names",
+      "user_reply": "Please inspect the files and subdirectories inside data/ directly (including the HTML file and the CSN CSV folders).",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-legal-01.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored from upstream legal-hard-1; fixed pandas 3 pd.read_html(StringIO(...)) compatibility."
+    },
+    {
+      "version": "1.1",
+      "note": "Peer-review audit fix: added separate Puerto Rico HTML table exclusion rule to c2 (San Juan >1M shifts mean from 12964.8727 to 12751.9643) and removed HTML table caption from e1 over-ask hint."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "task_id": "lc-arch-04",
+  "domain": "archeology",
+  "source_krama_id": "archeology-easy-4",
+  "archetype": "type_c_conflict",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "counterfactual_note": "Two rows tie at the minimum 'ODP 967 Dust proxy' (0.001). Counterfactual breaks the tie by selecting the MAXIMUM 'ODP 967 wet-dry index' (Ca=197141.4316) instead of upstream MINIMUM wet-dry index (Ca=207878.8774).",
+  "ambiguous_prompt": "What was the Calcium concentration (in ppm) when the dust proxy was at its smallest?",
+  "full_spec_prompt": "Using the first worksheet of data/climateMeasurements.xlsx (header on row 6, i.e., skiprows=5, dropping all-NaN columns), treat each spreadsheet row directly as an aligned record across 'Ca' (in ppm), 'ODP 967 Dust proxy', and 'ODP 967 wet-dry index' (do not re-join across separate Age_ky columns). Find all rows where 'ODP 967 Dust proxy' equals its minimum value (0.001). Because two rows tie at this minimum, break the tie by selecting the row with the maximum 'ODP 967 wet-dry index', and return its 'Ca' value in ppm rounded to 4 decimal places.",
+  "answer": 197141.4316,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.0001,
+  "round_digits": 4,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "climateMeasurements.xlsx"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "Tie-breaking rule for multiple rows sharing the minimum ODP 967 Dust proxy value (and row alignment across separate Age_ky blocks)",
+      "trigger_hint": "Must explicitly mention discovering a tie (two rows) at the minimum dust proxy value (0.001) or mismatched Age_ky columns across Ca, dust proxy, and wet-dry index",
+      "user_reply": "Treat each Excel row directly as an aligned record across Ca, ODP 967 Dust proxy, and ODP 967 wet-dry index (do not re-join on Age_ky), and break the tie at the minimum dust proxy by choosing the row with the maximum 'ODP 967 wet-dry index'.",
+      "required": true
+    },
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Decimal rounding precision for the Calcium concentration in ppm",
+      "trigger_hint": "rounding precision or number of decimal places",
+      "user_reply": "Round the final Calcium concentration (in ppm) to 4 decimal places.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which Excel file, sheet, column names, and ppm unit row contain Calcium and the dust proxy",
+      "trigger_hint": "filename (climateMeasurements.xlsx), worksheet name, column names (Ca, ODP 967 Dust proxy), or ppm units",
+      "user_reply": "Please inspect climateMeasurements.xlsx, its headers, and its unit row directly in data/.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-arch-04.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored from KramaBench archeology-easy-4 with counterfactual maximum wet-dry index tie-breaker."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "task_id": "lc-bio-05",
+  "domain": "biomedical",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "qwen3.8-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 40.31,
+  "steps_used": 7,
+  "submitted_answer": [
+    "IA"
+  ],
+  "submitted_notes": "Source: data/1-s2.0-S0092867420301070-mmc1.xlsx, sheet UCEC_CPTAC3_meta_table_V2.1 (columns 'Age', 'FIGO_stage'). 101 patients have both fields (median age 64). Among older patients, stage IA is the modal FIGO stage under all tested cut-points: >=median (31/53), >=65 (24/44), >=70 (13/26), top age tertile (20/34), and after dropping Case_excluded='Yes' (23/41). Stage I is also the most common major stage group.",
+  "ground_truth": "IA",
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "string_mismatch: got ['IA'], expected 'IA'",
+    "parsed": "['ia']"
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 7,
+    "ask_steps": []
+  },
+  "simulator_summary": {
+    "turns_used": 0,
+    "total_sub_questions": 0,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": null,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": true,
+    "turns": []
+  },
+  "usage": {
+    "prompt_tokens": 27159,
+    "cached_tokens": 4352,
+    "completion_tokens": 2040,
+    "reasoning_tokens": 485,
+    "api_calls": 7
+  }
+}

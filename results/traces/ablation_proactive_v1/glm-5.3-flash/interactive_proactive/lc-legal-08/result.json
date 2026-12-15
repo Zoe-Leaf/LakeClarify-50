@@ -1,0 +1,84 @@
+{
+  "task_id": "lc-legal-08",
+  "domain": "legal",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "glm-5.3-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 235.73,
+  "steps_used": 7,
+  "submitted_answer": "[\"2010\", \"2011\", \"2012\", \"2013\", \"2014\", \"2019\"]",
+  "submitted_notes": "Using the FTC Consumer Sentinel \"Number of Reports by Type\" data (Fraud, Identity Theft, Other), Fraud's share of all reports exceeded 50% (dominant majority) in 2010 (55.8%), 2011 (54.9%), 2012 (52.6%), 2013 (54.3%), 2014 (58.2%), and 2019 (53.8%). In all other years, Fraud was below 50% of total reports.",
+  "ground_truth": [
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "list_len_mismatch: got 6 (['2010', '2011', '2012', '2013', '2014', '2019']), expected 18 ([2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2018, 2019, 2020, 2021, 2022, 2023])",
+    "parsed": [
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2019"
+    ]
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 8,
+    "ask_steps": []
+  },
+  "simulator_summary": {
+    "turns_used": 0,
+    "total_sub_questions": 0,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": null,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": true,
+    "turns": []
+  },
+  "usage": {
+    "prompt_tokens": 17487,
+    "cached_tokens": 4798,
+    "completion_tokens": 658,
+    "reasoning_tokens": 149,
+    "api_calls": 7
+  }
+}

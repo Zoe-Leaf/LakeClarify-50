@@ -1,0 +1,53 @@
+{
+  "task_id": "lc-wild-01",
+  "domain": "wildfire",
+  "source_krama_id": "wildfire-easy-1",
+  "archetype": "type_c_conflict",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "Find the 3-month period with the highest total acres burned since January 2000. What was the total acres burned in that period?",
+  "full_spec_prompt": "Using the NOAA monthly wildfire statistics (data/noaa_wildfires_monthly_stats.csv, skipping the 3 non-data metadata rows at the top), sort rows chronologically by the yyyyMM Date column starting from January 2000 (Date >= 200001). Consider every rolling window of 3 consecutive calendar months (not restricted to non-overlapping calendar quarters), sum 'Acres Burned' for each window, and return the maximum 3-month total acres burned as an integer.",
+  "answer": 7805421,
+  "answer_type": "numeric_exact",
+  "tolerance": 0.001,
+  "round_digits": 0,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "noaa_wildfires_monthly_stats.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "Conflicting wildfire datasets in data/ (NOAA monthly stats vs. NIFC annual tables and incident-level NOAA records)",
+      "trigger_hint": "Must explicitly identify after inspecting data/ that multiple wildfire sources/files exist with differing figures (e.g., NOAA vs. NIFC files such as noaa_wildfires_monthly_stats.csv vs. nifc_wildfires.csv or noaa_wildfires.csv)",
+      "user_reply": "Use the NOAA monthly national statistics (noaa_wildfires_monthly_stats.csv), not NIFC or the incident-level western wildfire table.",
+      "required": true
+    },
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Definition of '3-month period' (rolling 3 consecutive calendar months vs. non-overlapping calendar quarters)",
+      "trigger_hint": "Asks whether a 3-month period means any rolling 3 consecutive months or fixed calendar quarters (Q1-Q4)",
+      "user_reply": "Use a rolling window of any 3 consecutive calendar months (not restricted to fixed calendar quarters).",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "CSV header skip rows, column names, date format (yyyyMM), and units (acres) in noaa_wildfires_monthly_stats.csv",
+      "trigger_hint": "Asks about metadata rows to skip, column names, date format, or area units",
+      "user_reply": "Please inspect the header lines and column names of the CSV files in data/ directly.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-wild-01.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Initial LakeClarify-50 authoring from wildfire-easy-1 (NOAA vs NIFC conflict + rolling vs quarter window)."
+    }
+  ]
+}

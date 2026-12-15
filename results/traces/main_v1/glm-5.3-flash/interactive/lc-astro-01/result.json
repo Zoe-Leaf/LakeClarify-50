@@ -1,0 +1,58 @@
+{
+  "task_id": "lc-astro-01",
+  "domain": "astronomy",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "glm-5.3-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 120.41,
+  "steps_used": 12,
+  "submitted_answer": "15.0",
+  "submitted_notes": "NOAA SWPC forecast issued 2025 Mar 09 predicted Ap = 25, 20, 12 for Mar 10–12. Observed daily Ap (from subsequent SWPC daily forecasts): Mar 10 = 10, Mar 11 = 10, Mar 12 = 32. Daily absolute errors = 15, 10, 20 → Mean Absolute Forecast Error = 45/3 = 15.0 (mean signed error = −1.67, observed minus forecast).",
+  "ground_truth": 15.55,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "numeric_mismatch: got 15.0, expected 15.55",
+    "parsed": 15.0
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 16,
+    "ask_steps": []
+  },
+  "simulator_summary": {
+    "turns_used": 0,
+    "total_sub_questions": 0,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": null,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": true,
+    "turns": []
+  },
+  "usage": {
+    "prompt_tokens": 37334,
+    "cached_tokens": 15738,
+    "completion_tokens": 1345,
+    "reasoning_tokens": 655,
+    "api_calls": 12
+  }
+}

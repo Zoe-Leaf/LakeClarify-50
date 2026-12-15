@@ -1,0 +1,60 @@
+{
+  "task_id": "lc-legal-10",
+  "domain": "legal",
+  "source_krama_id": "legal-hard-14",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "What are the top 5 metropolitan areas in New England by Identity Theft reports in 2024?",
+  "full_spec_prompt": "Using data/new_england_states.csv (Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, Vermont) and the corresponding state CSV files in data/csn-data-book-2024-csv/CSVs/State MSA Identity Theft data/, identify the top 5 distinct metropolitan areas in New England by 2024 Identity Theft '# of Reports'. Deduplicate cross-state MSAs (such as MA-NH and RI-MA areas) that appear in multiple New England state CSVs so each distinct MSA is listed only once. Return a JSON list of the 5 full official MSA names exactly as they appear in the CSV, sorted descending by report count.",
+  "answer": [
+    "Boston-Cambridge-Newton, MA-NH Metropolitan Statistical Area",
+    "Providence-Warwick, RI-MA Metropolitan Statistical Area",
+    "Hartford-West Hartford-East Hartford, CT Metropolitan Statistical Area",
+    "Bridgeport-Stamford-Danbury, CT Metropolitan Statistical Area",
+    "Worcester, MA Metropolitan Statistical Area"
+  ],
+  "answer_type": "list_exact",
+  "tolerance": 0.001,
+  "round_digits": null,
+  "list_ordered": true,
+  "data_files_relevant": [
+    "new_england_states.csv",
+    "csn-data-book-2024-csv/CSVs/State MSA Identity Theft data/*.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "How to handle cross-state New England MSAs that appear duplicated across multiple state CSV files",
+      "trigger_hint": "Must explicitly mention that cross-state/multi-state MSAs (such as MA-NH or RI-MA areas) appear in multiple New England state CSV files",
+      "user_reply": "Deduplicate cross-state MSAs across the state CSVs so each distinct metropolitan area appears only once (do not repeat or sum across state files).",
+      "required": true
+    },
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Naming format and output representation for the top 5 metropolitan areas (full official CSV string vs shortened city name, JSON list)",
+      "trigger_hint": "output format, full official MSA name vs shortened name, or descending order",
+      "user_reply": "Return a JSON list of the 5 full official MSA names exactly as written in the CSV (including the 'Metropolitan Statistical Area' suffix), ordered descending by report count.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which files list the New England states and per-state MSA identity theft data",
+      "trigger_hint": "which states belong to New England, filenames, directory path, or column headers",
+      "user_reply": "Please check data/new_england_states.csv and the state CSV files inside data/csn-data-book-2024-csv/CSVs/ directly.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-legal-10.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored from upstream legal-hard-14; fixed numeric casting before sort_values to resolve pandas 3 mixed str/float TypeError."
+    }
+  ]
+}

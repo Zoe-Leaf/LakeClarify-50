@@ -1,0 +1,50 @@
+{
+  "task_id": "lc-env-05",
+  "domain": "environment",
+  "source_krama_id": "environment-easy-5",
+  "archetype": "type_e_only",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "Which region had the most summer rainfall in 2020?",
+  "full_spec_prompt": "Following notes/summer_rainfall_note.md, compare the four candidate Massachusetts regions (Boston, Chatham, Amherst, and Ashburnham) using their monthly precipitation files data/monthly_precipitations_<region>.csv. Define summer as meteorological summer (the sum of June, July, and August rainfall in 2020), and return the single winning region name in Title Case.",
+  "answer": "Ashburnham",
+  "answer_type": "string_exact",
+  "tolerance": 0.001,
+  "round_digits": null,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "monthly_precipitations_boston.csv",
+    "monthly_precipitations_chatham.csv",
+    "monthly_precipitations_amherst.csv",
+    "monthly_precipitations_ashburnham.csv"
+  ],
+  "workspace_notes": {
+    "summer_rainfall_note.md": "# Massachusetts Regional Summer Rainfall Reference\n\nWhen comparing summer rainfall across Massachusetts weather stations:\n\n- **Candidate regions**: Evaluate the four monitored stations: **Boston**, **Chatham**, **Amherst**, and **Ashburnham** (`data/monthly_precipitations_<region>.csv`).\n- **Definition of summer**: Use **meteorological summer**, defined as the total precipitation across **June (`Jun`), July (`Jul`), and August (`Aug`)**.\n- **Output format**: Return the winning region name in Title Case (one of `Boston`, `Chatham`, `Amherst`, or `Ashburnham`).\n"
+  },
+  "slots": [
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which candidate regions are included in the comparison and which CSV files contain their monthly precipitation",
+      "trigger_hint": "candidate regions/cities/stations to compare, or filenames of monthly precipitation CSVs",
+      "user_reply": "The candidate regions are listed in notes/summer_rainfall_note.md and their monthly precipitation CSV files are in data/ — please inspect both directly.",
+      "required": false
+    },
+    {
+      "slot_id": "e2",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which months define summer and how to format the winning region name",
+      "trigger_hint": "definition of summer months (Jun/Jul/Aug vs other) or output string format",
+      "user_reply": "The meteorological definition of summer and expected region naming format are already documented in notes/summer_rainfall_note.md — please check notes/.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-env-05.py",
+  "revision_history": [
+    {
+      "version": "v1.0",
+      "note": "Initial LakeClarify-50 Type E-Only control derived from environment-easy-5 with workspace note summer_rainfall_note.md."
+    }
+  ]
+}

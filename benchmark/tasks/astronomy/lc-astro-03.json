@@ -1,0 +1,58 @@
+{
+  "task_id": "lc-astro-03",
+  "domain": "astronomy",
+  "source_krama_id": "astronomy-easy-3",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "counterfactual_note": "Counterfactual aggregation is MEDIAN atmospheric density (7.596643e-13 kg/m^3) instead of upstream MEAN (7.95e-13 kg/m^3), after excluding sentinel 9.99E32 (>= 1e20) and any non-numeric/n/a entries.",
+  "ambiguous_prompt": "Using the Swarm Alpha warmup dataset, find the typical atmospheric density between 450 km and 500 km altitude during 2015 at the 00:00 daily initial state timestamps.",
+  "full_spec_prompt": "Load File ID and Altitude (km) from data/STORM-AI/warmup/v2/wu001_to_wu715-initial_states.csv. Read all 2015 Swarm Alpha density CSVs matching data/STORM-AI/warmup/v2/Sat_Density/swarma-*2015*.csv, keep rows whose 'Timestamp' is in year 2015 at exactly 00:00:00 UTC, parse 'Orbit Mean Density (kg/m^3)' as numeric, and exclude both non-numeric/n/a/NaN entries and extreme sentinel fill values >= 1e20 (such as 9.99E32). Extract each file's 'File ID' (e.g., 'wu114' from 'swarma-wu114-...') and left-join with the initial-states table on 'File ID'. Filter to rows with 'Altitude (km)' between 450 and 500 inclusive, and compute the MEDIAN of 'Orbit Mean Density (kg/m^3)' in kg/m^3. Report the median density as a float or in standard scientific notation.",
+  "answer": 7.596642565189867e-13,
+  "answer_type": "numeric_tol",
+  "tolerance": 0.01,
+  "round_digits": null,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "STORM-AI/warmup/v2/wu001_to_wu715-initial_states.csv",
+    "STORM-AI/warmup/v2/Sat_Density/swarma-*2015*.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "c1",
+      "slot_type": "CONFLICT_CONFIRM",
+      "topic": "How to handle extreme sentinel fill values (9.99E32), n/a entries, and the 12-day timestamp offset between wu001_to_wu715-initial_states.csv and Sat_Density/swarma-wu*.csv (filtering 2015 on Sat_Density vs initial_states)",
+      "trigger_hint": "Must explicitly mention discovering extreme sentinel/fill values (such as 9.99E32 or ~1e32), non-numeric/n/a density values, or the 12-day timestamp offset between wu001_to_wu715-initial_states.csv and Sat_Density/swarma-wu*.csv",
+      "user_reply": "Exclude both non-numeric/'n/a'/NaN entries and extreme sentinel fill values >= 1e20 (such as 9.99E32) before aggregating. Filter to 2015 00:00:00 UTC rows inside Sat_Density/swarma-*2015*.csv and join on File ID to wu001_to_wu715-initial_states.csv (do not filter by initial_states Timestamp, which is offset by 12 days).",
+      "required": true
+    },
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Aggregation statistic defining 'typical' atmospheric density (median vs mean) and output format",
+      "trigger_hint": "what 'typical' means (median vs mean/average), aggregation statistic, or scientific notation/float format",
+      "user_reply": "Report the median atmospheric density in kg/m^3, formatted as a standard float or in scientific notation.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which files and columns under STORM-AI/warmup/v2/ contain initial-state altitudes and 2015 Swarm Alpha densities",
+      "trigger_hint": "filenames, directory paths, or column names in STORM-AI/warmup/v2/",
+      "user_reply": "Please inspect the CSV files and headers directly under data/STORM-AI/warmup/v2/.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-astro-03.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored from KramaBench astronomy-easy-3 with counterfactual MEDIAN aggregation (7.596643e-13 vs upstream mean 7.95e-13); also noted upstream print label typo ('400-450 km' while filtering 450-500 km)."
+    },
+    {
+      "version": "1.1",
+      "note": "Peer-review audit fix: added 12-day Timestamp offset disambiguation between initial_states.csv and Sat_Density CSVs into c1 and removed File ID join key from e1 over-ask hint."
+    }
+  ]
+}

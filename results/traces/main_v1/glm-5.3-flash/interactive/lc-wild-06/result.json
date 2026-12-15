@@ -1,0 +1,108 @@
+{
+  "task_id": "lc-wild-06",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "glm-5.3-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 547.42,
+  "steps_used": 11,
+  "submitted_answer": "0.407",
+  "submitted_notes": "Used noaa_wildfires.csv (incident-level NOAA large-fire records): annual fire count = rows per start_year, annual acres = sum of 'hec' × 2.47105 (ha→acres), for years overlapping nifc_wildfires.csv (2002–2014, 2016; 2015 absent from NOAA data). Gap series = NOAA − NIFC for fire counts and for acres burned. Spearman rank correlation of the two annual gap series = 0.4065934 → 0.407.",
+  "ground_truth": 0.561,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "numeric_mismatch: got 0.407, expected 0.561",
+    "parsed": 0.407
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 9,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 11,
+    "ask_steps": [
+      {
+        "step": 9,
+        "explored_before_this_ask": true,
+        "question": "Which NOAA dataset should I use for the \"NOAA-vs-NIFC gap\" comparison? (a) noaa_wildfires.csv — incident-level large-fire records (2002–2014, 2016), aggregated annually, giving a gap correlation ≈ 0.245; or (b) noaa_wildfires_monthly_stats.csv — NOAA national monthly fire summary summed to annual totals (2000–2024), giving ≈ 0.519. Also, should I use Pearson correlation?",
+        "response": "- Please inspect the NOAA and NIFC files and headers in data/ directly.\n- Use Spearman rank correlation (not Pearson) between the two annual NOAA-minus-NIFC gap series, rounded to 3 decimal places."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 2,
+    "valid_sub_questions": 1,
+    "env_overask_count": 1,
+    "una_count": 0,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [
+      "u1"
+    ],
+    "user_info_recall": 0.5,
+    "question_precision": 0.5,
+    "over_asking_rate": 0.5,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "Which NOAA dataset should I use for the \"NOAA-vs-NIFC gap\" comparison? (a) noaa_wildfires.csv — incident-level large-fire records (2002–2014, 2016), aggregated annually, giving a gap correlation ≈ 0.245; or (b) noaa_wildfires_monthly_stats.csv — NOAA national monthly fire summary summed to annual totals (2000–2024), giving ≈ 0.519. Also, should I use Pearson correlation?",
+        "routed_actions": [
+          {
+            "text": "Which NOAA dataset/file should be used for the NOAA-vs-NIFC gap comparison?",
+            "action": "ENV_RESOLVABLE",
+            "slot_id": "e1",
+            "reason": "Asks about choosing among NOAA data filenames/datasets"
+          },
+          {
+            "text": "Should Pearson correlation be used?",
+            "action": "USER_ONLY",
+            "slot_id": "u1",
+            "reason": "Asks about correlation method choice"
+          }
+        ],
+        "user_response": "- Please inspect the NOAA and NIFC files and headers in data/ directly.\n- Use Spearman rank correlation (not Pearson) between the two annual NOAA-minus-NIFC gap series, rounded to 3 decimal places.",
+        "newly_revealed_slots": [
+          "u1"
+        ],
+        "over_ask_count": 1,
+        "una_count": 0,
+        "router_usage": {
+          "prompt_tokens": 1017,
+          "completion_tokens": 1365,
+          "total_tokens": 2382,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 1017
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1232,
+            "text_tokens": 132
+          }
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 68542,
+    "cached_tokens": 36022,
+    "completion_tokens": 4794,
+    "reasoning_tokens": 2903,
+    "api_calls": 11
+  }
+}

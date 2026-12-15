@@ -1,0 +1,58 @@
+{
+  "task_id": "lc-wild-05",
+  "domain": "wildfire",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "deepseek-v4.1-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 72.68,
+  "steps_used": 10,
+  "submitted_answer": 1041.28,
+  "submitted_notes": "Compared NOAA annual fire counts (sum of monthly \"Number of Fires\" in noaa_wildfires_monthly_stats.csv) with NIFC annual \"Fires\" (nifc_wildfires.csv) for the 25 overlapping complete years 2000–2024 (NOAA 2025 is partial and has no NIFC counterpart). The two series are identical for 2000–2011 and diverge from 2012 on (NOAA lower in 12 of the 13 differing years). Mean absolute annual difference = 26,032/25 = 1041.28 fires per year (mean signed difference = −1038.64, i.e. NOAA ~1,039 lower on average; median absolute difference 33).",
+  "ground_truth": -1039,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "numeric_mismatch: got 1041.28, expected -1039.0",
+    "parsed": 1041.28
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 14,
+    "ask_steps": []
+  },
+  "simulator_summary": {
+    "turns_used": 0,
+    "total_sub_questions": 0,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": null,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": true,
+    "turns": []
+  },
+  "usage": {
+    "prompt_tokens": 73001,
+    "cached_tokens": 48640,
+    "completion_tokens": 4710,
+    "reasoning_tokens": 3060,
+    "api_calls": 10
+  }
+}

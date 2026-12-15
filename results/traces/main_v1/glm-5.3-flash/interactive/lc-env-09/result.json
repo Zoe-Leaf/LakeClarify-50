@@ -1,0 +1,61 @@
+{
+  "task_id": "lc-env-09",
+  "domain": "environment",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "glm-5.3-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 221.01,
+  "steps_used": 9,
+  "submitted_answer": "0.21",
+  "submitted_notes": "Only Wollaston Beach qualifies: it is in Quincy (90.2% EJ population, the only >90% community among Boston Harbor beach communities; Boston itself is 84.4%). Pearson correlation between 3-day rainfall and Enterococcus across all Wollaston stations/samples 2001–2024 (n=7,585) is r=0.206 (p≈2.6e-73), a weak positive correlation, robust to treatment of below-detection-limit values.",
+  "ground_truth": 0.206,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "numeric_mismatch: got 0.21, expected 0.206",
+    "parsed": 0.21
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 12,
+    "ask_steps": []
+  },
+  "simulator_summary": {
+    "turns_used": 0,
+    "total_sub_questions": 0,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": null,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": true,
+    "turns": []
+  },
+  "usage": {
+    "prompt_tokens": 56091,
+    "cached_tokens": 0,
+    "completion_tokens": 2753,
+    "reasoning_tokens": 1038,
+    "api_calls": 9
+  }
+}

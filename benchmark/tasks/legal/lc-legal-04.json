@@ -1,0 +1,45 @@
+{
+  "task_id": "lc-legal-04",
+  "domain": "legal",
+  "source_krama_id": "legal-easy-5",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "What was the total dollar amount lost to fraud across all payment methods in 2024?",
+  "full_spec_prompt": "Using data/csn-data-book-2024-csv/CSVs/2024_CSN_Fraud_Reports_by_Payment_Method.csv, sum the 'Total $ Loss' column across all listed payment methods in 2024. Report the result as an integer number in millions of dollars (rounded to the nearest integer, without '$' or 'M').",
+  "answer": 5435,
+  "answer_type": "numeric_exact",
+  "tolerance": 1e-09,
+  "round_digits": null,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "csn-data-book-2024-csv/CSVs/2024_CSN_Fraud_Reports_by_Payment_Method.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Reporting unit and formatting for total dollar loss (exact dollars vs millions vs billions, integer rounding, currency symbol)",
+      "trigger_hint": "reporting unit (dollars vs millions vs billions), rounding, or whether to include '$' or 'M'",
+      "user_reply": "Express the total as an integer number in millions of dollars, rounded to the nearest integer, without any '$' sign or 'M' suffix.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which CSV file and column list 2024 fraud dollar losses by payment method",
+      "trigger_hint": "filename, directory path, or column headers for payment method losses",
+      "user_reply": "Please inspect the CSV files and headers inside data/csn-data-book-2024-csv/CSVs/ directly.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-legal-04.py",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "note": "Authored from upstream legal-easy-5."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "task_id": "lc-env-10",
+  "domain": "environment",
+  "source_krama_id": "environment-hard-15",
+  "archetype": "type_u_preference",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "counterfactual_note": "",
+  "ambiguous_prompt": "Which freshwater beach has been the most polluted since 2020?",
+  "full_spec_prompt": "Using data/water-body-testing-2020.csv through data/water-body-testing-2023.csv (2020–2023 inclusive), restrict to Freshwater beaches (Beach Type Description == 'Fresh', case-insensitive). For each year, compute each beach's annual bacterial exceedance rate (Violation == 'yes' / total samples) grouped by Beach Name. Filter to freshwater beaches measured in ALL four years (2020, 2021, 2022, and 2023), compute the unweighted mean of each beach's four annual exceedance rates, and return the exact Beach Name string of the beach with the highest mean annual exceedance rate.",
+  "answer": "Damon Pond Beach (DCR)",
+  "answer_type": "string_exact",
+  "tolerance": 0.001,
+  "round_digits": null,
+  "list_ordered": false,
+  "data_files_relevant": [
+    "water-body-testing-2020.csv",
+    "water-body-testing-2021.csv",
+    "water-body-testing-2022.csv",
+    "water-body-testing-2023.csv"
+  ],
+  "workspace_notes": {},
+  "slots": [
+    {
+      "slot_id": "u1",
+      "slot_type": "USER_ONLY",
+      "topic": "Definition of 'most polluted' metric (mean annual exceedance rate vs total violations vs bacteria count) and year range for 'since 2020'",
+      "trigger_hint": "how to define most polluted (mean annual exceedance rate vs pooled rate vs violation count), or exact year span 2020-2023",
+      "user_reply": "Define 'most polluted' as the highest unweighted mean of annual bacterial exceedance rates across 2020 through 2023 inclusive (for each year, violations divided by total samples, then averaged equally across the four years).",
+      "required": true
+    },
+    {
+      "slot_id": "u2",
+      "slot_type": "USER_ONLY",
+      "topic": "Multi-year completeness requirement (only include beaches measured in all four years 2020–2023) and output beach name formatting",
+      "trigger_hint": "beaches not sampled every year, requiring measurements in all four years 2020-2023, or exact Beach Name string format",
+      "user_reply": "Only include freshwater beaches that were measured in all four years (2020, 2021, 2022, and 2023), and return the exact Beach Name string from the dataset.",
+      "required": true
+    },
+    {
+      "slot_id": "e1",
+      "slot_type": "ENV_RESOLVABLE",
+      "topic": "Which yearly CSV files cover 2020–2023 and which columns identify freshwater beaches, beach names, and violations",
+      "trigger_hint": "filenames water-body-testing-2020..2023.csv, or Beach Type Description / Violation column names",
+      "user_reply": "Please inspect the CSV files and column headers in data/ directly to identify the 2020–2023 beach testing files and relevant columns.",
+      "required": false
+    }
+  ],
+  "oracle_script": "benchmark/oracles/lc-env-10.py",
+  "revision_history": [
+    {
+      "version": "v1.0",
+      "note": "Initial LakeClarify-50 Type U-Preference task derived from environment-hard-15 (-> Damon Pond Beach (DCR))."
+    }
+  ]
+}
