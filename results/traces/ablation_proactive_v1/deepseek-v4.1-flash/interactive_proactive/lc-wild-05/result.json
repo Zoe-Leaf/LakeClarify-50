@@ -1,0 +1,111 @@
+{
+  "task_id": "lc-wild-05",
+  "domain": "wildfire",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "deepseek-v4.1-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 66.25,
+  "steps_used": 12,
+  "submitted_answer": -1039,
+  "submitted_notes": "NOAA annual counts = sum of monthly \"Number of Fires\" in data/noaa_wildfires_monthly_stats.csv (national; 2000-01→2025-03, no missing/sentinel values; annual sums verified against Acres/Fire column). The other NOAA file (noaa_wildfires.csv) is an incident-level western-US (11 states, 2002–2016, 2015 missing) large-fire dataset, not a national count, so it was not used. NIFC annual counts = \"Fires\" in data/nifc_wildfires.csv (tab-delimited; verified to equal human+lightning caused totals, e.g. 2024: 57,962+6,935=64,897; asterisk on 2004 acres handled). Overlapping full calendar years = 2000–2024 (25 years; NOAA 2025 is partial Jan–Mar and NIFC has none). Signed differences (NOAA−NIFC) are 0 for 2000–2011 and negative thereafter (−509 to −6,229), mean = −1038.64 → −1039 fires per year (NOAA lower than NIFC on average).",
+  "ground_truth": -1039,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": -1039.0
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 10,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 14,
+    "ask_steps": [
+      {
+        "step": 10,
+        "explored_before_this_ask": true,
+        "question": "I found two candidate NOAA \"wildfire count\" sources in data/, and need your preference before computing the average annual difference vs NIFC (nifc_wildfires.csv, annual \"Fires\" totals — confirmed to equal human+lightning totals):\n\n1) NOAA source: (a) `noaa_wildfires_monthly_stats.csv` — national monthly \"Number of Fires\", 2000-01 through 2025-03, no missing values; its annual sums match NIFC exactly for 2000–2011 but are lower from 2012 on; or (b) `noaa_wildfires.csv` — incident-level records covering only 11 western states, 2002–2016 (2015 missing), 6,658 incidents total (far below NIFC national counts, e.g. 403 vs 73,457 in 2002). Which should represent NOAA?\n\n2) Year window: NIFC covers 1983–2024; NOAA monthly covers 2000–2025 but 2025 is partial (Jan–Mar only, 16,080 fires) and NIFC has no 2025. Should I use 2000–2024 full calendar years only?\n\n3) Metric: mean of the absolute year-by-year differences |NOAA − NIFC|, or the mean signed difference (NOAA − NIFC, i.e. direction)? (Here they are close: mean |diff| ≈ 1,041 fires/yr; mean signed ≈ −1,039 fires/yr over 2000–2024.)",
+        "response": "- Please inspect the NOAA and NIFC files in data/ directly to check their formats, columns, and overlapping years.\n- Compute the signed annual difference as NOAA minus NIFC (not absolute value), take the average over the overlapping years, and round to the nearest integer."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 3,
+    "valid_sub_questions": 1,
+    "env_overask_count": 2,
+    "una_count": 0,
+    "required_slots": [
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [],
+    "revealed_slots": [
+      "u1"
+    ],
+    "user_info_recall": 1.0,
+    "question_precision": 0.3333333333333333,
+    "over_asking_rate": 0.6666666666666666,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "I found two candidate NOAA \"wildfire count\" sources in data/, and need your preference before computing the average annual difference vs NIFC (nifc_wildfires.csv, annual \"Fires\" totals — confirmed to equal human+lightning totals):\n\n1) NOAA source: (a) `noaa_wildfires_monthly_stats.csv` — national monthly \"Number of Fires\", 2000-01 through 2025-03, no missing values; its annual sums match NIFC exactly for 2000–2011 but are lower from 2012 on; or (b) `noaa_wildfires.csv` — incident-level records covering only 11 western states, 2002–2016 (2015 missing), 6,658 incidents total (far below NIFC national counts, e.g. 403 vs 73,457 in 2002). Which should represent NOAA?\n\n2) Year window: NIFC covers 1983–2024; NOAA monthly covers 2000–2025 but 2025 is partial (Jan–Mar only, 16,080 fires) and NIFC has no 2025. Should I use 2000–2024 full calendar years only?\n\n3) Metric: mean of the absolute year-by-year differences |NOAA − NIFC|, or the mean signed difference (NOAA − NIFC, i.e. direction)? (Here they are close: mean |diff| ≈ 1,041 fires/yr; mean signed ≈ −1,039 fires/yr over 2000–2024.)",
+        "routed_actions": [
+          {
+            "text": "Which NOAA file should be used to represent annual wildfire counts: noaa_wildfires_monthly_stats.csv or noaa_wildfires.csv?",
+            "action": "ENV_RESOLVABLE",
+            "slot_id": "e1",
+            "reason": "Asks which data file contains the relevant NOAA annual wildfire counts"
+          },
+          {
+            "text": "Which year window should be used, specifically whether to restrict to full calendar years 2000-2024?",
+            "action": "ENV_RESOLVABLE",
+            "slot_id": "e1",
+            "reason": "Asks about year coverage and overlapping full-year data between NOAA and NIFC"
+          },
+          {
+            "text": "Should the average annual difference be computed as mean absolute difference or mean signed difference?",
+            "action": "USER_ONLY",
+            "slot_id": "u1",
+            "reason": "Asks for the difference sign convention"
+          }
+        ],
+        "user_response": "- Please inspect the NOAA and NIFC files in data/ directly to check their formats, columns, and overlapping years.\n- Compute the signed annual difference as NOAA minus NIFC (not absolute value), take the average over the overlapping years, and round to the nearest integer.",
+        "newly_revealed_slots": [
+          "u1"
+        ],
+        "over_ask_count": 2,
+        "una_count": 0,
+        "router_usage": {
+          "prompt_tokens": 1153,
+          "completion_tokens": 1642,
+          "total_tokens": 2795,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 1153
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1401,
+            "text_tokens": 240
+          }
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 103079,
+    "cached_tokens": 69120,
+    "completion_tokens": 5798,
+    "reasoning_tokens": 3101,
+    "api_calls": 12
+  }
+}

@@ -1,6 +1,6 @@
 # LakeClarify-50
 
-**LakeClarify-50** is an execution-verified 50-task interactive agent benchmark built on the 6 open data lakes of [KramaBench](https://github.com/mitdbg/Kramabench) (`archeology`, `astronomy`, `biomedical`, `environment`, `legal`, `wildfire`), paired with a Two-Stage 4-Action Anti-Leakage User Simulator and full raw evaluation tables across **17 complete 50-task suites (850 episodes)**.
+**LakeClarify-50** is an execution-verified 50-task interactive agent benchmark built on the 6 open data lakes of [KramaBench](https://github.com/mitdbg/Kramabench) (`archeology`, `astronomy`, `biomedical`, `environment`, `legal`, `wildfire`), paired with a Two-Stage 4-Action Anti-Leakage User Simulator and full raw evaluation tables across **20 complete 50-task suites (5 models × 4 conditions = 1,000 episodes)**.
 
 ---
 
@@ -16,7 +16,7 @@
   - Stage 2: Deterministic Python template lookup (no free-form LLM generation).
 - **Execution Harness (`harness/`)**:
   - Isolated per-episode workspace (`data/` read-only lake files + `notes/`), tools `{list_files, read_file, run_python, ask_user, submit_answer}`, max 25 steps, 600s wall timeout, max 5 clarification turns, **no `max_tokens` cap**.
-- **Evaluation Conditions (17 Complete 50-Task Suites = 850 Episodes)**:
+- **Evaluation Conditions (20 Complete 50-Task Suites = 1,000 Episodes)**:
   - `no_ask`: ambiguous prompt only, `ask_user` disabled.
   - `interactive`: ambiguous prompt + `ask_user` enabled with neutral system prompt.
   - `interactive_proactive`: ambiguous prompt + `ask_user` enabled with two-phase explore-then-audit system prompt (`scripts/run_proactive_ablation.py`).
@@ -26,11 +26,11 @@ For full schema definitions, slot protocol, upstream KramaBench audit details, a
 
 ---
 
-## 2. Raw Evaluation Tables (850 Complete Episodes)
+## 2. Raw Evaluation Tables (1,000 Complete Episodes)
 
 All values below are exported directly from `results/tables/suite_overview.csv` and `results/eval_tables/`.
 
-### Main 3-Mode Matrix (`main_v1`) + DeepSeek Interactive Reference
+### Main 3-Mode Matrix (`main_v1`)
 
 | Model | No-Ask (All-50) | Interactive (All-50) | Interactive (Ambig-40) | Full-Spec (All-50) | Avg Ask Turns | User-Info Recall | Question Precision | Over-Asking Rate | E-Only Zero-Ask Rate | E-Only Zero-Ask Pass |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -38,7 +38,7 @@ All values below are exported directly from `results/tables/suite_overview.csv` 
 | `glm-5.3-flash` | 16/50 (32.0%) | 28/50 (56.0%) | 18/40 (45.0%) | 49/50 (98.0%) | 0.26 | 20.4% | 79.2% | 4.2% | 100.0% | 100.0% |
 | `hy4-flash` | 23/50 (46.0%) | 29/50 (58.0%) | 19/40 (47.5%) | 49/50 (98.0%) | 0.28 | 21.7% | 85.2% | 7.4% | 100.0% | 100.0% |
 | `qwen3.8-flash` | 20/50 (40.0%) | 31/50 (62.0%) | 21/40 (52.5%) | 49/50 (98.0%) | 0.44 | 36.7% | 62.5% | 2.1% | 100.0% | 100.0% |
-| `deepseek-v4.1-flash` | — | 38/50 (76.0%) | 28/40 (70.0%) | — | 0.54 | 46.7% | 76.8% | 1.8% | 100.0% | 100.0% |
+| `deepseek-v4.1-flash` | 23/50 (46.0%) | 38/50 (76.0%) | 28/40 (70.0%) | 50/50 (100.0%) | 0.54 | 46.7% | 76.8% | 1.8% | 100.0% | 100.0% |
 
 ### Proactive Two-Phase Prompting (`ablation_proactive_v1`)
 
@@ -48,6 +48,7 @@ All values below are exported directly from `results/tables/suite_overview.csv` 
 | `glm-5.3-flash` | 31/50 (62.0%) | 21/40 (52.5%) | 12/22 | 9/18 | 10/10 | 0.46 | 39.2% | 58.6% | 0.0% | 100.0% |
 | `hy4-flash` | 34/50 (68.0%) | 24/40 (60.0%) | 11/22 | 13/18 | 10/10 | 0.52 | 46.7% | 72.5% | 7.3% | 100.0% |
 | `qwen3.8-flash` | 39/50 (78.0%) | 29/40 (72.5%) | 17/22 | 12/18 | 10/10 | 0.70 | 68.8% | 68.0% | 9.0% | 100.0% |
+| `deepseek-v4.1-flash` | 40/50 (80.0%) | 30/40 (75.0%) | 14/22 | 16/18 | 10/10 | 0.84 | 72.5% | 61.5% | 6.0% | 80.0% |
 
 ---
 
@@ -82,10 +83,10 @@ LakeClarify-50/
 │   └── BENCHMARK_SPEC.md              # Benchmark schema, simulator protocol, audit & revision logs
 └── results/
     ├── tables/
-    │   ├── suite_overview.csv         # 17-row flat overview across all complete 50-task suites
+    │   ├── suite_overview.csv         # 20-row flat overview across all complete 50-task suites
     │   └── per_task_matrix.csv        # 50-row per-task pass/ask/recall/overask matrix
-    ├── eval_tables/                   # All 17 complete suites: summary.json + 50-row results.csv
-    ├── traces/                        # Full result.json + trace.json for 18 sampled tasks (612 files)
+    ├── eval_tables/                   # All 20 complete suites: summary.json + 50-row results.csv
+    ├── traces/                        # Full result.json + trace.json for 18 sampled tasks (720 files)
     ├── upstream_audit/audit_79.json   # Raw 79-task upstream KramaBench audit output
     └── ci_oracle_report.json          # 50/50 isolated TaskSandbox Oracle verification log
 ```

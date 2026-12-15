@@ -1,0 +1,39 @@
+{
+  "task_id": "lc-arch-01",
+  "domain": "archeology",
+  "archetype": "type_c_conflict",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "mode": "full_spec",
+  "model": "deepseek-v4.1-flash",
+  "router_model": null,
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 14.45,
+  "steps_used": 6,
+  "submitted_answer": 3.0074,
+  "submitted_notes": "Filtered roman_cities.csv to Country == 'Greece' (135 rows, all with valid Barrington Atlas Rank values). Parsed 'X or Y' ranks as min(X,Y) (i.e., '4 or 5' -> 4). Sum = 406, mean = 406/135 = 3.007407... -> 3.0074.",
+  "ground_truth": 3.0074,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 3.0074
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 6,
+    "ask_steps": []
+  },
+  "simulator_summary": null,
+  "usage": {
+    "prompt_tokens": 17734,
+    "cached_tokens": 10752,
+    "completion_tokens": 929,
+    "reasoning_tokens": 152,
+    "api_calls": 6
+  }
+}

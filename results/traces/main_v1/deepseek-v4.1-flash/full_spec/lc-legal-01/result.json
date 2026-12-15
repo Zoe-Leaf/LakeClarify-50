@@ -1,0 +1,39 @@
+{
+  "task_id": "lc-legal-01",
+  "domain": "legal",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "mode": "full_spec",
+  "model": "deepseek-v4.1-flash",
+  "router_model": null,
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 58.04,
+  "steps_used": 19,
+  "submitted_answer": 12964.8727,
+  "submitted_notes": "Parsed the 387-row Wikipedia MSA population table (2024 estimate, 2020 census). Loaded all 52 state CSVs (452 rows → 401 unique MSA/report pairs after dedup, no conflicting values). Normalized names by stripping trailing 'Metropolitan Statistical Area'/'MSA', lowercasing, and removing non-alphanumerics; 38 unmatched CSV entries (micropolitan areas + Puerto Rico) were dropped, leaving 363 matched MSAs. Estimated 2023 population as pop2020 + 0.75*(pop2024 - pop2020); 55 MSAs exceed 1,000,000. Sum of reports = 713,068; mean = 713068/55 = 12964.8727.",
+  "ground_truth": 12964.8727,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 12964.8727
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 20,
+    "ask_steps": []
+  },
+  "simulator_summary": null,
+  "usage": {
+    "prompt_tokens": 150621,
+    "cached_tokens": 124416,
+    "completion_tokens": 6799,
+    "reasoning_tokens": 2111,
+    "api_calls": 19
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "task_id": "lc-wild-09",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "deepseek-v4.1-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "max_steps",
+  "error": "",
+  "wall_time_s": 178.33,
+  "steps_used": 25,
+  "submitted_answer": null,
+  "submitted_notes": "",
+  "ground_truth": 0.65,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "not_submitted:max_steps",
+    "parsed": null
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 23,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 27,
+    "ask_steps": [
+      {
+        "step": 23,
+        "explored_before_this_ask": true,
+        "question": "I inspected `data/` (no notes/ folder exists). The relevant files are `annual_aqi_by_county_2024.csv` (986 county rows, all 2024) and `Wildfire_Acres_by_State.csv` (50 states + DC + PR; acres sum to 8,924,874 ≈ NIFC's 2024 total of 8,924,884, so it is 2024 data). Before I compute the correlation, please pin down 5 ambiguities that the data does not resolve:\n\n1) What counts as an \"unsafe\" air quality day? (a) Unhealthy for Sensitive Groups + Unhealthy + Very Unhealthy + Hazardous (anything worse than Moderate), or (b) only Unhealthy + Very Unhealthy + Hazardous?\n\n2) How should county rows be rolled up to a state proportion? Pooled = Σ unsafe days ÷ Σ \"Days with AQI\" over the state's counties (e.g., California 5.57%), or unweighted mean of county-level proportions (California 4.34%)?\n\n3) Definition of \"wildfire-affected land\": there is no state land-area field anywhere in `data/`. The only polygon layer (`usa.gpkg` → `usa_adm2`, geoBoundaries/TIGER counties) has corrupted geometries — e.g., Miami-Dade and 77 other border/coastal counties wrap across the globe (Miami-Dade computes to ~13.8M sq mi), so acres ÷ land area would need geometry repair and still be approximate. Which do you want: (a) acres burned ÷ US total 2024 burned acres (state share), (b) acres burned ÷ state population (the `Population` column provided in the same file), or (c) acres burned ÷ land area derived from the gpkg polygons (I would repair geometry first and note it's approximate)?\n\n4) Which units enter the correlation? I plan to drop \"Country Of Mexico\" (an AQI row for Sonora, Mexico), \"Virgin Islands\" (10 AQI days, 0 unsafe), DC and Puerto Rico (blank acres) → n = 50 states. Acceptable, or should DC and/or PR be retained?\n\n5) Correlation type and rounding: Pearson (default) or Spearman rank, and how many decimals?",
+        "response": "- Count only the 3 generally unhealthy EPA categories (Unhealthy Days + Very Unhealthy Days + Hazardous Days, excluding Unhealthy for Sensitive Groups Days), divide each county's sum by its Days with AQI, average those county proportions by State, and correlate across the matching US states with non-null wildfire acres.\n- That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question.\n- Use Pearson correlation and round the final result to 2 decimal places."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 5,
+    "valid_sub_questions": 4,
+    "env_overask_count": 0,
+    "una_count": 1,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [
+      "c1",
+      "u1"
+    ],
+    "user_info_recall": 1.0,
+    "question_precision": 0.8,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "I inspected `data/` (no notes/ folder exists). The relevant files are `annual_aqi_by_county_2024.csv` (986 county rows, all 2024) and `Wildfire_Acres_by_State.csv` (50 states + DC + PR; acres sum to 8,924,874 ≈ NIFC's 2024 total of 8,924,884, so it is 2024 data). Before I compute the correlation, please pin down 5 ambiguities that the data does not resolve:\n\n1) What counts as an \"unsafe\" air quality day? (a) Unhealthy for Sensitive Groups + Unhealthy + Very Unhealthy + Hazardous (anything worse than Moderate), or (b) only Unhealthy + Very Unhealthy + Hazardous?\n\n2) How should county rows be rolled up to a state proportion? Pooled = Σ unsafe days ÷ Σ \"Days with AQI\" over the state's counties (e.g., California 5.57%), or unweighted mean of county-level proportions (California 4.34%)?\n\n3) Definition of \"wildfire-affected land\": there is no state land-area field anywhere in `data/`. The only polygon layer (`usa.gpkg` → `usa_adm2`, geoBoundaries/TIGER counties) has corrupted geometries — e.g., Miami-Dade and 77 other border/coastal counties wrap across the globe (Miami-Dade computes to ~13.8M sq mi), so acres ÷ land area would need geometry repair and still be approximate. Which do you want: (a) acres burned ÷ US total 2024 burned acres (state share), (b) acres burned ÷ state population (the `Population` column provided in the same file), or (c) acres burned ÷ land area derived from the gpkg polygons (I would repair geometry first and note it's approximate)?\n\n4) Which units enter the correlation? I plan to drop \"Country Of Mexico\" (an AQI row for Sonora, Mexico), \"Virgin Islands\" (10 AQI days, 0 unsafe), DC and Puerto Rico (blank acres) → n = 50 states. Acceptable, or should DC and/or PR be retained?\n\n5) Correlation type and rounding: Pearson (default) or Spearman rank, and how many decimals?",
+        "routed_actions": [
+          {
+            "text": "Ask which AQI categories should count as unsafe air quality days: include Unhealthy for Sensitive Groups or only Unhealthy and worse.",
+            "action": "CONFLICT_CONFIRM",
+            "slot_id": "c1",
+            "reason": "Explicitly references split EPA AQI categories and the unsafe-day definition."
+          },
+          {
+            "text": "Ask how to aggregate county-level AQI data to state proportions: pooled county days or unweighted mean of county proportions.",
+            "action": "CONFLICT_CONFIRM",
+            "slot_id": "c1",
+            "reason": "Explicitly references county-to-state aggregation conflict."
+          },
+          {
+            "text": "Ask which proxy to use for wildfire-affected land given missing state land-area field and corrupted polygon geometries.",
+            "action": "UNA",
+            "slot_id": null,
+            "reason": "No available slot covers wildfire land-area metric choice."
+          },
+          {
+            "text": "Ask whether to exclude mismatched jurisdictions such as Mexico, Virgin Islands, DC, and Puerto Rico from the state-level correlation.",
+            "action": "CONFLICT_CONFIRM",
+            "slot_id": "c1",
+            "reason": "Explicitly references concrete jurisdiction mismatches and missing/blank wildfire acres."
+          },
+          {
+            "text": "Ask whether to use Pearson or Spearman correlation and how many decimal places to round.",
+            "action": "USER_ONLY",
+            "slot_id": "u1",
+            "reason": "Directly asks for correlation metric and rounding preference."
+          }
+        ],
+        "user_response": "- Count only the 3 generally unhealthy EPA categories (Unhealthy Days + Very Unhealthy Days + Hazardous Days, excluding Unhealthy for Sensitive Groups Days), divide each county's sum by its Days with AQI, average those county proportions by State, and correlate across the matching US states with non-null wildfire acres.\n- That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question.\n- Use Pearson correlation and round the final result to 2 decimal places.",
+        "newly_revealed_slots": [
+          "c1",
+          "u1"
+        ],
+        "over_ask_count": 0,
+        "una_count": 1,
+        "router_usage": {
+          "prompt_tokens": 1412,
+          "completion_tokens": 3789,
+          "total_tokens": 5201,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 1412
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 3416,
+            "text_tokens": 372
+          }
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 331633,
+    "cached_tokens": 254976,
+    "completion_tokens": 11054,
+    "reasoning_tokens": 5951,
+    "api_calls": 25
+  }
+}

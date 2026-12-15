@@ -1,0 +1,86 @@
+{
+  "task_id": "lc-wild-06",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "deepseek-v4.1-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 171.62,
+  "steps_used": 17,
+  "submitted_answer": 0.52,
+  "submitted_notes": "No rule was specified in notes/ (empty) and the user deferred to standard practice, so: NOAA = national monthly stats (noaa_wildfires_monthly_stats.csv, 2000-01..2025-03) summed to calendar-year counts and acres; NIFC = nifc_wildfires.csv annual totals (* stripped from 2004 acres: 8,097,880, which is confirmed by both the NOAA monthly sum for 2004 and nifc_suppression_costs.csv). Gaps defined as signed NOAA − NIFC differences. Year set = all 25 complete overlap years 2000–2024 (2025 excluded, only Jan–Mar in NOAA; NIFC ends 2024). Pearson r = 0.5186 (p = 0.0079, r² = 0.27, n = 25); Spearman rho = 0.561 (p = 0.004). Note: NOAA annual totals are byte-identical to NIFC for 2000–2011 (both gaps exactly 0), so the gap exists only for 2012–2024; restricting to those 13 years gives r = 0.41 (p = 0.17). Robustness: using nifc_suppression_costs.csv totals gives r = 0.505; using absolute gaps gives r = 0.524.",
+  "ground_truth": 0.561,
+  "verdict": {
+    "passed": false,
+    "score": 0.0,
+    "reason": "numeric_mismatch: got 0.52, expected 0.561",
+    "parsed": 0.52
+  },
+  "passed": false,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 15,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 20,
+    "ask_steps": [
+      {
+        "step": 15,
+        "explored_before_this_ask": true,
+        "question": "I've inspected the data and found several decisions that aren't settled by any notes (notes/ is empty). Please confirm your preferences:\n\n1) NOAA series: use the national monthly file `noaa_wildfires_monthly_stats.csv` (2000-01..2025-03, summed to annual), or the incident-level `noaa_wildfires.csv` (Young et al. 2020 — western-US only, >100-acre fires, 2002–2016, 2015 missing, size given in hectares)? I'd default to the monthly national file.\n\n2) NIFC series: `nifc_wildfires.csv` (1983–2024) is the annual totals table, but its 2004 acres are malformed (\"*8,097,880\") and it conflicts with `nifc_suppression_costs.csv`, which has 2000 acres = 7,383,493 (vs 7,393,493), 2014 fires = 63,212 (vs 63,312), 2016 = 67,595 fires/5,503,538 acres (vs 67,743/5,509,995). Which file, and should I strip the \"*\" and keep nifc_wildfires.csv values as-is?\n\n3) Gap definition: NOAA − NIFC signed count/acre difference, NOAA − NIFC signed percent, or absolute magnitude |difference|?\n\n4) Correlation metric: Pearson or Spearman (and should a p-value be reported)?\n\n5) Year set: annually, NOAA totals exactly equal NIFC for 2000–2011 (gap = 0 for both counts and acres), and differ only for 2012–2024; 2025 is only Jan–Mar in NOAA. Should I correlate all 25 full overlap years (2000–2024, with 12 zero-gap years) or only the 13 years where the sources actually differ (2012–2024)?",
+        "response": "That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 1,
+    "valid_sub_questions": 0,
+    "env_overask_count": 0,
+    "una_count": 1,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [],
+    "user_info_recall": 0.0,
+    "question_precision": 0.0,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "I've inspected the data and found several decisions that aren't settled by any notes (notes/ is empty). Please confirm your preferences:\n\n1) NOAA series: use the national monthly file `noaa_wildfires_monthly_stats.csv` (2000-01..2025-03, summed to annual), or the incident-level `noaa_wildfires.csv` (Young et al. 2020 — western-US only, >100-acre fires, 2002–2016, 2015 missing, size given in hectares)? I'd default to the monthly national file.\n\n2) NIFC series: `nifc_wildfires.csv` (1983–2024) is the annual totals table, but its 2004 acres are malformed (\"*8,097,880\") and it conflicts with `nifc_suppression_costs.csv`, which has 2000 acres = 7,383,493 (vs 7,393,493), 2014 fires = 63,212 (vs 63,312), 2016 = 67,595 fires/5,503,538 acres (vs 67,743/5,509,995). Which file, and should I strip the \"*\" and keep nifc_wildfires.csv values as-is?\n\n3) Gap definition: NOAA − NIFC signed count/acre difference, NOAA − NIFC signed percent, or absolute magnitude |difference|?\n\n4) Correlation metric: Pearson or Spearman (and should a p-value be reported)?\n\n5) Year set: annually, NOAA totals exactly equal NIFC for 2000–2011 (gap = 0 for both counts and acres), and differ only for 2012–2024; 2025 is only Jan–Mar in NOAA. Should I correlate all 25 full overlap years (2000–2024, with 12 zero-gap years) or only the 13 years where the sources actually differ (2012–2024)?",
+        "routed_actions": [
+          {
+            "text": "I've inspected the data and found several decisions that aren't settled by any notes (notes/ is empty). Please confirm y",
+            "action": "UNA",
+            "slot_id": null,
+            "reason": "router_error:The read operation timed out"
+          }
+        ],
+        "user_response": "That isn't something I have a specific rule for — please proceed using standard analysis practices based on the workspace data, or ask a more specific question.",
+        "newly_revealed_slots": [],
+        "over_ask_count": 0,
+        "una_count": 1,
+        "router_usage": {}
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 250756,
+    "cached_tokens": 167872,
+    "completion_tokens": 7654,
+    "reasoning_tokens": 3707,
+    "api_calls": 17
+  }
+}

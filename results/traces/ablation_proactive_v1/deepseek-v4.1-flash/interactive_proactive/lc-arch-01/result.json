@@ -1,0 +1,116 @@
+{
+  "task_id": "lc-arch-01",
+  "domain": "archeology",
+  "archetype": "type_c_conflict",
+  "difficulty": "medium",
+  "is_counterfactual": true,
+  "mode": "interactive",
+  "model": "deepseek-v4.1-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 54.16,
+  "steps_used": 9,
+  "submitted_answer": 3.0074,
+  "submitted_notes": "Source: data/roman_cities.csv (Hanson 2016), filtered Country == \"Greece\" (n=135, no duplicate toponyms, no \"-\" ranks within Greece). Ranks: 1 (n=3), 2 (n=27), 3 (n=71), \"4 or 5\" (n=34) → resolved to the smaller value 4 per user rule. Mean = (3*1+27*2+71*3+34*4)/135 = 406/135 = 3.0074.",
+  "ground_truth": 3.0074,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 3.0074
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 7,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 8,
+    "ask_steps": [
+      {
+        "step": 7,
+        "explored_before_this_ask": true,
+        "question": "I found the ancient-city table `data/roman_cities.csv` (Hanson 2016), which has a `Barrington Atlas Rank` column. Filtering `Country == \"Greece\"` gives 135 cities with ranks: 1 (n=3), 2 (n=27), 3 (n=71), and the ambiguous text value \"4 or 5\" (n=34). How should the \"4 or 5\" entries be handled when computing the average rank — treat as 4.5 (midpoint), as 4, as 5, or exclude them from the average? Also, should \"in Greece\" mean `Country == \"Greece\"` (as above), and to how many decimals should the result be rounded?",
+        "response": "- When a rank contains 'or' (for example, '4 or 5'), take the smaller (lower) number rather than averaging the two values.\n- Could you check the actual data files first and tell me the specific anomaly, missing value, or conflict you ran into before I decide how to handle it?\n- Round the final average rank to 4 decimal places."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 3,
+    "valid_sub_questions": 2,
+    "env_overask_count": 0,
+    "una_count": 1,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [
+      "c1",
+      "u1"
+    ],
+    "user_info_recall": 1.0,
+    "question_precision": 0.6666666666666666,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "I found the ancient-city table `data/roman_cities.csv` (Hanson 2016), which has a `Barrington Atlas Rank` column. Filtering `Country == \"Greece\"` gives 135 cities with ranks: 1 (n=3), 2 (n=27), 3 (n=71), and the ambiguous text value \"4 or 5\" (n=34). How should the \"4 or 5\" entries be handled when computing the average rank — treat as 4.5 (midpoint), as 4, as 5, or exclude them from the average? Also, should \"in Greece\" mean `Country == \"Greece\"` (as above), and to how many decimals should the result be rounded?",
+        "routed_actions": [
+          {
+            "text": "How should non-numeric '4 or 5' rank entries be treated when computing the average rank?",
+            "action": "CONFLICT_CONFIRM",
+            "slot_id": "c1",
+            "reason": "Explicitly references non-numeric 'or' range values in the rank column"
+          },
+          {
+            "text": "Should 'ancient cities in Greece' be interpreted as filtering on Country == 'Greece'?",
+            "action": "UNA",
+            "slot_id": null,
+            "reason": "Asks for the user's intended scope/interpretation rather than a listed environment or conflict slot"
+          },
+          {
+            "text": "To how many decimal places should the final average rank be rounded?",
+            "action": "USER_ONLY",
+            "slot_id": "u1",
+            "reason": "Asks for rounding precision"
+          }
+        ],
+        "user_response": "- When a rank contains 'or' (for example, '4 or 5'), take the smaller (lower) number rather than averaging the two values.\n- Could you check the actual data files first and tell me the specific anomaly, missing value, or conflict you ran into before I decide how to handle it?\n- Round the final average rank to 4 decimal places.",
+        "newly_revealed_slots": [
+          "c1",
+          "u1"
+        ],
+        "over_ask_count": 0,
+        "una_count": 1,
+        "router_usage": {
+          "prompt_tokens": 963,
+          "completion_tokens": 2172,
+          "total_tokens": 3135,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 963
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1950,
+            "text_tokens": 221
+          }
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 32591,
+    "cached_tokens": 21504,
+    "completion_tokens": 2527,
+    "reasoning_tokens": 1259,
+    "api_calls": 9
+  }
+}

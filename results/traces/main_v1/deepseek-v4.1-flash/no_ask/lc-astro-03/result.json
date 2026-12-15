@@ -1,0 +1,39 @@
+{
+  "task_id": "lc-astro-03",
+  "domain": "astronomy",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": true,
+  "mode": "no_ask",
+  "model": "deepseek-v4.1-flash",
+  "router_model": null,
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 524.86,
+  "steps_used": 21,
+  "submitted_answer": 7.5966e-13,
+  "submitted_notes": "Source: data/STORM-AI/warmup/v2 (Swarm A = \"swarma\"). Filtered wu001_to_wu715-initial_states.csv to 2015 (122 records, all at 00:00) with Altitude between 450 and 500 km -> 120 initial states. Looked up \"Orbit Mean Density\" at those exact 00:00 timestamps from the concatenated Sat_Density files (10-min cadence, contiguous 2014-01-28 to 2019-12-16; duplicate boundary rows identical). One value (wu131, 2015-03-09) was the fill value 9.99e32 and was discarded -> n=119 valid samples. Typical value = median = 7.5966e-13 kg/m^3 (mean 8.02e-13, IQR 5.18e-13 to 9.65e-13, range 3.53e-13 to 2.58e-12, mean altitude of sample ~464 km). Robustness check: using all daily 00:00 densities in 2015 (interpolated altitude filter) gives median 7.597e-13; all 2015 10-min data give 7.580e-13.",
+  "ground_truth": 7.596642565189867e-13,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 7.5966e-13
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 24,
+    "ask_steps": []
+  },
+  "simulator_summary": null,
+  "usage": {
+    "prompt_tokens": 289059,
+    "cached_tokens": 63760,
+    "completion_tokens": 11715,
+    "reasoning_tokens": 7037,
+    "api_calls": 21
+  }
+}

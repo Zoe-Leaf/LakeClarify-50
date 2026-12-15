@@ -1,0 +1,39 @@
+{
+  "task_id": "lc-wild-01",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "mode": "full_spec",
+  "model": "deepseek-v4.1-flash",
+  "router_model": null,
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 21.55,
+  "steps_used": 8,
+  "submitted_answer": 7805421,
+  "submitted_notes": "Loaded data/noaa_wildfires_monthly_stats.csv skipping 3 metadata rows (303 monthly records, 200001–202503, contiguous, no duplicates or -999 sentinels). Sorted chronologically and computed all 3-month rolling sums of 'Acres Burned'. Maximum = 7,805,421 acres for the window Jun–Aug 2015 (1,868,614 + 3,461,087 + 2,475,720). Verified by brute-force scan over all consecutive triples.",
+  "ground_truth": 7805421,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 7805421.0
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 8,
+    "ask_steps": []
+  },
+  "simulator_summary": null,
+  "usage": {
+    "prompt_tokens": 44831,
+    "cached_tokens": 30592,
+    "completion_tokens": 1722,
+    "reasoning_tokens": 484,
+    "api_calls": 8
+  }
+}

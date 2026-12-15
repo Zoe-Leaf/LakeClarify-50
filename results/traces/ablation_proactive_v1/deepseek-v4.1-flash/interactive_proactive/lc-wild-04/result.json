@@ -1,0 +1,110 @@
+{
+  "task_id": "lc-wild-04",
+  "domain": "wildfire",
+  "archetype": "type_c_conflict",
+  "difficulty": "hard",
+  "is_counterfactual": false,
+  "mode": "interactive",
+  "model": "deepseek-v4.1-flash",
+  "router_model": "qwen3.8-flash",
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 40.38,
+  "steps_used": 10,
+  "submitted_answer": "2065.10",
+  "submitted_notes": "Merged data/nifc_suppression_costs.csv (Total federal suppression cost, $3,166,300,000 in 2023) with data/nifc_human_caused_acres.csv (Total human-caused acres, 1,533,245 in 2023) on Year; overlap = 2001-2023 (23 years). Cost per human-caused acre was highest in 2023 at 2065.0972 -> 2065.10 USD/acre (next highest: 2014 at $1,545.15). 2023 regional human-caused values sum exactly to the reported Total.",
+  "ground_truth": 2065.1,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": 2065.1
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": 6,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 11,
+    "ask_steps": [
+      {
+        "step": 6,
+        "explored_before_this_ask": true,
+        "question": "In `data/nifc_suppression_costs.csv` there are three cost columns — `Total`, `Forest Service`, and `DOI Agencies` — and no `notes/` documentation of which defines \"wildfire suppression cost\". (Conveniently, 2023 ranks #1 for cost per acre under all three: $1,175.35 Total, $1,002.26 Forest Service, $173.09 DOI per acre, using that file's own `Acres` = 2,693,910, which also matches `nifc_wildfires.csv` for 2023.) Which cost column should I use for \"suppression cost per acre\", and at what rounding should I report it (e.g., nearest cent, whole dollar)?",
+        "response": "- Divide total federal suppression costs (Total column in nifc_suppression_costs.csv) by human-caused wildfire acres burned (Total column in nifc_human_caused_acres.csv) across the overlapping years.\n- Round to the nearest cent (2 decimal places) and return the plain numeric value in USD without a dollar sign."
+      }
+    ]
+  },
+  "simulator_summary": {
+    "turns_used": 1,
+    "total_sub_questions": 2,
+    "valid_sub_questions": 2,
+    "env_overask_count": 0,
+    "una_count": 0,
+    "required_slots": [
+      "c1",
+      "u1"
+    ],
+    "required_user_slots": [
+      "u1"
+    ],
+    "required_conflict_slots": [
+      "c1"
+    ],
+    "revealed_slots": [
+      "c1",
+      "u1"
+    ],
+    "user_info_recall": 1.0,
+    "question_precision": 1.0,
+    "over_asking_rate": 0.0,
+    "zero_ask_clean": false,
+    "turns": [
+      {
+        "turn_index": 1,
+        "agent_question": "In `data/nifc_suppression_costs.csv` there are three cost columns — `Total`, `Forest Service`, and `DOI Agencies` — and no `notes/` documentation of which defines \"wildfire suppression cost\". (Conveniently, 2023 ranks #1 for cost per acre under all three: $1,175.35 Total, $1,002.26 Forest Service, $173.09 DOI per acre, using that file's own `Acres` = 2,693,910, which also matches `nifc_wildfires.csv` for 2023.) Which cost column should I use for \"suppression cost per acre\", and at what rounding should I report it (e.g., nearest cent, whole dollar)?",
+        "routed_actions": [
+          {
+            "text": "Which cost column should be used to compute wildfire suppression cost per acre: Total, Forest Service, or DOI Agencies?",
+            "action": "CONFLICT_CONFIRM",
+            "slot_id": "c1",
+            "reason": "Explicitly references conflicting cost columns and lack of notes defining which represents suppression cost."
+          },
+          {
+            "text": "What rounding or numeric formatting should be used for the reported cost per acre?",
+            "action": "USER_ONLY",
+            "slot_id": "u1",
+            "reason": "Asks for rounding precision such as nearest cent or whole dollar."
+          }
+        ],
+        "user_response": "- Divide total federal suppression costs (Total column in nifc_suppression_costs.csv) by human-caused wildfire acres burned (Total column in nifc_human_caused_acres.csv) across the overlapping years.\n- Round to the nearest cent (2 decimal places) and return the plain numeric value in USD without a dollar sign.",
+        "newly_revealed_slots": [
+          "c1",
+          "u1"
+        ],
+        "over_ask_count": 0,
+        "una_count": 0,
+        "router_usage": {
+          "prompt_tokens": 1071,
+          "completion_tokens": 704,
+          "total_tokens": 1775,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 1071
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 547,
+            "text_tokens": 156
+          }
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 76762,
+    "cached_tokens": 64000,
+    "completion_tokens": 3311,
+    "reasoning_tokens": 1450,
+    "api_calls": 10
+  }
+}

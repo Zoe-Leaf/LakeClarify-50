@@ -1,0 +1,39 @@
+{
+  "task_id": "lc-wild-05",
+  "domain": "wildfire",
+  "archetype": "type_u_preference",
+  "difficulty": "medium",
+  "is_counterfactual": false,
+  "mode": "full_spec",
+  "model": "deepseek-v4.1-flash",
+  "router_model": null,
+  "status": "submitted",
+  "error": "",
+  "wall_time_s": 17.4,
+  "steps_used": 6,
+  "submitted_answer": "-1039",
+  "submitted_notes": "Aggregated NOAA monthly \"Number of Fires\" to annual totals (Date//100 = year), cleaned NIFC Fires (removed commas), inner-joined on 25 overlapping years 2000-2024 (NOAA 2025 partial months excluded, no 2025 in NIFC). Sum of signed differences (NOAA - NIFC) = -25,966; mean = -1038.64 -> -1039. NOAA matches NIFC exactly for 2000-2011 and is lower for most later years (largest gap 2015: -6,229).",
+  "ground_truth": -1039,
+  "verdict": {
+    "passed": true,
+    "score": 1.0,
+    "reason": "exact_match",
+    "parsed": -1039.0
+  },
+  "passed": true,
+  "exploration_metrics": {
+    "first_explore_step": 1,
+    "first_ask_step": null,
+    "premature_ask_before_explore": false,
+    "total_explore_calls": 8,
+    "ask_steps": []
+  },
+  "simulator_summary": null,
+  "usage": {
+    "prompt_tokens": 22940,
+    "cached_tokens": 12672,
+    "completion_tokens": 1309,
+    "reasoning_tokens": 311,
+    "api_calls": 6
+  }
+}
