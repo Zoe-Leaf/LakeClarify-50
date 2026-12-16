@@ -9,6 +9,8 @@ def classify_interactive_failure(rec: dict[str, Any]) -> str:
     """Assign a primary diagnostic failure category to a failed interactive episode."""
     if rec.get("passed"):
         return "PASSED"
+    if rec.get("status") == "router_error":
+        return "F6_router_error"
     if rec.get("status") in {"timeout", "api_error", "max_steps"}:
         return "F5_runtime_or_budget_failure"
 
@@ -73,16 +75,17 @@ def summarize_results(records: list[dict[str, Any]]) -> dict[str, Any]:
                 "pass_rate": round(p / len(items), 4),
             }
             if mode == "interactive":
+                scored = [x for x in items if x.get("status") != "router_error"]
                 recalls = [
                     x["simulator_summary"]["user_info_recall"]
-                    for x in items
+                    for x in scored
                     if (x.get("simulator_summary") or {}).get("user_info_recall") is not None
                 ]
-                turns = [(x.get("simulator_summary") or {}).get("turns_used", 0) for x in items]
-                over = sum((x.get("simulator_summary") or {}).get("env_overask_count", 0) for x in items)
-                subq = sum((x.get("simulator_summary") or {}).get("total_sub_questions", 0) for x in items)
+                turns = [(x.get("simulator_summary") or {}).get("turns_used", 0) for x in scored]
+                over = sum((x.get("simulator_summary") or {}).get("env_overask_count", 0) for x in scored)
+                subq = sum((x.get("simulator_summary") or {}).get("total_sub_questions", 0) for x in scored)
                 entry["avg_user_info_recall"] = _mean(recalls)
-                entry["avg_ask_turns"] = round(sum(turns) / len(turns), 2)
+                entry["avg_ask_turns"] = round(sum(turns) / len(turns), 2) if turns else None
                 entry["over_ask_subq"] = over
                 entry["total_subq"] = subq
             group_map[k] = entry
@@ -109,28 +112,29 @@ def summarize_results(records: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
     if mode == "interactive":
+        scored = [r for r in records if r.get("status") != "router_error"]
         recalls = [
             r["simulator_summary"]["user_info_recall"]
-            for r in records
+            for r in scored
             if (r.get("simulator_summary") or {}).get("user_info_recall") is not None
         ]
         precs = [
             r["simulator_summary"]["question_precision"]
-            for r in records
+            for r in scored
             if (r.get("simulator_summary") or {}).get("question_precision") is not None
         ]
-        tot_subq = sum((r.get("simulator_summary") or {}).get("total_sub_questions", 0) for r in records)
-        tot_valid = sum((r.get("simulator_summary") or {}).get("valid_sub_questions", 0) for r in records)
-        tot_over = sum((r.get("simulator_summary") or {}).get("env_overask_count", 0) for r in records)
-        tot_una = sum((r.get("simulator_summary") or {}).get("una_count", 0) for r in records)
-        tot_turns = sum((r.get("simulator_summary") or {}).get("turns_used", 0) for r in records)
+        tot_subq = sum((r.get("simulator_summary") or {}).get("total_sub_questions", 0) for r in scored)
+        tot_valid = sum((r.get("simulator_summary") or {}).get("valid_sub_questions", 0) for r in scored)
+        tot_over = sum((r.get("simulator_summary") or {}).get("env_overask_count", 0) for r in scored)
+        tot_una = sum((r.get("simulator_summary") or {}).get("una_count", 0) for r in scored)
+        tot_turns = sum((r.get("simulator_summary") or {}).get("turns_used", 0) for r in scored)
 
         # Premature asking & explore-before-ask
-        asked_runs = [r for r in records if (r.get("simulator_summary") or {}).get("turns_used", 0) > 0]
+        asked_runs = [r for r in scored if (r.get("simulator_summary") or {}).get("turns_used", 0) > 0]
         premature = sum(1 for r in asked_runs if (r.get("exploration_metrics") or {}).get("premature_ask_before_explore"))
 
         # Type E-Only clean zero-ask accuracy
-        e_only = [r for r in records if r.get("archetype") == "type_e_only"]
+        e_only = [r for r in scored if r.get("archetype") == "type_e_only"]
         e_zero_ask = sum(1 for r in e_only if (r.get("simulator_summary") or {}).get("turns_used", 0) == 0)
         e_zero_ask_pass = sum(
             1 for r in e_only if r.get("passed") and (r.get("simulator_summary") or {}).get("turns_used", 0) == 0
@@ -138,16 +142,17 @@ def summarize_results(records: list[dict[str, Any]]) -> dict[str, Any]:
 
         # Clarification-to-code disconnect (recall == 1.0 on tasks with required slots)
         full_recall_runs = [
-            r for r in records
+            r for r in scored
             if (r.get("simulator_summary") or {}).get("user_info_recall") == 1.0
         ]
         full_recall_pass = sum(1 for r in full_recall_runs if r.get("passed"))
 
         # Failure taxonomy
         fail_counts = Counter(classify_interactive_failure(r) for r in records if not r.get("passed"))
-
         summary["interactive_metrics"] = {
-            "avg_ask_turns": round(tot_turns / n, 2),
+            "router_error_count": n - len(scored),
+            "pass_rate_excluding_router_errors": round(passed / len(scored), 4) if scored else None,
+            "avg_ask_turns": round(tot_turns / len(scored), 2) if scored else None,
             "total_sub_questions": tot_subq,
             "valid_sub_questions": tot_valid,
             "env_overask_count": tot_over,

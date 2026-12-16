@@ -165,7 +165,7 @@ class TaskSandbox:
         self.exploration_log.append({"step": step, "tool": "read_file", "path": path})
         return f"{header}\n{text}"
 
-    def run_python(self, code: str, step: int = 0) -> str:
+    def run_python(self, code: str, step: int = 0, *, timeout_s: float | None = None) -> str:
         if not (code or "").strip():
             return "ERROR: empty Python code."
 
@@ -182,6 +182,7 @@ class TaskSandbox:
         env["PYTHONIOENCODING"] = "utf-8"
         env["PYTHONUTF8"] = "1"
 
+        timeout = self.py_timeout_s if timeout_s is None else min(self.py_timeout_s, timeout_s)
         t0 = time.time()
         try:
             proc = subprocess.run(
@@ -192,7 +193,7 @@ class TaskSandbox:
                 text=True,
                 encoding="utf-8",
                 errors="replace",
-                timeout=self.py_timeout_s,
+                timeout=timeout,
             )
             dt = round(time.time() - t0, 2)
             stdout = (proc.stdout or "").strip()
@@ -224,4 +225,4 @@ class TaskSandbox:
                 "returncode": -1,
                 "timeout": True,
             })
-            return f"ERROR: Python execution timed out after {self.py_timeout_s}s."
+            return f"ERROR: Python execution timed out after {timeout:.2f}s."

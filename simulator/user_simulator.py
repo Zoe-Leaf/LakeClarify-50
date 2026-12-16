@@ -13,18 +13,23 @@ Architecture (inspired by BIRD-INTERACT, extended with Explore-vs-Ask awareness)
                                         generic conflict guess without data evidence
   Stage 2 (100% Deterministic Template Renderer):
     - Pure Python lookup of pre-authored concise replies per matched slot.
-    - Zero free-form LLM generation in Stage 2 -> mathematically impossible to leak unasked slots
-      or ground-truth answers.
+    - Each reply is the authored text for its routed slot.
 """
 from __future__ import annotations
 
 import json
 import re
+import time
 import urllib.request
 from dataclasses import dataclass, field
+from http.client import HTTPException
 from typing import Any, Callable
 
 from benchmark.schema import TaskSpec, DisambiguationSlot
+
+
+class RouterError(RuntimeError):
+    pass
 
 
 ROUTER_SYSTEM_PROMPT = """You are a strict symbolic intent classifier for a benchmark user simulator.
@@ -133,7 +138,7 @@ class TwoStageUserSimulator:
             f"Assistant's question to user:\n{question}\n"
         )
 
-    def _call_router_llm(self, user_prompt: str) -> tuple[dict[str, Any], dict[str, Any]]:
+    def _call_router_llm(self, user_prompt: str, timeout_s: float) -> tuple[dict[str, Any], dict[str, Any]]:
         if self.custom_router_fn is not None:
             return self.custom_router_fn(ROUTER_SYSTEM_PROMPT, user_prompt)
 
@@ -155,13 +160,13 @@ class TwoStageUserSimulator:
             },
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=45) as resp:
+        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
             body = json.loads(resp.read().decode("utf-8"))
         content = body["choices"][0]["message"].get("content") or "{}"
         parsed = _extract_json_obj(content)
         return parsed, body.get("usage", {})
 
-    def ask(self, question: str) -> dict[str, Any]:
+    def ask(self, question: str, *, timeout_s: float | None = None) -> dict[str, Any]:
         if len(self.turns) >= self.max_turns:
             return {
                 "response": (
@@ -182,28 +187,20 @@ class TwoStageUserSimulator:
                 "turns_remaining": self.max_turns - len(self.turns),
             }
 
-        # Stage 1: Semantic routing (with 1 safe retry on malformed JSON)
         user_prompt = self._build_router_user_prompt(q_clean)
-        routed_obj: dict[str, Any] = {"sub_questions": []}
-        usage: dict[str, Any] = {}
+        deadline = time.monotonic() + timeout_s if timeout_s is not None else None
         for attempt in range(2):
+            remaining = 45.0 if deadline is None else deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError("Episode deadline reached during clarification.")
             try:
-                routed_obj, usage = self._call_router_llm(user_prompt)
-                if isinstance(routed_obj.get("sub_questions"), list):
-                    break
-            except Exception as exc:
+                routed_obj, usage = self._call_router_llm(user_prompt, min(45.0, remaining))
+                sub_qs = self._validate_routes(routed_obj)
+                break
+            except (OSError, HTTPException, ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
                 if attempt == 1:
-                    routed_obj = {
-                        "sub_questions": [
-                            {"text": q_clean[:120], "action": "UNA", "slot_id": None, "reason": f"router_error:{exc}"}
-                        ]
-                    }
+                    raise RouterError(f"Clarification router failed: {exc}") from exc
 
-        sub_qs = routed_obj.get("sub_questions", [])[:5]
-        if not sub_qs:
-            sub_qs = [{"text": q_clean[:120], "action": "UNA", "slot_id": None, "reason": "empty_routing"}]
-
-        # Stage 2: 100% deterministic template rendering (zero leakage possible!)
         reply_parts: list[str] = []
         seen_replies: set[str] = set()
         normalized_actions: list[dict[str, Any]] = []
@@ -217,35 +214,16 @@ class TwoStageUserSimulator:
             reason = str(sq.get("reason", "")).strip()
             text = str(sq.get("text", "")).strip()
 
-            # Enforce strict consistency between slot_id and slot.slot_type
-            if sid in self.slot_map:
-                slot = self.slot_map[sid]
-                true_type = slot.slot_type
-                if true_type == "ENV_RESOLVABLE":
-                    action = "ENV_RESOLVABLE"
-                    over_ask += 1
-                    self.env_overask_slots.append(sid)
-                    rep = slot.user_reply
-                elif true_type in {"USER_ONLY", "CONFLICT_CONFIRM"}:
-                    if true_type == "CONFLICT_CONFIRM" and action == "UNA":
-                        una_cnt += 1
-                        rep = UNA_CONFLICT_EVIDENCE_REPLY
-                    else:
-                        action = true_type
-                        if sid not in self.revealed_slots:
-                            self.revealed_slots.add(sid)
-                            newly_revealed.append(sid)
-                        rep = slot.user_reply
-                else:
-                    action = "UNA"
-                    una_cnt += 1
-                    rep = UNA_DEFAULT_REPLY
+            if action in {"USER_ONLY", "CONFLICT_CONFIRM"}:
+                if sid not in self.revealed_slots:
+                    self.revealed_slots.add(sid)
+                    newly_revealed.append(sid)
+                rep = self.slot_map[sid].user_reply
             elif action == "ENV_RESOLVABLE":
                 over_ask += 1
-                self.env_overask_slots.append("env_generic")
-                rep = ENV_GENERIC_REPLY
+                self.env_overask_slots.append(sid or "env_generic")
+                rep = self.slot_map[sid].user_reply if sid in self.slot_map else ENV_GENERIC_REPLY
             else:
-                action = "UNA"
                 una_cnt += 1
                 if "fishing" in reason.lower():
                     rep = UNA_FISHING_REPLY
@@ -279,6 +257,21 @@ class TwoStageUserSimulator:
             "turns_used": len(self.turns),
             "turns_remaining": self.max_turns - len(self.turns),
         }
+
+    def _validate_routes(self, result: dict[str, Any]) -> list[dict[str, Any]]:
+        sub_questions = result.get("sub_questions")
+        if not isinstance(sub_questions, list) or not sub_questions:
+            raise ValueError("Router returned no sub-questions.")
+        routes = sub_questions[:5]
+        for route in routes:
+            action = str(route.get("action", "")).upper().strip()
+            sid = route.get("slot_id")
+            if action == "UNA" or (action == "ENV_RESOLVABLE" and sid in (None, "env_generic")):
+                continue
+            slot = self.slot_map.get(sid)
+            if slot is None or slot.slot_type != action:
+                raise ValueError("Router returned an action without a matching slot.")
+        return routes
 
     def summary(self) -> dict[str, Any]:
         req_slots = [s.slot_id for s in self.task.slots if s.required]

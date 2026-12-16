@@ -111,8 +111,12 @@ def verify_answer(task: TaskSpec, submitted: Any) -> dict[str, Any]:
                 "reason": f"parse_error: submitted={submitted!r}",
                 "parsed": pred_num,
             }
-        tol = task.tolerance if atype == "numeric_tol" else min(task.tolerance, 1e-3)
-        ok = _num_close(pred_num, targ_num, tol=tol, round_digits=task.round_digits)
+        if atype == "numeric_exact" and type(target) is int:
+            normalized = round(pred_num, task.round_digits) if task.round_digits is not None else pred_num
+            ok = normalized == target
+        else:
+            tol = task.tolerance if atype == "numeric_tol" else min(task.tolerance, 1e-3)
+            ok = _num_close(pred_num, targ_num, tol=tol, round_digits=task.round_digits)
         # Note: intentionally do NOT auto-scale x100 between 0.04796 and 4.796 because
         # percentage vs proportion formatting is often an explicit disambiguation slot!
         return {
@@ -154,6 +158,8 @@ def verify_answer(task: TaskSpec, submitted: Any) -> dict[str, Any]:
         def item_eq(a: Any, b: Any) -> bool:
             na, nb = _parse_number(a), _parse_number(b)
             if na is not None and nb is not None:
+                if type(b) is int:
+                    return na == b
                 return _num_close(na, nb, tol=task.tolerance, round_digits=task.round_digits)
             return _norm_str(a) == _norm_str(b)
 

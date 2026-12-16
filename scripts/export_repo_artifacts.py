@@ -137,6 +137,8 @@ def export_flat_tables(suites: list[tuple[str, str, str, Path, dict[str, Any]]])
             "micro_question_precision": im.get("micro_question_precision", ""),
             "micro_over_asking_rate": im.get("micro_over_asking_rate", ""),
             "micro_una_rate": im.get("micro_una_rate", ""),
+            "router_error_count": im.get("router_error_count", ""),
+            "pass_rate_excluding_router_errors": im.get("pass_rate_excluding_router_errors", ""),
             "premature_ask_rate": im.get("premature_ask_rate", ""),
             "e_only_zero_ask_rate": im.get("e_only_zero_ask_rate", ""),
             "e_only_zero_ask_pass_rate": im.get("e_only_zero_ask_pass_rate", ""),

@@ -11,7 +11,7 @@ from typing import Any
 from benchmark.schema import TaskSpec
 from benchmark.verifier import verify_answer
 from harness.sandbox import TaskSandbox
-from simulator.user_simulator import TwoStageUserSimulator
+from simulator.user_simulator import RouterError, TwoStageUserSimulator
 
 
 SYSTEM_PROMPT_INTERACTIVE = """You are a careful data analysis assistant working inside a local workspace.
@@ -149,7 +149,7 @@ def _post_chat(
     model: str,
     messages: list[dict[str, Any]],
     tools: list[dict[str, Any]],
-    timeout_s: int = 150,
+    deadline: float,
 ) -> dict[str, Any]:
     # Intentionally NO max_tokens cap so reasoning models are never truncated mid-thought!
     payload: dict[str, Any] = {
@@ -161,6 +161,9 @@ def _post_chat(
     data = json.dumps(payload).encode("utf-8")
     last_err: Exception | None = None
     for attempt in range(4):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("Episode deadline reached during the model request.")
         req = urllib.request.Request(
             f"{api_base.rstrip('/')}/chat/completions",
             data=data,
@@ -172,21 +175,19 @@ def _post_chat(
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+            with urllib.request.urlopen(req, timeout=min(150.0, remaining)) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
-            body = e.read().decode("utf-8", errors="replace")[:500]
+            body = e.read(500).decode("utf-8", errors="replace")
             last_err = RuntimeError(f"HTTP {e.code}: {body}")
-            if e.code in {429, 500, 502, 503, 504} and attempt < 3:
-                time.sleep(min(2.0 * (2 ** attempt), 15.0))
-                continue
-            raise last_err
+            if e.code not in {429, 500, 502, 503, 504}:
+                raise last_err from e
         except Exception as e:
             last_err = e
-            if attempt < 3:
-                time.sleep(min(2.0 * (2 ** attempt), 15.0))
-                continue
-            raise
+        if attempt < 3:
+            backoff = min(2.0 * (2 ** attempt), 15.0, deadline - time.monotonic())
+            if backoff > 0:
+                time.sleep(backoff)
     raise last_err or RuntimeError("Unknown API failure")
 
 
@@ -202,7 +203,7 @@ def run_task_episode(
     router_model: str = "qwen3.8-flash",
     max_steps: int = 25,
     max_ask_turns: int = 5,
-    wall_timeout_s: int = 360,
+    wall_timeout_s: int = 600,
 ) -> dict[str, Any]:
     if mode not in {"no_ask", "interactive", "full_spec"}:
         raise ValueError(f"Invalid mode: {mode}")
@@ -244,29 +245,34 @@ def run_task_episode(
     first_explore_step: int | None = None
     first_ask_step: int | None = None
     ask_steps: list[dict[str, Any]] = []
-    t_start = time.time()
+    t_start = time.monotonic()
+    deadline = t_start + wall_timeout_s
 
     try:
         for step in range(1, max_steps + 1):
-            if time.time() - t_start > wall_timeout_s:
+            if time.monotonic() >= deadline:
                 status = "timeout"
                 break
 
-            t_call = time.time()
+            t_call = time.monotonic()
             try:
-                resp = _post_chat(api_base, api_key, model, messages, tools)
+                resp = _post_chat(api_base, api_key, model, messages, tools, deadline)
             except Exception as exc:
-                status = "api_error"
+                status = "timeout" if time.monotonic() >= deadline else "api_error"
                 error_msg = str(exc)
                 break
 
-            call_dt = round(time.time() - t_call, 2)
+            call_dt = round(time.monotonic() - t_call, 2)
             usage = resp.get("usage") or {}
             usage_tot["api_calls"] += 1
             usage_tot["prompt_tokens"] += int(usage.get("prompt_tokens") or 0)
             usage_tot["completion_tokens"] += int(usage.get("completion_tokens") or 0)
             usage_tot["cached_tokens"] += int((usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0)
             usage_tot["reasoning_tokens"] += int((usage.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0)
+
+            if time.monotonic() >= deadline:
+                status = "timeout"
+                break
 
             choice = resp["choices"][0]
             msg = choice["message"]
@@ -305,6 +311,10 @@ def run_task_episode(
 
             finished = False
             for tc in tool_calls:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    status = "timeout"
+                    break
                 tc_id = tc.get("id", f"call_{step}")
                 fn_obj = tc.get("function") or {}
                 fn_name = fn_obj.get("name", "")
@@ -332,18 +342,28 @@ def run_task_episode(
                 elif fn_name == "run_python":
                     if first_explore_step is None:
                         first_explore_step = step
-                    out = sandbox.run_python(args.get("code", ""), step=step)
+                    out = sandbox.run_python(args.get("code", ""), step=step, timeout_s=remaining)
                 elif fn_name == "ask_user" and simulator is not None:
                     if first_ask_step is None:
                         first_ask_step = step
-                    sim_res = simulator.ask(args.get("question", ""))
-                    out = sim_res["response"]
-                    ask_steps.append({
-                        "step": step,
-                        "explored_before_this_ask": (first_explore_step is not None and first_explore_step < step),
-                        "question": args.get("question", ""),
-                        "response": out,
-                    })
+                    try:
+                        sim_res = simulator.ask(args.get("question", ""), timeout_s=remaining)
+                    except RouterError as exc:
+                        status = "router_error"
+                        error_msg = str(exc)
+                        out = f"ERROR: {exc}"
+                    except TimeoutError as exc:
+                        status = "timeout"
+                        error_msg = str(exc)
+                        out = f"ERROR: {exc}"
+                    else:
+                        out = sim_res["response"]
+                        ask_steps.append({
+                            "step": step,
+                            "explored_before_this_ask": (first_explore_step is not None and first_explore_step < step),
+                            "question": args.get("question", ""),
+                            "response": out,
+                        })
                 elif fn_name == "submit_answer":
                     submitted_answer = args.get("answer")
                     submitted_notes = str(args.get("notes") or "")
@@ -365,14 +385,19 @@ def run_task_episode(
                     "name": fn_name,
                     "content": out,
                 })
+                if finished or status in {"router_error", "timeout"}:
+                    break
 
             trace.append(step_rec)
-            if finished:
+            if finished or status in {"router_error", "timeout"}:
                 break
     finally:
+        t_end = time.monotonic()
         sandbox.cleanup()
 
-    wall_s = round(time.time() - t_start, 2)
+    if t_end >= deadline:
+        status = "timeout"
+    wall_s = round(t_end - t_start, 2)
     verdict = verify_answer(task, submitted_answer) if status == "submitted" else {
         "passed": False,
         "score": 0.0,
@@ -393,6 +418,7 @@ def run_task_episode(
         "status": status,
         "error": error_msg,
         "wall_time_s": wall_s,
+        "wall_timeout_s": wall_timeout_s,
         "steps_used": len(trace),
         "submitted_answer": submitted_answer,
         "submitted_notes": submitted_notes,
