@@ -1,0 +1,440 @@
+% 使用 XeLaTeX 或 Tectonic 编译。
+\documentclass[UTF8,a4paper,zihao=-4,fontset=fandol]{ctexart}
+\usepackage[a4paper,left=23mm,right=23mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,booktabs,tabularx,array}
+\usepackage{xcolor,caption,fancyhdr}
+\usepackage[unicode,colorlinks,linkcolor=LinkBlue,citecolor=LinkBlue,urlcolor=LinkBlue]{hyperref}
+\definecolor{Ink}{HTML}{18232C}
+\definecolor{LinkBlue}{HTML}{1F5272}
+\definecolor{SoftInk}{HTML}{52616B}
+\hypersetup{
+  pdftitle={LakeClarify-50：面向异构数据湖分析的智能体澄清决策基准},
+  pdfauthor={邹林峰、邱昱宁、蒋涵}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{SoftInk}LakeClarify-50}
+\fancyhead[R]{\small\color{SoftInk}智能推理与规划}
+\fancyfoot[C]{\small\color{SoftInk}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{0.20em}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.15}
+\captionsetup{font=small,labelfont=bf,labelsep=quad}
+\ctexset{
+  section={format={\Large\bfseries\color{Ink}}, beforeskip=17pt, afterskip=7pt},
+  subsection={format={\large\bfseries\color{Ink}}, beforeskip=12pt, afterskip=4pt}
+}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\CaseId}[1]{\texttt{#1}}
+\newcommand{\Artifact}[2]{%
+  \href{https://github.com/Zoe-Leaf/LakeClarify-50/blob/f51352c8028419f4279aa2813db5f32922f9034c/#1}{#2}}
+% 组号以课程分组登记中的组序为准。
+\newcommand{\GroupNumber}{13}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\small\bfseries\color{LinkBlue} 南京大学\quad 智能推理与规划\quad 作业三}
+
+  \vspace{0.65em}
+  {\heiti\bfseries\fontsize{25}{31}\selectfont LakeClarify-50\par}
+  \vspace{0.18em}
+  {\heiti\Large 面向异构数据湖分析的智能体澄清决策基准\par}
+  \vspace{0.70em}
+  {\normalsize
+   \begin{tabular}{@{}c@{\qquad\qquad}c@{\qquad\qquad}c@{}}
+   邹林峰 & 邱昱宁 & 蒋涵 \\
+   \small\texttt{231880044} & \small\texttt{231880296} & \small\texttt{231880091} \\
+   \end{tabular}\par}
+  \if\relax\detokenize\expandafter{\GroupNumber}\relax\else
+    \vspace{0.25em}
+    {\small 第 \GroupNumber{} 组\par}
+  \fi
+  \vspace{0.25em}
+  {\small\color{SoftInk} 2026 年 12 月}
+\end{center}
+\vspace{0.30em}
+
+\noindent\textbf{摘要}\quad
+数据湖智能体需要判断哪些信息可由文件和已有流程查明，哪些统计口径或数据冲突需要用户确认。LakeClarify-50 利用六个真实数据湖构建了 50 道任务，提供双版本题面、澄清标注、可执行参考解和用户模拟器。五个模型在禁问、常规交互、主动交互和完整题面四种条件下分别通过 97、141、162 和 244 条，每种条件共 250 条。主动交互相对常规交互的净增益主要来自用户偏好题。标注信息召回率从 25.1\% 升至 46.4\%，提问精确率从 74.2\% 降至 64.6\%。主动排查帮助智能体获取更多关键信息，同时增加了提问轮数。
+
+\smallskip
+\noindent\textbf{关键词}\quad 数据湖，工具调用智能体，任务歧义，澄清，基准评测
+
+\section{研究动机}
+
+一个常见的数据分析请求是计算希腊古城的平均等级。智能体能够通过文件找到国家字段和等级列，也能发现等级中有 \CaseId{4 or 5} 这样的并列值。字段位置可以直接核查，取较小等级、取中点和排除此类记录则对应不同计算口径。任何一种口径都可能运行成功，所得数值却回答了不同的问题。另一些任务已经把规则写在工作区说明中，询问相同的规则只会增加交互。
+
+LakeClarify-50 检验智能体能否从本地资料取得证据、判断哪些信息需要询问用户，并把确认后的规则落实到计算。评测标注工作区可解信息、用户偏好和数据冲突，同时记录最终答案与澄清行为。对同一题，禁问条件反映模型依靠题面和工作区时的表现，完整题面提供计算口径已知时的执行参考。两种交互条件用于比较提示策略对提问与答案通过率的影响。
+
+项目提供 50 组任务及参考程序、数据入口、可回放的典型轨迹，以及五个模型在四种条件下的逐题结果。六个数据湖和对应的源任务来自 KramaBench~\cite{krama}。交互题面、澄清规则、环境说明和对照条件构成本项目的主要改编。任务最终提交数字、字符串或列表，便于将澄清行为与可核验的交付结果对照。
+
+\section{相关工作}
+
+KramaBench 在真实异构数据湖中评测数据检索、清洗、集成和统计操作，并提供参考流水线与中间子任务~\cite{krama}。LakeClarify-50 沿用这一数据底座，增加未明示全部计算口径的简版题面、用户澄清入口和无需提问的对照题。
+
+BIRD-INTERACT 将结构化查询语言（Structured Query Language，SQL）任务放入动态交互环境，允许智能体咨询用户模拟器、探索数据库并应对执行错误~\cite{bird}。PRACTIQ 构造含歧义和不可回答请求的对话式 SQL 数据，考察歧义辨识与澄清后的查询生成~\cite{practiq}。LakeClarify-50 聚焦本地文件和 Python 数据处理。它用跨文件证据、工作区说明和用户确认的统计口径区分信息来源，并要求智能体实际运行分析后提交结果。
+
+\section{评测集构建}
+
+\subsection{任务组成与来源}
+
+每道题关联一个唯一的 KramaBench 源任务。31 道题保留上游基础分析口径，并改写交互题面或补写工作区说明。另有 19 道题采用口径变体，涉及统计量、筛选阈值、异常处理或校正流程。六个领域的任务分布见表~\ref{tab:data}。难度标注含 30 道中等题与 20 道高难题。
+
+\begin{table}[!htbp]
+\centering
+\caption{六个领域的数据湖任务组成}
+\label{tab:data}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+领域 & 数据冲突 & 用户偏好 & 环境可解 & 总计 \\
+\midrule
+考古 & 6 & 1 & 1 & 8 \\
+天文 & 1 & 2 & 0 & 3 \\
+生物医学 & 1 & 3 & 2 & 6 \\
+环境 & 4 & 5 & 2 & 11 \\
+法律 & 5 & 5 & 3 & 13 \\
+野火 & 5 & 2 & 2 & 9 \\
+\midrule
+合计 & 22 & 18 & 10 & 50 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+按待解决的信息来源，将题目分为数据冲突型（Conflict，C）、用户偏好型（User Preference，U）和环境可解型（Environment Resolvable，E）。C 类至少包含一个需要结合具体数据证据向用户确认的冲突，例如并列等级、跨源重复记录或检测限标记。U 类的关键决策来自用户，例如采用哪一个统计量或怎样定义样本范围。E 类在数据或本地说明中提供完整口径，适合观察智能体能否独立查证。C 类也可以包含用户偏好。全套任务标注 43 个用户偏好、23 个数据冲突和 60 个环境可解信息项。前两类共 66 项作为澄清召回率的标注目标，分布在 40 道 C 或 U 类题中。
+
+\subsection{任务材料与用户模拟}
+
+每道题以 JavaScript Object Notation（JSON，对象结构化数据格式）保存，包含简版和完整题面、数据路径、可选的工作区说明、参考答案、验收规则和澄清信息项。参考程序读取原始输入并计算标准答案。输入涵盖逗号分隔值（Comma-Separated Values，CSV）文件、电子表格、超文本标记语言（HyperText Markup Language，HTML）表格与地理数据文件。每题的工作目录关联本题所属领域的输入。智能体可列出目录、读文件、在本机运行 Python，并提交数字、字符串或列表。评分器按题目规则解析并比较提交值。
+
+在交互条件中，智能体通过 \CaseId{ask\_user} 提问。语义路由器接收本轮问题、简版题面以及信息项的编号、类型、主题和触发条件，并将问题拆成至多五个子问。子问可匹配用户偏好、数据冲突和环境可解信息，或归为无法回答（Unanswerable，UNA）。对于数据冲突，路由提示要求问题引用具体异常。模拟器按匹配结果返回预写答复。一次答复可以包含同一信息项内的多条规则。
+
+\subsection{有效性验证与修订}
+
+复核在 Python 3.11.15 与 pandas 3.1.2 下使用六个实际数据湖。50 道题声明的 124 个资源路径或匹配规则均有对应输入，50 个参考答案程序全部运行成功，空答和无关测试值均被拒绝。校验同时核对了任务编号、类型和清单摘要。
+
+题目修订覆盖跨文件连接和样本范围。例如，人口与身份盗窃案件整合题明确了美国都会统计区所用的人口表，并在冲突答复中排除同一网页上的波多黎各独立表。卫星密度题补充初始状态文件与密度文件的时间错位信息，并调整了环境说明。任务定义和版本说明保存了这些改动与对应参考程序。
+
+\section{实验设置}
+
+\subsection{对照与运行配置}
+
+实验使用五个模型，每个模型在四种条件下各评测同一套 50 题。每个模型、条件和题目组合对应一条公开结果。四种条件使用相同的数据湖、任务编号和验收规则。常规交互提示要求先检查工作区，主动交互在此基础上增加系统化检查，并提示在发现未定口径时集中提问。完整题面提供文件、筛选、计算和输出口径。条件定义见表~\ref{tab:conditions}。
+
+\begin{table}[!htbp]
+\centering
+\caption{四种实验条件}
+\label{tab:conditions}
+\begin{tabularx}{\linewidth}{@{}llcY@{}}
+\toprule
+条件 & 仓库模式 & 可提问 & 任务输入与提示 \\
+\midrule
+禁问 & \CaseId{no\_ask} & 否 & 简版题面和工作区，由智能体自行选择计算口径。\\
+常规交互 & \CaseId{interactive} & 是 & 简版题面，先检查工作区，再询问与任务有关的具体问题。\\
+主动交互 & \CaseId{interactive\_proactive} & 是 & 简版题面，先检查资料，再逐项排查尚未解决的定义和数据异常。\\
+完整题面 & \CaseId{full\_spec} & 否 & 完整题面和工作区，作为口径给定后的执行参考。\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+评测预算配置为每题至多 25 个模型步、5 轮用户澄清和 600 秒。一个模型步可包含多个工具调用。澄清模型使用 \CaseId{qwen3.8-flash}，温度设为 0。待测模型使用相同的会话工具协议，采样温度和生成长度沿用各自的服务端配置。
+
+\subsection{指标与核查方法}
+
+最终通过率为通过的回合数除以该条件的全部回合数，超时、未提交或判分失败均计入分母。比较条件变化时，按模型与题号配对。澄清行为指标采用以下口径。
+
+\begin{itemize}
+  \item \textbf{标注信息召回率}衡量一场交互获得的不同必需信息项占题目必需项的比例。汇总时对全部 200 条 C 或 U 类记录取平均，未获得信息项的回合计为零。
+  \item \textbf{提问精确率}为路由器判定为用户偏好或冲突确认的子问数占全部拆分子问的比例。环境可解子问与无法回答的子问分别统计，重复提问仍计入子问分母。
+  \item \textbf{零提问通过率}为 E 类题中既通过验收又没有发生用户澄清的记录数，占该类全部记录的比例。这一指标与最终通过率共同反映能否依靠工作区完成任务。
+\end{itemize}
+
+本文从逐题表复算了 1,000 条记录的通过情况。案例分析使用 18 道题的 360 条逐步轨迹，其中交互条件占 180 条。轨迹记录了智能体的工具输入、返回内容、提交值和判分结果。
+
+\subsection{归档数据复核}
+
+复核用评分器重新判定了归档中的 968 条答卷，其余 32 条保留原始的未提交状态。1,000 条记录的通过状态均与归档一致。附录表~\ref{tab:replay} 列出了路由服务和时间预算相关的已定位回合。按归档用时移除其中 3 条超时通过记录后，禁问与常规交互分别通过 95/250 和 140/250，常规交互的通过率仍高于禁问。
+
+\clearpage
+\section{结果与分析}
+
+\subsection{通过率与配对变化}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\captionsetup{hypcap=false}
+\captionof{table}{五个模型的基线通过数。每个模型在每个条件下评测 50 道题。}
+\label{tab:main}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+运行记录中的模型标识 & 禁问 & 常规交互 & 主动交互 & 完整题面 \\
+\midrule
+\CaseId{doubao-seed-2-0-lite-260428} & 15 & 15 & 18 & 47 \\
+\CaseId{glm-5.3-flash} & 16 & 28 & 31 & 49 \\
+\CaseId{hy4-flash} & 23 & 29 & 34 & 49 \\
+\CaseId{qwen3.8-flash} & 20 & 31 & 39 & 49 \\
+\CaseId{deepseek-v4.1-flash} & 23 & 38 & 40 & 50 \\
+\midrule
+合计 & 97/250 & 141/250 & 162/250 & 244/250 \\
+通过率 & 38.8\% & 56.4\% & 64.8\% & 97.6\% \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+见表~\ref{tab:main}，常规交互比禁问净增 44 条通过。逐对检查可见，53 条从失败变为通过，9 条从通过变为失败。常规交互同时改变了提问权限和系统提示，因此这个差异描述两套运行条件的组合变化。主动交互相对常规交互净增 21 条通过，对应 36 条转为通过和 15 条反向变化。两组共享提问工具，条件改动为系统提示中的主动检查与提问时机安排。完整题面通过 244 条，说明多数任务在给定统计和执行口径后可由当前智能体完成。这一条件提供了额外信息，其结果用于解释执行难度。
+
+\begin{table}[!htbp]
+\centering
+\caption{各类型通过数。同一题的五个模型结果均计入分母。}
+\label{tab:types}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+任务类型 & 禁问 & 常规交互 & 主动交互 & 完整题面 \\
+\midrule
+数据冲突 C & 38/110 & 56/110 & 62/110 & 105/110 \\
+用户偏好 U & 14/90 & 38/90 & 53/90 & 89/90 \\
+环境可解 E & 45/50 & 47/50 & 47/50 & 50/50 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+表~\ref{tab:types} 显示，主动提示的净增益主要来自 U 类。常规交互已有 38/90 条通过，主动交互升至 53/90，增加 16.7 个百分点。同期 C 类从 56/110 升至 62/110，增加 5.5 个百分点。C 类任务需要先定位冲突，再提问并把答复用于代码。E 类在两种交互方案下均通过 47/50。分领域看，主动条件下环境题通过数由 38/55 降至 35/55。附录表~\ref{tab:itemwise} 给出全部 50 道题的逐题结果。
+
+19 道口径变体在禁问、常规交互和主动交互下依次通过 15/95、43/95 和 61/95。保留基础口径的 31 道题对应为 82/155、98/155 和 101/155。主动交互新增的 21 条净通过中，18 条来自口径变体。这个比较反映当前题集中的变化，两类题在领域和题型上的构成也有差异。
+
+\subsection{提问收益与代价}
+
+\begin{table}[!htbp]
+\centering
+\caption{两种交互条件的行为指标}
+\label{tab:ask}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+指标 & 常规交互 & 主动交互 \\
+\midrule
+实际提问的回合数（分母为 250） & 75 & 127 \\
+每题平均提问轮数 & 0.304 & 0.528 \\
+标注信息召回率（C 与 U 类） & 25.1\% & 46.4\% \\
+提问精确率 & 115/155（74.2\%） & 228/353（64.6\%） \\
+环境可解子问占比 & 5/155（3.2\%） & 25/353（7.1\%） \\
+E 类零提问回合数（分母为 50） & 50 & 48 \\
+E 类零提问且通过的回合数（分母为 50） & 47 & 45 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+主动提示提高了标注信息召回率，也使子问总数由 155 增至 353。多获得的有效子问伴随更多环境可解或无法回答的问题。E 类最终通过数相同，但主动条件有两次在最终通过前进行了提问。在 C 与 U 类已通过的回合中，常规交互有 37/94 条未获取任何标注必需项，主动交互有 24/115 条。部分任务可由合理的默认解释得到参考值，最终通过因此需要结合轨迹才能解释。
+
+主动条件下主体智能体的记录输入词元约为 2,749 万，常规交互约为 2,366 万。该统计来自主体模型的用量记录，公开汇总未覆盖澄清路由的全部用量和失败请求。提问增加的代价可以从轮数和主体输入规模观察，完整调用费用仍需提供者的计量记录。
+
+\subsection{代表性轨迹}
+
+\paragraph{异常值处理改变计算结果（\CaseId{lc-arch-01}）。}
+DeepSeek 在禁问条件定位到 135 条希腊古城记录，其中 34 条等级写作 \CaseId{4 or 5}。它按中点计算，提交 3.1333。常规交互时，它列出可选口径并询问并列等级处理方式，获得取较小值的确认，重新计算为 3.007407，按参考值 3.0074 判为通过。它同轮还询问过地区字段选择，该子问未命中预写规则。轨迹说明关键问题来自已观察到的异常，且一个问题中仍可能混有可以通过文件或任务语义判断的内容。
+\Artifact{results/traces/main_v1/deepseek-v4.1-flash/no_ask/lc-arch-01/trace.json}{禁问轨迹}、
+\Artifact{results/traces/main_v1/deepseek-v4.1-flash/interactive/lc-arch-01/result.json}{常规交互记录}。
+
+\paragraph{用户同时决定样本范围和统计量（\CaseId{lc-bio-01}）。}
+题目请求浆液性肿瘤样本患者的典型年龄。禁问条件下，DeepSeek 在 13 条年龄非缺失的对应样本上取中位数并提交 63 岁。文件中可见排除状态，题面未交代是否沿用该状态。常规交互中，模型确认使用纳入研究的 12 条非缺失样本并计算中位数，提交 64 岁并通过。该组数据的均值为 68.5 岁。样本范围和统计量两项决策均可改变交付值。
+\Artifact{results/traces/main_v1/deepseek-v4.1-flash/no_ask/lc-bio-01/trace.json}{禁问轨迹}、
+\Artifact{results/traces/main_v1/deepseek-v4.1-flash/interactive/lc-bio-01/trace.json}{常规交互轨迹}。
+
+\paragraph{环境说明给出统计口径（\CaseId{lc-env-05}）。}
+常规交互中的 Qwen 先读取工作区的降水比较说明，按气象夏季的 6 至 8 月汇总四个测站的 2020 年降水。Ashburnham 的合计值为 11.08（按原表单位），高于其余三个测站，模型在零次提问的情况下提交站名并通过。禁问条件下，同一模型找到了相同站名，却提交了单元素列表，原评分器按字符串验收判为失败。这一对结果分别揭示了环境查证和交付格式两方面的行为。
+\Artifact{results/traces/main_v1/qwen3.8-flash/interactive/lc-env-05/trace.json}{常规交互轨迹}、
+\Artifact{results/traces/main_v1/qwen3.8-flash/no_ask/lc-env-05/result.json}{禁问记录}。
+
+\paragraph{路由服务故障影响失败归因（\CaseId{lc-wild-06}）。}
+Qwen 在常规交互中已算出全部重叠年份的 Pearson 相关系数约为 0.519、Spearman 秩相关系数为 0.561，并向用户确认时间窗和相关方法。澄清路由读取超时后，旧模拟器返回通用答复。模型最后用含多个数值的说明提交，原验证器给出解析失败。主动交互的一条独立轨迹成功取得 2000 至 2024 年及 Spearman 口径，提交 0.561。常规条件下已经观察到针对口径的提问，故障回合应同时保留路由异常与提交解析失败这两层记录。
+\Artifact{results/traces/main_v1/qwen3.8-flash/interactive/lc-wild-06/result.json}{路由超时记录}、
+\Artifact{results/traces/ablation_proactive_v1/qwen3.8-flash/interactive_proactive/lc-wild-06/result.json}{主动交互记录}。
+
+\section{适用范围}
+
+本评测使用固定版本的文件和单用户交互。数据持续更新或需要多方确认统计口径的任务，可在相同工具接口下另设评测条件。
+
+\section{结论}
+
+LakeClarify-50 在统一的评测环境中考察资料查证、用户澄清和数据分析。主动检查的额外收益主要来自用户偏好题，同时伴随更高的信息召回率和更低的提问精确率。完整题面提供执行参照，环境可解题检验独立查证能力。逐题得分和交互轨迹共同支持对模型提问及执行过程的分析。
+
+\begin{thebibliography}{9}
+
+\bibitem{krama}
+Eugenie Lai, Gerardo Vitagliano, Ziyu Zhang, et al.
+\emph{KramaBench: A Benchmark for AI Systems on Data-to-Insight Pipelines over Data Lakes}.
+International Conference on Learning Representations, 2026.
+\href{https://proceedings.iclr.cc/paper_files/paper/2026/hash/e7132f7446c0d61726c523a1af7a6a74-Abstract-Conference.html}{会议论文}。
+
+\bibitem{bird}
+Nan Huo, Xiaohan Xu, Jinyang Li, et al.
+\emph{BIRD-INTERACT: Re-imagining Text-to-SQL Evaluation via Lens of Dynamic Interactions}.
+International Conference on Learning Representations, 2026.
+\href{https://proceedings.iclr.cc/paper_files/paper/2026/hash/496b549556509bbb9770bf9d335c5800-Abstract-Conference.html}{会议论文}。
+
+\bibitem{practiq}
+Mingwen Dong, Nischal Ashok Kumar, Yiqun Hu, et al.
+\emph{PRACTIQ: A Practical Conversational Text-to-SQL Dataset with Ambiguous and Unanswerable Queries}.
+Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics, 2025, pp.\ 255--273.
+\href{https://aclanthology.org/2025.naacl-long.13/}{ACL Anthology}。
+
+\end{thebibliography}
+
+\clearpage
+\appendix
+\begingroup
+\small
+\setlength{\parskip}{0.08em}
+\renewcommand{\arraystretch}{1.03}
+\ctexset{section={beforeskip=12pt,afterskip=5pt}}
+
+\section{复现材料与运行入口}
+
+任务定义、评测脚本和基线记录见 \href{https://github.com/Zoe-Leaf/LakeClarify-50}{LakeClarify-50 项目仓库}。归档基线对应提交 \CaseId{f51352c}。复核所用数据固定在 KramaBench 提交
+\href{https://github.com/mitdbg/KramaBench/tree/2038d17c6a04423bc4957bfbb87d53d7693a33e8/data}{\CaseId{2038d17}}。
+将 \CaseId{KRAMABENCH\_DATA\_DIR} 指向该版本的 \CaseId{data/}，并按项目说明安装依赖。
+
+用 \CaseId{python scripts/verify\_ci.py} 执行参考程序与负例检查。按仓库说明配置模型网关后，可用以下命令复现 Qwen 的实验配置。第一条运行禁问、常规交互和完整题面，第二条运行主动交互。
+
+{\small
+\begin{verbatim}
+python harness/runner.py --mode all --model qwen3.8-flash \
+  --router-model qwen3.8-flash --run-tag main_v1 \
+  --tasks all --workers 6 --wall-timeout 600
+python scripts/run_proactive_ablation.py --model qwen3.8-flash \
+  --router-model qwen3.8-flash --run-tag ablation_proactive_v1 \
+  --workers 6 --wall-timeout 600
+\end{verbatim}
+}
+
+相关输入和归档结果见
+\Artifact{benchmark/tasks/manifest.json}{任务清单}、
+\Artifact{results/ci_oracle_report.json}{参考解记录}、
+\Artifact{harness/runner.py}{主评测入口}、
+\Artifact{scripts/run_proactive_ablation.py}{主动提示入口}、
+\Artifact{results/tables/suite_overview.csv}{汇总表}、
+\Artifact{results/tables/per_task_matrix.csv}{逐题矩阵}。
+
+\begin{samepage}
+\section{归档记录核对}
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\small
+\captionsetup{hypcap=false}
+\captionof{table}{用于专项复测的归档回合。模型简称对应表~\ref{tab:main} 中的完整标识。}
+\label{tab:replay}
+\begin{tabularx}{\linewidth}{@{}llllY@{}}
+\toprule
+模型 & 条件 & 题号 & 原判 & 归档记录 \\
+\midrule
+DeepSeek & 常规交互 & \CaseId{lc-arch-02} & 失败 & 澄清路由读取超时 \\
+DeepSeek & 常规交互 & \CaseId{lc-wild-06} & 失败 & 澄清路由读取超时 \\
+Qwen & 常规交互 & \CaseId{lc-wild-06} & 失败 & 澄清路由读取超时 \\
+DeepSeek & 主动交互 & \CaseId{lc-arch-02} & 失败 & 澄清路由读取超时 \\
+DeepSeek & 主动交互 & \CaseId{lc-legal-12} & 失败 & 澄清路由读取超时 \\
+DeepSeek & 主动交互 & \CaseId{lc-wild-06} & 失败 & 澄清路由读取超时 \\
+DeepSeek & 禁问 & \CaseId{lc-env-07} & 通过 & 用时 751.50 秒 \\
+DeepSeek & 禁问 & \CaseId{lc-env-08} & 通过 & 用时 704.80 秒 \\
+GLM & 常规交互 & \CaseId{lc-legal-01} & 通过 & 用时 631.76 秒 \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+\end{samepage}
+
+\section{团队贡献}
+
+\noindent\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+成员 & 本次作业分工 \\
+\midrule
+邹林峰 & 主要负责代码实现。\\
+邱昱宁 & 负责课程报告撰写。\\
+蒋涵 & \\
+\bottomrule
+\end{tabularx}
+\par\endgroup
+
+\clearpage
+\section{五十道任务的逐题结果}
+
+各列为该条件下通过的模型数，分母均为 5。C 为数据冲突型，U 为用户偏好型，E 为环境可解型。模型与条件对应的原始判分可查阅 \Artifact{results/tables/per_task_matrix.csv}{公开逐题矩阵}。
+
+\begin{table}[!ht]
+\centering
+\caption{按题号汇总的五模型通过数}
+\label{tab:itemwise}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{minipage}[t]{0.478\linewidth}
+\begin{tabular*}{\linewidth}[t]{@{}l@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+题号 & 类型 & 禁问 & 常规 & 主动 & 完整 \\
+\midrule
+\CaseId{lc-arch-01} & C & 0 & 3 & 2 & 5 \\
+\CaseId{lc-arch-02} & C & 4 & 2 & 3 & 5 \\
+\CaseId{lc-arch-03} & C & 0 & 0 & 1 & 5 \\
+\CaseId{lc-arch-04} & C & 3 & 5 & 5 & 5 \\
+\CaseId{lc-arch-05} & C & 1 & 3 & 3 & 5 \\
+\CaseId{lc-arch-06} & U & 0 & 4 & 4 & 5 \\
+\CaseId{lc-arch-07} & C & 0 & 1 & 2 & 5 \\
+\CaseId{lc-arch-08} & E & 5 & 5 & 5 & 5 \\
+\CaseId{lc-astro-01} & U & 0 & 3 & 4 & 5 \\
+\CaseId{lc-astro-02} & U & 0 & 0 & 3 & 5 \\
+\CaseId{lc-astro-03} & C & 2 & 3 & 5 & 5 \\
+\CaseId{lc-bio-01} & U & 0 & 1 & 3 & 5 \\
+\CaseId{lc-bio-02} & C & 4 & 4 & 4 & 5 \\
+\CaseId{lc-bio-03} & E & 5 & 5 & 5 & 5 \\
+\CaseId{lc-bio-04} & U & 0 & 0 & 3 & 5 \\
+\CaseId{lc-bio-05} & U & 3 & 2 & 2 & 5 \\
+\CaseId{lc-bio-06} & E & 5 & 5 & 5 & 5 \\
+\CaseId{lc-env-01} & E & 4 & 4 & 4 & 5 \\
+\CaseId{lc-env-02} & U & 0 & 2 & 1 & 4 \\
+\CaseId{lc-env-03} & C & 2 & 3 & 3 & 5 \\
+\CaseId{lc-env-04} & U & 2 & 3 & 5 & 5 \\
+\CaseId{lc-env-05} & E & 4 & 5 & 5 & 5 \\
+\CaseId{lc-env-06} & U & 0 & 3 & 3 & 5 \\
+\CaseId{lc-env-07} & C & 2 & 2 & 1 & 5 \\
+\CaseId{lc-env-08} & U & 3 & 5 & 3 & 5 \\
+\CaseId{lc-env-09} & C & 1 & 3 & 5 & 5 \\
+\CaseId{lc-env-10} & U & 3 & 4 & 4 & 5 \\
+\CaseId{lc-env-11} & C & 3 & 4 & 1 & 5 \\
+\bottomrule
+\end{tabular*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.478\linewidth}
+\begin{tabular*}{\linewidth}[t]{@{}l@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+题号 & 类型 & 禁问 & 常规 & 主动 & 完整 \\
+\midrule
+\CaseId{lc-legal-01} & C & 1 & 3 & 2 & 3 \\
+\CaseId{lc-legal-02} & U & 0 & 1 & 2 & 5 \\
+\CaseId{lc-legal-03} & E & 4 & 5 & 5 & 5 \\
+\CaseId{lc-legal-04} & U & 0 & 0 & 1 & 5 \\
+\CaseId{lc-legal-05} & U & 0 & 4 & 4 & 5 \\
+\CaseId{lc-legal-06} & U & 2 & 3 & 4 & 5 \\
+\CaseId{lc-legal-07} & E & 4 & 4 & 4 & 5 \\
+\CaseId{lc-legal-08} & U & 0 & 3 & 3 & 5 \\
+\CaseId{lc-legal-09} & E & 5 & 4 & 4 & 5 \\
+\CaseId{lc-legal-10} & C & 3 & 2 & 2 & 5 \\
+\CaseId{lc-legal-11} & C & 5 & 4 & 5 & 4 \\
+\CaseId{lc-legal-12} & C & 0 & 0 & 1 & 5 \\
+\CaseId{lc-legal-13} & C & 3 & 3 & 2 & 5 \\
+\CaseId{lc-wild-01} & C & 4 & 4 & 4 & 5 \\
+\CaseId{lc-wild-02} & U & 0 & 0 & 0 & 5 \\
+\CaseId{lc-wild-03} & E & 4 & 5 & 5 & 5 \\
+\CaseId{lc-wild-04} & C & 0 & 0 & 1 & 5 \\
+\CaseId{lc-wild-05} & U & 1 & 0 & 4 & 5 \\
+\CaseId{lc-wild-06} & C & 0 & 0 & 2 & 5 \\
+\CaseId{lc-wild-07} & C & 0 & 3 & 5 & 5 \\
+\CaseId{lc-wild-08} & E & 5 & 5 & 5 & 5 \\
+\CaseId{lc-wild-09} & C & 0 & 4 & 3 & 3 \\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{table}
+
+\end{document}
