@@ -21,7 +21,7 @@ if str(HW3_ROOT) not in sys.path:
 from benchmark.schema import load_all_tasks, TaskSpec
 from harness import agent as agent_mod
 from harness.metrics import classify_interactive_failure, summarize_results
-from harness.runner import load_env, slugify
+from harness.runner import load_env, resume_result, slugify
 from scripts.paths import find_env_file, find_krama_data_root, find_python_exe
 
 PROACTIVE_PROMPT = """You are a rigorous data analysis assistant working inside a local workspace.
@@ -73,14 +73,10 @@ def main() -> None:
 
     def _run_one(task: TaskSpec) -> dict:
         tdir = suite_dir / task.task_id
-        rpath = tdir / "result.json"
-        if args.resume and rpath.exists():
-            try:
-                old = json.loads(rpath.read_text(encoding="utf-8"))
-                if old.get("status") == "submitted":
-                    return old
-            except Exception:
-                pass
+        if args.resume:
+            old = resume_result(task, tdir / "result.json", args.wall_timeout)
+            if old is not None:
+                return old
         return agent_mod.run_task_episode(
             task=task,
             mode="interactive",

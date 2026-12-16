@@ -43,23 +43,24 @@ Grounded on the 6 heterogeneous data lakes of **KramaBench** (`mitdbg/Kramabench
   4. `UNA(reason)`: Broad fishing (`broad_fishing`), missing conflict evidence (`missing_conflict_evidence`), or off-scope questions.
 
 ### Stage 2: Deterministic Template Renderer
-- Pure Python lookup mapping matched `slot_id` to its pre-authored `user_reply` (or fixed refusal strings for `ENV_RESOLVABLE` / `UNA`).
-- No generative LLM is invoked for the user reply text, preventing unasked-slot or answer leakage.
+- Pure Python lookup maps a valid route to its authored reply. `UNA` returns a refusal even if the router attaches a slot ID.
+- A reply can cover several related rules within one slot. For example, the conflict reply in `lc-astro-03` covers fill values and the time alignment rule together.
+- Router request failures and invalid routing data are retried once within the episode budget. Persistent failures terminate the episode with status `router_error`.
 
 ---
 
 ## 3. Execution Sandbox, Modes & Logged Metrics (`harness/`)
 
-- **Sandbox (`harness/sandbox.py`)**: Isolated temporary directory per episode mounting read-only `data/` (task domain only) and optional `notes/`. Tools: `list_files`, `read_file`, `run_python` (90s subprocess timeout), `ask_user` (interactive modes only), `submit_answer`.
-- **Agent Loop (`harness/agent.py`)**: Max 25 steps, 600s wall-clock timeout, no `max_tokens` cap.
+- The **workspace** (`harness/sandbox.py`) gives each episode a link to the task domain's `data/` and optional `notes/`. Tools include `list_files`, `read_file`, `run_python`, `ask_user` (interactive modes only), and `submit_answer`. The Python subprocess timeout is capped at 60 seconds and the remaining episode time.
+- The **agent loop** (`harness/agent.py`) allows up to 25 steps with a 600-second default wall-clock budget. Model requests and clarification routing use the remaining time. A submission received outside the budget is scored as a timeout.
 - **Modes**: `no_ask`, `interactive`, `interactive_proactive` (`scripts/run_proactive_ablation.py`), `full_spec`.
-- **Verifier (`benchmark/verifier.py`)**: Deterministic exact match, unordered/ordered list match, and numeric tolerance with relative-tolerance guard for scientific-notation targets (`abs(target) < 1e-3`).
+- The **verifier** (`benchmark/verifier.py`) compares integer answers exactly after any task-specified rounding. Integer list items are exact, and the verifier enforces the order for tasks that require it. Continuous answers use their task tolerance. In `lc-env-09`, adjusting the censored readings and using the raw bounds both produce `0.206` at the requested precision. Both methods receive the same outcome score.
 - **Logged Per-Suite Metrics (`harness/metrics.py`)**:
   - `pass_rate` (All-50, Ambig-40, by archetype, by domain, counterfactual vs. verified base)
   - `macro_user_info_recall`, `micro_question_precision`, `micro_over_asking_rate`, `micro_una_rate`, `avg_ask_turns`
   - `premature_ask_rate` (calling `ask_user` before any `list_files`/`read_file`/`run_python` step)
   - `e_only_zero_ask_rate`, `e_only_zero_ask_pass_rate`, `clarification_to_code_disconnect_rate`
-  - Failure categories (`F1_under_asking_blind_guess`, `F2_incomplete_clarification`, `F3_clarification_to_code_disconnect`, `F3_execution_or_format_error`, `F4_over_ask_budget_exhausted`, `F5_runtime_or_budget_failure`).
+  - Clarification-router failures (`F6_router_error`) are reported separately. Interactive summaries include both the all-task pass rate and the rate excluding router failures.
 
 ---
 
@@ -83,7 +84,7 @@ All 50 `LakeClarify-50` tasks exclude tasks with missing upstream data and use c
   1. Schema & anti-leakage static check (`50/50 PASS`).
   2. Negative sentinel check (`""` and `"__IMPOSSIBLE_WRONG_SENTINEL__"` rejected on `50/50`).
   3. Isolated `TaskSandbox` Oracle execution (`50/50 PASS`, runtime `0.06s–2.91s`).
-- **Offline Unit Tests (`tests/test_core.py`)**: Verifier numeric/list/scientific-notation tests and Two-Stage User Simulator anti-leakage routing tests (`2/2 PASS`).
+- **Offline Unit Tests (`tests/test_core.py`)**: Verifier numeric and list tests, clarification routing tests, and regressions for episode deadlines and resuming saved results.
 - **Audit Revisions (`v1.0 -> v1.1`)**:
   - `lc-legal-01`: Added explicit exclusion of the separate Puerto Rico HTML table into `c2` (preventing San Juan `>1M` from shifting the mean from `12964.8727` to `12751.9643`) and removed the HTML table caption from `e1`.
   - `lc-astro-03`: Added 12-day timestamp offset disambiguation between `initial_states.csv` and `Sat_Density` CSVs into `c1` and removed the `File ID` join key from `e1`.

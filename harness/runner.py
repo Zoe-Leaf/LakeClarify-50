@@ -14,6 +14,7 @@ if str(HW3_ROOT) not in sys.path:
     sys.path.insert(0, str(HW3_ROOT))
 
 from benchmark.schema import load_all_tasks, TaskSpec
+from benchmark.verifier import verify_answer
 from harness.agent import run_task_episode
 from harness.metrics import summarize_results, classify_interactive_failure
 from scripts.paths import find_env_file, find_krama_data_root, find_python_exe
@@ -31,6 +32,37 @@ def load_env(env_path: Path) -> dict[str, str]:
 
 def slugify(name: str) -> str:
     return "".join(c if c.isalnum() or c in "._-" else "_" for c in name)
+
+
+def resume_result(task: TaskSpec, result_path: Path, wall_timeout_s: int) -> dict | None:
+    try:
+        result = json.loads(result_path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return None
+
+    if not isinstance(result, dict) or result.get("status") != "submitted":
+        return None
+    if result.get("task_id") != task.task_id or result.get("ground_truth") != task.answer:
+        return None
+    elapsed = result.get("wall_time_s")
+    if not isinstance(elapsed, (int, float)) or elapsed > wall_timeout_s:
+        return None
+
+    sim = result.get("simulator_summary") or {}
+    for turn in sim.get("turns", []):
+        for action in turn["routed_actions"]:
+            reason = action["reason"]
+            if reason.startswith("router_error:") or reason == "empty_routing":
+                return None
+
+    verdict = verify_answer(task, result.get("submitted_answer"))
+    if verdict != result.get("verdict") or verdict["passed"] != result.get("passed"):
+        result["verdict"] = verdict
+        result["passed"] = verdict["passed"]
+        updated_path = result_path.with_suffix(".rescored")
+        updated_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+        updated_path.replace(result_path)
+    return result
 
 
 def run_suite(
@@ -59,14 +91,10 @@ def run_suite(
 
     def _run_one(task: TaskSpec) -> dict:
         tdir = suite_dir / task.task_id
-        rpath = tdir / "result.json"
-        if resume and rpath.exists():
-            try:
-                old = json.loads(rpath.read_text(encoding="utf-8"))
-                if old.get("status") == "submitted":
-                    return old
-            except Exception:
-                pass
+        if resume:
+            old = resume_result(task, tdir / "result.json", wall_timeout_s)
+            if old is not None:
+                return old
         return run_task_episode(
             task=task,
             mode=mode,
@@ -159,7 +187,7 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--max-steps", type=int, default=25)
-    ap.add_argument("--wall-timeout", type=int, default=360)
+    ap.add_argument("--wall-timeout", type=int, default=600)
     args = ap.parse_args()
 
     all_tasks = load_all_tasks(HW3_ROOT / "benchmark" / "tasks")

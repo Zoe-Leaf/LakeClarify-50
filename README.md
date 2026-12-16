@@ -15,7 +15,7 @@
   - Stage 1: LLM semantic router (`qwen3.8-flash`, zero access to ground truth / `user_reply` / `full_spec_prompt`) decomposing each `ask_user` turn into up to 5 atomic sub-questions mapped to `{USER_ONLY, CONFLICT_CONFIRM, ENV_RESOLVABLE, UNA}`.
   - Stage 2: Deterministic Python template lookup (no free-form LLM generation).
 - **Execution Harness (`harness/`)**:
-  - Isolated per-episode workspace (`data/` read-only lake files + `notes/`), tools `{list_files, read_file, run_python, ask_user, submit_answer}`, max 25 steps, 600s wall timeout, max 5 clarification turns, **no `max_tokens` cap**.
+  - Each episode has a workspace with a task-domain `data/` link and `notes/`, the tools `{list_files, read_file, run_python, ask_user, submit_answer}`, up to 25 steps and 5 clarification turns, and a default wall budget of 600 seconds.
 - **Evaluation Conditions (20 Complete 50-Task Suites = 1,000 Episodes)**:
   - `no_ask`: ambiguous prompt only, `ask_user` disabled.
   - `interactive`: ambiguous prompt + `ask_user` enabled with neutral system prompt.
@@ -27,6 +27,8 @@ For full schema definitions, slot protocol, upstream KramaBench audit details, a
 ---
 
 ## 2. Raw Evaluation Tables (1,000 Complete Episodes)
+
+Repository revision `f51352c` archives these v1 scores and execution records.
 
 All values below are exported directly from `results/tables/suite_overview.csv` and `results/eval_tables/`.
 
@@ -101,7 +103,7 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate   |   Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 
-# Sparse-checkout read-only upstream KramaBench data/ (~638 MB) into ./data/kramabench/
+# Sparse-checkout upstream KramaBench data/ (~638 MB) into ./data/kramabench/
 python scripts/setup_data.py
 ```
 
@@ -125,6 +127,10 @@ python scripts/run_proactive_ablation.py --model qwen3.8-flash --router-model qw
 # Re-export tracked tables and verify zero secrets
 python scripts/export_repo_artifacts.py
 ```
+
+With the original per-episode files under `results/evals/`, `--resume` re-scores reusable submissions with the current verifier. It retries episodes without a reusable submission, including submissions beyond the requested wall budget and records containing legacy clarification-router errors. Keep the original run configuration when resuming.
+
+The current summaries keep the all-task pass rate and report clarification-router failures and the pass rate excluding those failures. Clarification metrics use episodes without router failures.
 
 ### Docker
 ```bash

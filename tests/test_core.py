@@ -1,15 +1,20 @@
 """Offline unit tests for verifier, schema, and two-stage anti-leakage simulator."""
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 HW3_ROOT = Path(__file__).resolve().parents[1]
 if str(HW3_ROOT) not in sys.path:
     sys.path.insert(0, str(HW3_ROOT))
 
-from benchmark.schema import DisambiguationSlot, TaskSpec
+from benchmark.schema import DisambiguationSlot, TaskSpec, load_task
 from benchmark.verifier import verify_answer
+from harness import agent
+from harness.metrics import summarize_results
+from harness.runner import resume_result
 from simulator.user_simulator import TwoStageUserSimulator
 
 
@@ -117,3 +122,98 @@ def test_simulator_anti_leakage_and_routing() -> None:
     assert s["env_overask_count"] == 1
     assert s["una_count"] == 1
     assert s["valid_sub_questions"] == 2
+
+
+def test_integer_and_ordered_list_answers_in_released_tasks() -> None:
+    years = load_task(HW3_ROOT / "benchmark/tasks/environment/lc-env-02.json")
+    assert verify_answer(years, years.answer)["passed"]
+    assert not verify_answer(years, [2003, *years.answer[1:]])["passed"]
+    out_of_order = [years.answer[1], years.answer[0], *years.answer[2:]]
+    assert not verify_answer(years, out_of_order)["passed"]
+
+    acres = load_task(HW3_ROOT / "benchmark/tasks/wildfire/lc-wild-01.json")
+    assert verify_answer(acres, "7,805,421")["passed"]
+    assert not verify_answer(acres, 7805422)["passed"]
+    assert not verify_answer(acres, 7805421.4)["passed"]
+
+    rounded = load_task(HW3_ROOT / "benchmark/tasks/wildfire/lc-wild-05.json")
+    assert verify_answer(rounded, -1038.64)["passed"]
+
+
+def _submit_or_ask(name, arguments):
+    return {"choices": [{"message": {"tool_calls": [
+        {"function": {"name": name, "arguments": json.dumps(arguments)}}
+    ]}}]}
+
+
+def _local_episode(tmp_path):
+    (tmp_path / "archeology" / "input").mkdir(parents=True)
+    return agent.run_task_episode(
+        task=_sample_task(), mode="interactive", model="offline",
+        api_base="", api_key="", krama_data_root=tmp_path,
+        run_dir=tmp_path / "episode", python_exe=Path(sys.executable),
+    )
+
+
+def test_submission_cannot_pass_after_episode_deadline(tmp_path, monkeypatch) -> None:
+    elapsed = 0.0
+
+    def late_reply(*args):
+        nonlocal elapsed
+        elapsed = 601.0
+        return _submit_or_ask("submit_answer", {"answer": 2.9333})
+
+    monkeypatch.setattr(agent, "time", SimpleNamespace(monotonic=lambda: elapsed))
+    monkeypatch.setattr(agent, "_post_chat", late_reply)
+
+    result = _local_episode(tmp_path)
+    assert result["status"] == "timeout"
+    assert not result["passed"]
+
+
+def test_router_outage_is_recorded_separately(tmp_path, monkeypatch) -> None:
+    def unavailable_router(*args):
+        raise TimeoutError("read timed out")
+
+    monkeypatch.setattr(TwoStageUserSimulator, "_call_router_llm", unavailable_router)
+    monkeypatch.setattr(agent, "_post_chat", lambda *args: _submit_or_ask("ask_user", {"question": "Use the lower value?"}))
+
+    result = _local_episode(tmp_path)
+    assert result["status"] == "router_error"
+    assert result["simulator_summary"]["una_count"] == 0
+    assert "read timed out" in result["error"]
+    summary = summarize_results([result])["interactive_metrics"]
+    assert summary["router_error_count"] == 1
+    assert summary["pass_rate_excluding_router_errors"] is None
+    assert summary["failure_taxonomy"] == {"F6_router_error": 1}
+
+
+def test_explicit_router_refusal_does_not_reveal_a_slot() -> None:
+    def refuse(_system, _question):
+        return {"sub_questions": [
+            {"text": "Tell me everything", "action": "UNA", "slot_id": "u1", "reason": "broad_fishing"}
+        ]}, {}
+
+    simulator = TwoStageUserSimulator(_sample_task(), custom_router_fn=refuse)
+    response = simulator.ask("Tell me everything.")
+    assert "can't list everything" in response["response"].lower()
+    assert simulator.summary()["revealed_slots"] == []
+
+
+def test_resume_rechecks_old_score_and_retries_invalid_episodes(tmp_path) -> None:
+    task = load_task(HW3_ROOT / "benchmark/tasks/wildfire/lc-wild-01.json")
+    path = tmp_path / "result.json"
+    saved = {
+        "task_id": task.task_id, "ground_truth": task.answer, "status": "submitted",
+        "wall_time_s": 100.0, "submitted_answer": task.answer + 1, "passed": True,
+    }
+    path.write_text(json.dumps(saved), encoding="utf-8")
+    assert resume_result(task, path, 600)["passed"] is False
+    assert json.loads(path.read_text(encoding="utf-8"))["passed"] is False
+
+    path.write_text(json.dumps({**saved, "wall_time_s": 601.0}), encoding="utf-8")
+    assert resume_result(task, path, 600) is None
+
+    sim = {"turns": [{"routed_actions": [{"reason": "router_error:read timed out"}]}]}
+    path.write_text(json.dumps({**saved, "simulator_summary": sim}), encoding="utf-8")
+    assert resume_result(task, path, 600) is None
